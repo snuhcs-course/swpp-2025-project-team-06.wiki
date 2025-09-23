@@ -1,4 +1,4 @@
-User Stories
+# User Stories
 
 1. Natural language photo search : As a user with a large photo collection, I can search photos using natural language, so that I can quickly find the images I want.
 
