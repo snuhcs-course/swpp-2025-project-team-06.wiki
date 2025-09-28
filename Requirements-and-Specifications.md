@@ -1,9 +1,47 @@
+# Document Revision History
+| Date | Version | Details |
+|------|---------|---------|
+
+# Project Abstract
+
+We live in an era where recent developments of smartphones make capturing countless moments effortless but finding them later increasingly difficult. Existing AI photo search tools provide simple filters such as date, location, or object recognition but often fail when users search with personalized contextual queries like “escape room photos.” To bridge this gap, we propose MomenTag, an intelligent photo search system that combines natural language processing with personalized tag-based learning. Users can attach tags to selected photos, and the system leverages these examples to recognize and group similar images, effectively adapting to each individual’s unique contexts. This tag-driven few-shot learning enables the AI to continuously improve, while natural language queries provide an intuitive way to retrieve memories such as “trip with friends” or “birthday dinner.” To reduce the effort of manual labeling, the system also suggests relevant tags, helping users organize collections more efficiently. By combining computer vision, NLP, and personalized recommendations, our application goes beyond a simple image recognition to deliver context-aware photo retrieval that fits personal needs. 
+
+# Customer
+
+In general, the target customer of MomenTag includes people who take a lot of photos and want an easier way to organize them or find specific moments. More specifically, we target frequent camera users who wants to organize their photos in a more personalized way and search more efficiently.
+
+# Competitive Landscape
+
+MomenTag can 
+
+| Criteria | Baseline 1 | Baseline 2 | Baseline 3 | Ours(MomenTag) |
+|-|-|-|-|-|
+| Basic Filters (date, location) | | | | | 
+| Basic Tags | | | | |
+| Natural Language Search | | | | |
+| Tag-based Learning & Tag Recommendation | | | | |
+| Few-shot Personalization | | | | |
+
+- Baseline 1:
+- Baseline 2: 
+- Baseline 3:
+
+# Functional Requirements
+
 ## User Stories
 
 | Index | Key functionality | User Story | User Acceptance Criteria |
-|---|---|------------|--------------------------|
+|-|-|-|-|
 | **#1** | Natural language photo search | **As a** user with a large photo collection,<br> **I can** search photos using natural language,<br> **so that** I can quickly find the images I want. | **Scenario:**<br>  **Given** ,<br> **when** ,<br> **then** . |
 | **#2** | Personalized tags | **As a** user who struggles with ambiguous categories,<br> **I can** search by personalized tags,<br> **so that** I can easily locate and group photos that match my interests (e.g., escape room photos). | **Scenario:**<br>  **Given** ,<br> **when** ,<br> **then** . |
 | **#3** | Find similar photos effectively | **As a** user managing many photos,<br> **I can** filter by mood or theme tags,<br> **so that** I can select photos that fit a desired aesthetic for Instagram or product pages efficiently. | **Scenario:**<br>  **Given** ,<br> **when** ,<br> **then** . |
 | **#4** | Tag recommendations  | **As a** user who wants better photo organization,<br> **I can** automatically generate tags and approve them via a story feature,<br> **so that** my photos are effectively categorized without manual effort. | **Scenario:**<br>  **Given** ,<br> **when** ,<br> **then** . |
 | **#5** | Incomplete memory-based photo search | **As a** user with incomplete memories of a specific event,<br> **I can** search for photos related to that event,<br> **so that** I can find images even if I don’t remember all the details. | **Scenario:**<br>  **Given** ,<br> **when** ,<br> **then** . |
+
+# Non-functional Requirements
+- Response Latency: Natural language search queries and tag recommendations should be done in a reasonably short time.
+- Scalability: MomenTag can handle many photos.
+- Security: Customer's plain photo data should not be directly uploaded to remote servers.
+
+# User Interface Requirements
+- 
