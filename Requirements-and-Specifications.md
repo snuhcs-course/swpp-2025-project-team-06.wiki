@@ -45,16 +45,16 @@ MomenTag can
 
 # User Interface Requirements
 ## From Initial Setting to The Main Page
-<img width="1909" height="750" alt="image" src="https://github.com/user-attachments/assets/29d06afd-fa01-4820-a234-23c6c029d37e" />
+<img style="width:1909px; height:auto;" alt="image" src="https://github.com/user-attachments/assets/29d06afd-fa01-4820-a234-23c6c029d37e" />
 
 ## Main Page and Search
-<img width="1983" height="700" alt="image" src="https://github.com/user-attachments/assets/6dcbe55b-1f70-4bfb-99a8-3dc68c041683" />
+<img style="width:1983px; height:auto;" alt="image" src="https://github.com/user-attachments/assets/6dcbe55b-1f70-4bfb-99a8-3dc68c041683" />
 
 ## Pic Detail Pages
-<img width="885" height="1161" alt="image" src="https://github.com/user-attachments/assets/95199363-6421-46bf-88d7-7f408b5d02d9" />
+<img style="width:885px; height:auto;" alt="image" src="https://github.com/user-attachments/assets/95199363-6421-46bf-88d7-7f408b5d02d9" />
 
 ## Tag Album
-<img width="1411" height="1000" alt="image" src="https://github.com/user-attachments/assets/cab0b65d-708b-4e78-9130-06c80ab00cdc" />
+<img sytle="width:1411px; height:auto;" alt="image" src="https://github.com/user-attachments/assets/cab0b65d-708b-4e78-9130-06c80ab00cdc" />
 
 ## Story Pages
-<img width="1077" height="640" alt="image" src="https://github.com/user-attachments/assets/3a3f1b6b-9ccf-4236-aca9-f15e3cebd800" />
+<img style="width:1077px; height:auto;" alt="image" src="https://github.com/user-attachments/assets/3a3f1b6b-9ccf-4236-aca9-f15e3cebd800" />
