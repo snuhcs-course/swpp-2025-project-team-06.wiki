@@ -12,19 +12,13 @@ In general, the target customer of MomenTag includes people who take a lot of ph
 
 # Competitive Landscape
 
-MomenTag can 
-
-| Criteria | Baseline 1 | Baseline 2 | Baseline 3 | Ours(MomenTag) |
+| Criteria | Google Photo | Samsung Gallery | PicFind | Ours(MomenTag) |
 |-|-|-|-|-|
-| Basic Filters (date, location) | | | | | 
-| Basic Tags | | | | |
-| Natural Language Search | | | | |
-| Tag-based Learning & Tag Recommendation | | | | |
-| Few-shot Personalization | | | | |
-
-- Baseline 1:
-- Baseline 2: 
-- Baseline 3:
+| Metadata Filters | ⚠️ | ✅ | ❌ | ✅ | 
+| Photo Tagging | ⚠️ | ✅ | ❌ | ✅ |
+| Natural Language Search | ⚠️ | ✅ | ✅ | ✅ |
+| Tag Recommendation | ❌ | ✅ | ❌ | ✅ |
+| Few-shot Personalization | ❌ | ❌ | ❌ | ✅ |
 
 # Functional Requirements
 
