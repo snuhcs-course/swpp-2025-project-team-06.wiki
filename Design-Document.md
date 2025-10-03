@@ -6,6 +6,9 @@
 
 ## System Architecture
 
+<img style="width:1306px; height:auto" alt="system-architecture" src="https://github.com/user-attachments/assets/b1516d82-fafd-4f74-9d1a-6b642446fd0a" />
+
+
 ## Class Diagrams and Data Models
 
 ### Android Class Diagram
