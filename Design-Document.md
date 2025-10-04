@@ -17,6 +17,9 @@
 
 ### ER Diagram
 
+<img width="789" height="469" alt="image" src="https://github.com/user-attachments/assets/47422f79-ef89-4e6f-8c11-dbf0a98512ae" />
+
+
 # Testing Plan
 
 # Proof of Concept
