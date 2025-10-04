@@ -8,6 +8,9 @@
 
 <img style="width:1306px; height:auto" alt="system-architecture" src="https://github.com/user-attachments/assets/b1516d82-fafd-4f74-9d1a-6b642446fd0a" />
 
+The figure above illustrates the architecture of our application that integrates an Android frontend with a Django REST backend and multiple cloud-based resources. The frontend, built with Android and connected through Retrofit, communicates with the backend via RESTful APIs to handle user interactions such as uploading photos, tagging images, and retrieving semantic search results.
+
+On the backend, the application runs on Amazon EC2 using the Django REST Framework to process client requests, manage user data, and coordinate external services. When an image is uploaded, the backend utilizes a Vision Transformer model from Hugging Face for generating an embedding vector that captures the image’s semantic content. These embeddings are stored in Qdrant, a vector database optimized for similarity search, enabling fast and accurate retrieval of visually or contextually related images. Meanwhile, user profiles, authentication data, and metadata are maintained in Amazon RDS (MySQL), ensuring reliability and scalability. This modular architecture allows efficient communication between components and supports both high-performance vector search and flexible backend management for future expansion.
 
 ## Class Diagrams and Data Models
 
