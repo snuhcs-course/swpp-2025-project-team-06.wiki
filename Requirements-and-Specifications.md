@@ -39,16 +39,16 @@ In general, the target customer of MomenTag includes people who take a lot of ph
 
 # User Interface Requirements
 ## From Initial Setting to The Main Page
-<img style="width:1909px; height:auto;" alt="image" src="https://github.com/user-attachments/assets/29d06afd-fa01-4820-a234-23c6c029d37e" />
+<img style="width:500px; height:auto;" alt="image" src="https://github.com/user-attachments/assets/29d06afd-fa01-4820-a234-23c6c029d37e" />
 
 ## Main Page and Search
-<img style="width:1983px; height:auto;" alt="image" src="https://github.com/user-attachments/assets/6dcbe55b-1f70-4bfb-99a8-3dc68c041683" />
+<img style="width:500px; height:auto;" alt="image" src="https://github.com/user-attachments/assets/6dcbe55b-1f70-4bfb-99a8-3dc68c041683" />
 
 ## Pic Detail Pages
-<img style="width:885px; height:auto;" alt="image" src="https://github.com/user-attachments/assets/95199363-6421-46bf-88d7-7f408b5d02d9" />
+<img style="width:250px; height:auto;" alt="image" src="https://github.com/user-attachments/assets/95199363-6421-46bf-88d7-7f408b5d02d9" />
 
 ## Tag Album
-<img sytle="width:1411px; height:auto;" alt="image" src="https://github.com/user-attachments/assets/cab0b65d-708b-4e78-9130-06c80ab00cdc" />
+<img sytle="width:400px; height:auto;" alt="image" src="https://github.com/user-attachments/assets/cab0b65d-708b-4e78-9130-06c80ab00cdc" />
 
 ## Story Pages
-<img style="width:1077px; height:auto;" alt="image" src="https://github.com/user-attachments/assets/3a3f1b6b-9ccf-4236-aca9-f15e3cebd800" />
+<img style="width:300px; height:auto;" alt="image" src="https://github.com/user-attachments/assets/3a3f1b6b-9ccf-4236-aca9-f15e3cebd800" />
