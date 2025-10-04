@@ -1,3 +1,104 @@
+# 2025-10-04 PM 14:00
+
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Hyukjun Kwon
+- ✅ Yesterday: erd, PoC documentation
+- 🔧 Today: UI : documentation wrap-up, wireframe component revision
+- ⚠️ Blockers: None
+
+</details>
+
+
+
+# 2025-10-03 PM 14:00
+
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Hyukjun Kwon
+- ✅ Yesterday: wireframe component revision
+- 🔧 Today: UI : erd, PoC documentation
+- ⚠️ Blockers: None
+
+## Changmin Yun
+- ✅ Yesterday: Refine POC application
+- 🔧 Today: UI : Research competitive landscape, draft system architecture diagram
+- ⚠️ Blockers: None
+
+</details>
+
+
+
+# 2025-10-02 PM 13:00
+
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Mingi Kim
+- ✅ Yesterday: Paper Review & API Spec Draft
+- 🔧 Today: UI : API Spec Draft & Paper Review ( Wu_Fasion_IQ_A_New_Dataset ~ )
+- ⚠️ Blockers: train issue...
+
+## Hyukjun Kwon
+- ✅ Yesterday: WireFrame documentation, MediaStore follow up
+- 🔧 Today: UI : wireframe component revision
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: study about storing uri and variable renaming
+- 🔧 Today: UI : iter 1. demo meeting
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: Implement and evaluate tag-based search basic version
+- 🔧 Today: UI : Explore the better concept of tag-based search
+- ⚠️ Blockers: None
+
+## Changmin Yun
+- ✅ Yesterday: Implement embedding service POC app
+- 🔧 Today: UI : Deploy on ec2 for performance test
+- ⚠️ Blockers: None
+
+</details>
+
+
+
+# 2025-10-01 AM 10:00
+
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Mingi Kim
+- ✅ Yesterday: Apply Persona Feedback & API Spec draft
+- 🔧 Today: UI : Paper Review & API Spec Draft
+- ⚠️ Blockers: None
+
+## Changmin Yun
+- ✅ Yesterday: Test multilingual embedding model performance
+- 🔧 Today: UI : Implement simple embedding service for poc
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: Design document draft, Daily meeting log initialization, vector DB/embedding follow up
+- 🔧 Today: UI : WireFrame documentation, MediaStore follow up
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: Qdrant cluster set up and established a tag-based search structure using embeddings and annotations
+- 🔧 Today: UI : Implement and evaluate tag-based search
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: get albums and images from local storage
+- 🔧 Today: UI : study about storing uri and variable renaming
+- ⚠️ Blockers: None
+
+</details>
+
+
+
 # 2025-09-30 AM 11:00
 
 <details>
@@ -5,7 +106,7 @@
 
 ## Hyukjun Kwon
 - ✅ Yesterday: Req & Spec draft
-- 🔧 Today: UI : Design document draft
+- 🔧 Today: UI : Design document draft, Daily meeting log initialization, vector DB/embedding follow up
 - ⚠️ Blockers: None
 
 ## Junseop Byun
