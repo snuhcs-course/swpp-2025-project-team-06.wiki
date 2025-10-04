@@ -165,6 +165,7 @@ Tag-Embedding Search (top-10)
 | rbf | 0.31 | 0.00818 |
 
 Center-Recommend (top-10, $p=0.1$)
+
 | | Recommendation Accuracy | Total Time | time/sort |
 |-|-|-|-|
 | cos | 0.7 | 7.6 | 0.7333 |
