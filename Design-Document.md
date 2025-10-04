@@ -6,7 +6,7 @@
 
 ## System Architecture
 
-<img style="width:1306px; height:auto" alt="system-architecture" src="https://github.com/user-attachments/assets/b1516d82-fafd-4f74-9d1a-6b642446fd0a" />
+<img style="width:500px; height:auto" alt="system-architecture" src="https://github.com/user-attachments/assets/b1516d82-fafd-4f74-9d1a-6b642446fd0a" />
 
 The figure above illustrates the architecture of our application that integrates an Android frontend with a Django REST backend and multiple cloud-based resources. The frontend, built with Android and connected through Retrofit, communicates with the backend via RESTful APIs to handle user interactions such as uploading photos, tagging images, and retrieving semantic search results.
 
@@ -20,7 +20,7 @@ On the backend, the application runs on Amazon EC2 using the Django REST Framewo
 
 ### ER Diagram
 
-<img width="789" height="469" alt="image" src="https://github.com/user-attachments/assets/47422f79-ef89-4e6f-8c11-dbf0a98512ae" />
+<img width="700" height="400" alt="image" src="https://github.com/user-attachments/assets/47422f79-ef89-4e6f-8c11-dbf0a98512ae" />
 
 The schema consists of four main entities (User, Photos, Tags, and Photo_Tag) that together define how users, their uploaded photos, and associated semantic tags are connected.
 
@@ -120,8 +120,9 @@ After executing the semantic search on the two experiments TES and CVS, the phot
 3) Since two of the experiments were conducted on a single category, it is required to carry out the experiments for another categories. We might gain some information about which kind of categories work best or worst on the search.
 
 - An example from the results: the query was 'scissors' and the following two photos were included in the high rank of the result. The first one is correct, and the second one is wrong.
-<img style="width:200px; height:auto" alt="image" src="https://github.com/user-attachments/assets/90f53706-e594-4d06-a91e-3ab14db2314a" />
-<img style="width:100px; height:auto" alt="image" src="https://github.com/user-attachments/assets/0b607e3d-e575-4c00-8347-2369ab4269fe" />
+
+<img style="width:500px; height:auto" alt="image" src="https://github.com/user-attachments/assets/90f53706-e594-4d06-a91e-3ab14db2314a" />
+<img style="width:500px; height:auto" alt="image" src="https://github.com/user-attachments/assets/0b607e3d-e575-4c00-8347-2369ab4269fe" />
 
 ### Probabilistic Tagging for Recommendation
 
@@ -154,7 +155,7 @@ We have used the cosine similarity. This experiment is repeated through all the 
 
 Tag-Embedding Search (top-10)
 
-| | Search Accuracy | time/{textembedding+...} |
+| | Search Accuracy | time/(textembedding+...) |
 |-|-|-|
 | cos | 0.81 | 0.04464 |
 | euc | 0.31 | 0.01683 |
