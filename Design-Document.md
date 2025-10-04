@@ -22,6 +22,17 @@ On the backend, the application runs on Amazon EC2 using the Django REST Framewo
 
 <img width="789" height="469" alt="image" src="https://github.com/user-attachments/assets/47422f79-ef89-4e6f-8c11-dbf0a98512ae" />
 
+The schema consists of four main entities (User, Photos, Tags, and Photo_Tag) that together define how users, their uploaded photos, and associated semantic tags are connected.
+
+User table contains the information (username, password, and email) for each user. id is the primary key.
+
+Photos table contains information of the photos that are uploaded to the server. photo_id is the primary key, and id is a foreign key that indicates who posted the photo. photo_path_id is the photo id for using MediaStore url, so we can reconstruct the url to access via MediaStore api to load the photo. embedding field stores the photo’s semantic representation vector, which is primarily managed in Qdrant for fast similarity search but is also mirrored in the relational database for structural consistency and metadata queries. created_at, location_lat, location_lng is metadata of the photo. **Note that the photos itself is not uploaded and is kept safe in android local storage. Only its path id and metadata, and embedding are uploaded**
+
+The Tags table stores semantic labels and their corresponding embeddings, enabling flexible search and association with photos. 
+
+The Photo_Tag table serves as a junction entity, allowing many-to-many relationships between photos and tags, which captures the rich, dynamic connections between visual content and its conceptual meanings.
+
+By combining Qdrant for vector storage and MySQL for structured metadata, this hybrid design achieves the best of both worlds: efficient semantic retrieval through vector similarity search and reliable relational integrity for user and metadata management.
 
 # Testing Plan
 
