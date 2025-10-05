@@ -52,6 +52,699 @@ The Photo_Tag table serves as a junction entity, allowing many-to-many relations
 
 By combining Qdrant for vector storage and MySQL for structured metadata, this hybrid design achieves the best of both worlds: efficient semantic retrieval through vector similarity search and reliable relational integrity for user and metadata management.
 
+# API Specification
+
+## 1. Register (Sign Up) and Sign In
+
+### 1.1. Register - Create a new user account
+
+- HTTP Method: `POST`
+- URL Path: `/api/regi`
+- Description: Create an account using user email, password, and username
+
+#### Request Body (JSON)
+
+| Field Name | Type   | Required | Description                         |
+|-----------:|--------|:--------:|-------------------------------------|
+| email      | String |    O     | User email (account ID)             |
+| password   | String |    O     | Password (at least 8 characters, same rules apply) |
+| username   | String |    O     | User display name (nickname)        |
+
+Example:
+
+```http
+POST /api/regi
+Content-Type: application/json
+
+{
+  "email": "user@example.com",
+  "password": "password123",
+  "username": "testuser"
+}
+```
+
+#### Response
+
+| Field Name    | Type   | Required | Description |
+|---------------|--------|:--------:|-------------|
+| data.userId   | uuid   |    O     | User ID     |
+| data.email    | String |    O     | Registered email |
+| data.username | String |    O     | Nickname    |
+
+Success (201 Created) – registration completed
+
+```json
+{
+  "data": {
+    "userId": "uuid-for-user-1",
+    "email": "user@example.com",
+    "username": "testuser"
+  }
+}
+```
+
+Error (409 Conflict) – email already in use
+
+---
+
+### 1.2. Standard Sign In
+
+- HTTP Method: `POST`
+- URL Path: `/api/signin`
+- Description: Authenticate user and grant access (issue token?)
+
+#### Request Body (JSON)
+
+| Field Name | Type   | Required | Description               |
+|-----------:|--------|:--------:|---------------------------|
+| email      | String |    O     | Email used during registration |
+| password   | String |    O     | Password                  |
+
+Example:
+
+```http
+POST /api/signin
+Content-Type: application/json
+
+{
+  "email": "user@example.com",
+  "password": "password123"
+}
+```
+
+#### Response
+
+| Field Name       | Type   | Required | Description                          |
+|-----------------:|--------|:--------:|--------------------------------------|
+| data.accessToken | String |    O     | JWT access token (signed with secret)|
+
+Success (200 OK) – returns access token (in response header)
+
+```
+Authorization: ~~
+```
+
+Errors:
+
+| Status | When                                |
+|------:|-------------------------------------|
+| 400   | Bad request format (missing/invalid) |
+| 401   | Email or password mismatch          |
+| 423   | Account locked/disabled             |
+| 429   | Too many login attempts             |
+| 500   | Server error                        |
+
+---
+
+## 2. Initial Permission Sync
+
+Synchronize metadata for photos the app is allowed to access on the user's device.
+
+### 2.1. Sync Allowed Photos Metadata
+
+- HTTP Method: `POST`
+- URL Path: `/api/photos/sync`
+- Description: Upload metadata (or album metadata) of photos that the app is permitted to access on the device and store them on the server
+
+#### Request Body (JSON)
+
+> `photos` contains an array of photo objects
+
+| Field Name | Type   | Required | Description                                                |
+|-----------:|--------|:--------:|------------------------------------------------------------|
+| photoId    | uuid   |    O     | Unique photo identifier assigned by the app               |
+| filename   | String |    O     | Photo file name                                            |
+| createdAt  | String |    O     | Photo creation timestamp (e.g., `2025-09-15T10:30:00Z`)   |
+| location   | Object |    X     | Location info. May include `latitude` and `longitude`; can be `null` if absent |
+
+Example:
+
+```json
+{
+  "photos": [
+    {
+      "photoId": "uuid-for-photo-1",
+      "filename": "IMG_001.jpg",
+      "createdAt": "2025-09-15T10:30:00Z",
+      "location": {
+        "latitude": 37.5665,
+        "longitude": 126.9780
+      }
+    }
+  ]
+}
+```
+
+#### Response
+
+- Success (202 Accepted) – the sync request was accepted
+- Error (400 Bad Request) – invalid photo data format
+
+---
+
+### 2.2. Sync Allowed Album Metadata
+
+- HTTP Method: `POST`
+- URL Path: `/api/albums/sync`
+- Description: Upload metadata for albums the app is permitted to access on the device and store it on the server. An album groups multiple photos; each album has a unique ID and a list of photo IDs. Use this when permission is set at album level.
+
+#### Request Body (JSON)
+
+> `albums` contains an array of album objects
+
+| Field Name | Type       | Required | Description                         |
+|-----------:|------------|:--------:|-------------------------------------|
+| albumId    | uuid       |    O     | Unique album identifier assigned by the app |
+| title      | String     |    O     | Album name                          |
+| createdAt  | String     |    O     | Album creation timestamp (e.g., `2025-08-01T00:00:00Z`) |
+| photoIds   | Uuid Array |    O     | Array of `photoId` values included in the album |
+
+Example:
+
+```json
+{
+  "albums": [
+    {
+      "albumId": "uuid-for-album-1",
+      "title": "Screenshot",
+      "createdAt": "2025-08-01T00:00:00Z",
+      "photoIds": ["uuid-for-photo-1"]
+    }
+  ]
+}
+```
+
+#### Response
+
+- Success (202 Accepted) – the sync request was accepted
+- Error (400 Bad Request) – invalid album data format
+
+---
+
+## 3. Home Screen
+
+### 3.1. Tag Group Album View
+
+- HTTP Method: `GET`
+- URL Path: `/api/home/tags-view`
+- Description: Retrieve tag-based album information to render a grid of albums on the home screen
+- Request Params: none
+
+#### Response
+
+| Field Name    | Type   | Required | Description   |
+|--------------:|--------|:--------:|---------------|
+| tagId         | uuid   |    O     | Tag ID        |
+| tagName       | String |    O     | Tag name      |
+| photoCount    | Number |    O     | Number of photos |
+| coverPhotoUrl | String |    O     | Cover thumbnail URL |
+
+Success (200 OK) – returns tag-grouped album info
+
+```json
+{
+  "data": [
+    {
+      "tagId": "uuid-for-tag-1",
+      "tagName": "Travel",
+      "photoCount": 58,
+      "coverPhotoUrl": "https://.../thumb_101.jpg"
+    }
+  ]
+}
+```
+
+---
+
+### 3.2. Delete Tag Completely
+
+- HTTP Method: `DELETE`
+- URL Path: `/api/tags/{tagId}`
+- Description: Permanently remove a specific tag from the system (also removes it from photos that had the tag)
+
+Path Parameter:
+
+| Key   | Type | Required | Description      |
+|------:|------|:--------:|------------------|
+| tagId | uuid |    O     | ID of the tag to delete |
+
+Example:
+
+```http
+DELETE /api/tags/uuid-for-tag-1
+```
+
+#### Response
+
+| Field Name | Type | Required | Description |
+|-----------:|------|:--------:|-------------|
+| tagId      | uuid |    O     | Deleted tag ID |
+
+- Success (204 No Content) – returns only status code with no body on success
+- Error (404 Not Found) – tag not found
+
+---
+
+## 4. Search and Photo Details
+
+### 4.1. Keyword Photo Search
+
+- HTTP Method: `GET`
+- URL Path: `/api/search/photos`
+- Description: Search photos relevant to the user-provided query (`q`)
+
+Query Parameter:
+
+| Key | Type   | Required | Description |
+|----:|--------|:--------:|-------------|
+| q   | String |    O     | Search keyword(s) |
+
+Example:
+
+```http
+GET /api/search/photos?q=Seoul%20travel HTTP/1.1
+```
+
+#### Response
+
+| Field Name    | Type   | Required | Description     |
+|---------------|--------|:--------:|-----------------|
+| photoId       | uuid   |    O     | Photo ID        |
+| thumbnailUrl  | String |    O     | Thumbnail URL   |
+
+Success (200 OK) – returns list of photos matching the query
+
+```json
+{
+  "data": [
+    {
+      "photoId": "uuid-for-photo-1",
+      "thumbnailUrl": "https://.../thumb_101.jpg"
+    }
+  ]
+}
+```
+
+---
+
+### 4.2. AI Tag Recommendations for a Photo
+
+- HTTP Method: `GET`
+- URL Path: `/api/photos/{photoId}/tags/recommendations`
+- Description: Returns AI-recommended tags that would be suitable to add to the specified photo
+
+Path Parameter:
+
+| Key     | Type | Required | Description              |
+|--------:|------|:--------:|--------------------------|
+| photoId | uuid |    O     | Photo ID to get recommendations for |
+
+Example:
+
+```http
+GET /api/photos/uuid-for-photo-1/tags/recommendations
+```
+
+#### Response
+
+| Field Name | Type   | Required | Description   |
+|-----------:|--------|:--------:|---------------|
+| name       | String |    O     | Recommended tag name |
+
+Success (200 OK) – returns list of recommended tags
+
+```json
+{
+  "data": [
+    { "name": "sea" }
+  ]
+}
+```
+
+---
+
+### 4.3. Replace Photo's Tag List
+
+- HTTP Method: `PUT`
+- URL Path: `/api/photos/{photoId}/tags`
+- Description: Replace the tag list for a photo with the specified list
+
+Path Parameter:
+
+| Key     | Type | Required | Description         |
+|--------:|------|:--------:|---------------------|
+| photoId | Uuid |    O     | ID of the photo to update |
+
+Request Body (JSON):
+
+| Field Name | Type       | Required | Description          |
+|-----------:|------------|:--------:|----------------------|
+| tagIds    | Uuid Array |    O     | Array of tag IDs to set on the photo |
+
+Example:
+
+```http
+PUT /api/photos/uuid-for-photo-1/tags
+Content-Type: application/json
+
+{
+  "tagIds": ["uuid-for-tag-1"]
+}
+```
+
+Response (may vary by implementation):
+
+| Field Name | Type       | Required | Description |
+|-----------:|------------|:--------:|-------------|
+| tagIds     | Uuid Array |    O     | Array of tag IDs |
+
+Success (200 OK) – photo tags were successfully updated
+
+```json
+{
+  "data": [
+    { "tagId": "uuid-for-tag-1", "name": "Travel" }
+  ]
+}
+```
+
+---
+
+## 5. Tag-specific Features
+
+### 5.1. Get Photos by Tag
+
+- HTTP Method: `GET`
+- URL Path: `/api/tags/{tagId}/photos`
+- Description: Retrieve all photos associated with the selected tag (used from home or search screens)
+
+Path Parameter:
+
+| Key   | Type | Required | Description     |
+|------:|------|:--------:|-----------------|
+| tagId | uuid |    O     | Tag ID to query |
+
+Example:
+
+```http
+GET /api/tags/uuid-for-tag-1/photos HTTP/1.1
+```
+
+#### Response
+
+| Field Name    | Type   | Required | Description   |
+|--------------:|--------|:--------:|---------------|
+| tagId         | uuid   |    O     | Tag ID        |
+| tagName       | String |    O     | Tag name      |
+| photoId       | String |    O     | Photo ID      |
+| thumbnailUrl  | String |    O     | Thumbnail URL |
+
+Success (200 OK) – returns tag info and list of photos with that tag
+
+```json
+{
+  "data": {
+    "tagInfo": {
+      "tagId": "uuid-for-tag-1",
+      "tagName": "Travel"
+    },
+    "photos": [
+      { "photoId": "uuid-for-photo-1", "thumbnailUrl": "https://.../thumb_101.jpg" }
+    ]
+  }
+}
+```
+
+Error (404 Not Found) – tag with that `tagId` does not exist
+
+---
+
+### 5.2. Bulk Delete Photos
+
+- HTTP Method: `DELETE`
+- URL Path: `/api/delphotos`
+- Description: Permanently delete multiple photos on the device by passing multiple photo IDs
+
+Request Body (JSON):
+
+| Field Name | Type       | Required | Description                 |
+|-----------:|------------|:--------:|-----------------------------|
+| photoIds   | Uuid Array |    O     | Array of photo IDs to delete |
+
+Example:
+
+```http
+DELETE /api/delphotos
+Content-Type: application/json
+
+{
+  "photoIds": ["uuid-for-photo-1"]
+}
+```
+
+Response:
+
+- Success (200 OK) – requested photos were deleted
+- Error (400 Bad Request) – `photoIds` array is empty
+
+---
+
+## 6. Creating Tags
+
+### 6.1. Create a New Tag and Return Recommended Related Photos
+
+Create a new tag name and select base photos to attach; the response should also include recommended related photos.
+
+- HTTP Method: `POST`
+- URL Path: `/api/tags`
+- Description: Create a new tag and return recommended photos
+
+Request Body (JSON):
+
+| Key     | Type       | Required | Description                     |
+|--------:|------------|:--------:|---------------------------------|
+| tagName | String     |    O     | Name of the new tag             |
+| photoIds| Uuid Array |    O     | Photo IDs to initially attach to the tag |
+
+Example:
+
+```http
+POST /api/tags
+Content-Type: application/json
+
+{
+  "tagName": "Jeju Family Trip",
+  "photoIds": ["uuid-for-photo-1"]
+}
+```
+
+#### Response
+
+| Field Name   | Type  | Required | Description |
+|-------------:|-------|:--------:|-------------|
+| photoId      | uuid  |    O     | Photo ID    |
+| thumbnailUrl | String|    O     | Thumbnail URL |
+
+Success (201 Created) – returns created tag info and recommended photos
+
+```json
+{
+  "data": {
+    "createdTag": {
+      "tagId": "uuid-for-tag-15",
+      "tagName": "Jeju Family Trip"
+    },
+    "recommendedPhotos": [
+      { "photoId": "uuid-for-photo-2", "thumbnailUrl": "https://.../thumb_102.jpg" }
+    ]
+  }
+}
+```
+
+Error (409 Conflict) – tag name already exists
+
+---
+
+### 6.2. Add Photos to an Existing Tag
+
+- HTTP Method: `POST`
+- URL Path: `/api/tags/{tagId}/photos`
+- Description: Add multiple photos to a specific existing tag
+
+Path Parameter:
+
+| Key   | Type | Required | Description     |
+|------:|------|:--------:|-----------------|
+| tagId | uuid |    O     | Tag ID to add photos to |
+
+Request Body (JSON):
+
+| Field Name | Type       | Required | Description                 |
+|-----------:|------------|:--------:|-----------------------------|
+| photoIds   | Uuid Array |    O     | Array of photo IDs to add to the tag |
+
+Example:
+
+```http
+POST /api/tags/uuid-for-tag-15/photos
+Content-Type: application/json
+
+{
+  "photoIds": ["uuid-for-photo-2"]
+}
+```
+
+Response:
+
+- Success (201 Created) – photos added to tag
+- Error (404 Not_found) – non-existent photo or tag
+
+---
+
+## 7. Stories Features
+
+### 7.1. Story Photos Retrieval (with Recommended Tags)
+
+- HTTP Method: `GET`
+- URL Path: `/api/stories`
+- Description: Retrieve automatically generated story lists; each photo should include recommended tags
+
+Query Parameters:
+
+| Key      | Type   | Required | Description                                |
+|---------:|--------|:--------:|--------------------------------------------|
+| priority | String |    X     | Sorting criteria (`latest`, `recommended`) |
+
+Example:
+
+```http
+GET /api/stories?priority=latest
+```
+
+#### Response
+
+| Field Name      | Type   | Required | Description      |
+|----------------:|--------|:--------:|------------------|
+| photoId         | uuid   |    O     | Photo ID         |
+| originalUrl     | String |    O     | Original photo URL |
+| details         | Object |    X     | Photo details     |
+| recommendedTags | Object Array | O  | Array of recommended tags for the photo |
+
+`recommendedTags` item structure:
+
+| Field Name | Type   | Required | Description |
+|-----------:|--------|:--------:|-------------|
+| tagId      | uuid   |    O     | Tag ID      |
+| name       | String |    O     | Tag name    |
+
+Success (200 OK) – returns stories with photos and recommended tags
+
+```json
+{
+  "data": [
+    {
+      "title": "Last weekend, Seoul outing",
+      "photos": [
+        {
+          "photoId": "uuid-for-photo-210",
+          "originalUrl": "https://.../original_210.jpg",
+          "details": {},
+          "recommendedTags": [
+            { "tagId": "uuid-for-tag-25", "name": "sea" }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+---
+
+### 7.2. Select Recommended Tag for a Story Photo (A/B)
+
+- HTTP Method: `POST`
+- URL Path: `/api/photos/{photoId}/tags`
+- Description: Add a single tag to a photo — typically used in the Story UI where two AI-suggested tags are shown and one is chosen
+
+Path Parameter:
+
+| Key     | Type | Required | Description     |
+|--------:|------|:--------:|-----------------|
+| photoId | uuid |    O     | Photo ID to add the tag to |
+
+Request Body (JSON):
+
+| Key   | Type | Required | Description       |
+|------:|------|:--------:|-------------------|
+| tagId | uuid |    O     | ID of the tag to add |
+
+Example:
+
+```http
+POST /api/photos/uuid-for-photo-210/tags
+Content-Type: application/json
+
+{
+  "tagId": "uuid-for-tag-1"
+}
+```
+
+Response:
+
+- Success (201 Created)
+
+---
+
+### 7.3. Story Retrieval (Retrospective Use?)
+
+The app retrieves photos for stories automatically according to some criteria.
+
+- HTTP Method: `GET`
+- URL Path: `/api/stories`
+- Description: Retrieve automatically generated story lists. I suggested adding `priority` to specify sort order.
+
+Query Parameter:
+
+| Key      | Type   | Required | Description                         |
+|---------:|--------|:--------:|-------------------------------------|
+| priority | String |    X     | Sort order (e.g., `latest`, `recommended`) |
+
+Example:
+
+```http
+GET /api/v1/stories?priority=latest HTTP/1.1
+```
+
+#### Response
+
+Success (200 OK) – returns photos included in each story
+
+```json
+{
+  "isSuccess": true,
+  "code": 200,
+  "message": "Story retrieval successful",
+  "data": [
+    {
+      "title": "Last weekend, Seoul outing",
+      "photos": [
+        {
+          "photoId": "uuid-for-photo-210",
+          "originalUrl": "...",
+          "details": {}
+        },
+        {
+          "photoId": "uuid-for-photo-215",
+          "originalUrl": "...",
+          "details": {}
+        }
+      ]
+    }
+  ]
+}
+```
+
 # Testing Plan
 
 ## Unit Testing & Integration Testing
