@@ -1,3 +1,31 @@
+# 2025-10-05 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Soyoung Yoon
+- ✅ Yesterday: Follow up documentation and draw backend class diagram
+- 🔧 Today: UI : Weekly meeting, follow up wiki page and give feedback
+- ⚠️ Blockers: None
+
+## Mingi Kim
+- ✅ Yesterday: Updating the API Spec Draft to reflect the feedback
+- 🔧 Today: UI : Code review and finding UI/UX references
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: frontend class diagram and add API code
+- 🔧 Today: UI : Weekly meeting
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: documentation wrap-up
+- 🔧 Today: UI : Weekly meeting, iteration wrap-up
+- ⚠️ Blockers: None
+
+</details>
+
+
+
 # 2025-10-04 PM 14:00
 
 <details>
@@ -5,7 +33,27 @@
 
 ## Hyukjun Kwon
 - ✅ Yesterday: erd, PoC documentation
-- 🔧 Today: UI : documentation wrap-up, wireframe component revision
+- 🔧 Today: UI : documentation wrap-up
+- ⚠️ Blockers: None
+
+## Mingi Kim
+- ✅ Yesterday: API Spec Draft
+- 🔧 Today: UI : Updating the API Spec Draft to reflect the feedback
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: Prepare the tag search code for others to test
+- 🔧 Today: UI : Follow up documentation and draw backend class diagram
+- ⚠️ Blockers: None
+
+## Changmin Yun
+- ✅ Yesterday: Research competitive landscape, draft system architecture diagram
+- 🔧 Today: UI : Prepare iteration 1 demo
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: Discussion of tag-based learning methods
+- 🔧 Today: frontend class diagram and add API code
 - ⚠️ Blockers: None
 
 </details>
@@ -25,6 +73,21 @@
 ## Changmin Yun
 - ✅ Yesterday: Refine POC application
 - 🔧 Today: UI : Research competitive landscape, draft system architecture diagram
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: Consider various ideas for the tag search method
+- 🔧 Today: UI : Prepare the tag search code for others to test
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: iter 1. demo meeting
+- 🔧 Today: UI : Discussion about tag-based learning methods
+- ⚠️ Blockers: None
+
+## Mingi Kim
+- ✅ Yesterday: API Spec Draft & Paper Review ( Wu_Fasion_IQ_A_New_Dataset ~ )
+- 🔧 Today: UI : API Spec Draft
 - ⚠️ Blockers: None
 
 </details>
