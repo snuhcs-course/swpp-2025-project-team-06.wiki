@@ -59,7 +59,7 @@ After the user goes into the main page, he can see tag albums and a search bar. 
 These are the page to view a photo in more detail. Dark gray button represents current hashtags, and light gray button represents our models recommendation to the possible tags. User can get more recommendation by pressing + button. The user can add the tag by pressing a light gray hashtag button. Deleting the current tags can be done by long-pressing a dark gray hashtag button and pressing x. 
 
 ## Tag Album
-<img sytle="width:400px; height:auto;" alt="image" src="https://github.com/user-attachments/assets/cab0b65d-708b-4e78-9130-06c80ab00cdc" />
+<img sytle="width:300px; height:auto;" alt="image" src="https://github.com/user-attachments/assets/cab0b65d-708b-4e78-9130-06c80ab00cdc" />
 
 This is the tag album, where photos categorized with the tag is clustered.
 
