@@ -135,8 +135,8 @@ After executing the semantic search on the two experiments TES and CVS, the phot
 
 - An example from the results: the query was 'scissors' and the following two photos were included in the high rank of the result. The first one is correct, and the second one is wrong.
 
-<img style="width:500px; height:auto" alt="image" src="https://github.com/user-attachments/assets/90f53706-e594-4d06-a91e-3ab14db2314a" />
-<img style="width:500px; height:auto" alt="image" src="https://github.com/user-attachments/assets/0b607e3d-e575-4c00-8347-2369ab4269fe" />
+<img style="width:300px; height:auto" alt="image" src="https://github.com/user-attachments/assets/90f53706-e594-4d06-a91e-3ab14db2314a" />
+<img style="width:300px; height:auto" alt="image" src="https://github.com/user-attachments/assets/0b607e3d-e575-4c00-8347-2369ab4269fe" />
 
 ### Probabilistic Tagging for Recommendation
 
