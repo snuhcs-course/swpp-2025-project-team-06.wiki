@@ -54,9 +54,9 @@ By combining Qdrant for vector storage and MySQL for structured metadata, this h
 
 # API Specification
 
-## 1. Register (Sign Up) and Sign In
+## Register (Sign Up) and Sign In
 
-### 1.1. Register - Create a new user account
+### Register - Create a new user account
 
 - HTTP Method: `POST`
 - URL Path: `/api/regi`
@@ -107,7 +107,7 @@ Error (409 Conflict) – email already in use
 
 ---
 
-### 1.2. Standard Sign In
+### Standard Sign In
 
 - HTTP Method: `POST`
 - URL Path: `/api/signin`
@@ -156,11 +156,11 @@ Errors:
 
 ---
 
-## 2. Initial Permission Sync
+## Initial Permission Sync
 
 Synchronize metadata for photos the app is allowed to access on the user's device.
 
-### 2.1. Sync Allowed Photos Metadata
+### Sync Allowed Photos Metadata
 
 - HTTP Method: `POST`
 - URL Path: `/api/photos/sync`
@@ -202,7 +202,7 @@ Example:
 
 ---
 
-### 2.2. Sync Allowed Album Metadata
+### Sync Allowed Album Metadata
 
 - HTTP Method: `POST`
 - URL Path: `/api/albums/sync`
@@ -241,9 +241,9 @@ Example:
 
 ---
 
-## 3. Home Screen
+## Home Screen
 
-### 3.1. Tag Group Album View
+### Tag Group Album View
 
 - HTTP Method: `GET`
 - URL Path: `/api/home/tags-view`
@@ -276,7 +276,7 @@ Success (200 OK) – returns tag-grouped album info
 
 ---
 
-### 3.2. Delete Tag Completely
+### Delete Tag Completely
 
 - HTTP Method: `DELETE`
 - URL Path: `/api/tags/{tagId}`
@@ -305,9 +305,9 @@ DELETE /api/tags/uuid-for-tag-1
 
 ---
 
-## 4. Search and Photo Details
+## Search and Photo Details
 
-### 4.1. Keyword Photo Search
+### Keyword Photo Search
 
 - HTTP Method: `GET`
 - URL Path: `/api/search/photos`
@@ -347,7 +347,7 @@ Success (200 OK) – returns list of photos matching the query
 
 ---
 
-### 4.2. AI Tag Recommendations for a Photo
+### AI Tag Recommendations for a Photo
 
 - HTTP Method: `GET`
 - URL Path: `/api/photos/{photoId}/tags/recommendations`
@@ -383,7 +383,7 @@ Success (200 OK) – returns list of recommended tags
 
 ---
 
-### 4.3. Replace Photo's Tag List
+### Replace Photo's Tag List
 
 - HTTP Method: `PUT`
 - URL Path: `/api/photos/{photoId}/tags`
@@ -430,9 +430,9 @@ Success (200 OK) – photo tags were successfully updated
 
 ---
 
-## 5. Tag-specific Features
+## Tag-specific Features
 
-### 5.1. Get Photos by Tag
+### Get Photos by Tag
 
 - HTTP Method: `GET`
 - URL Path: `/api/tags/{tagId}/photos`
@@ -479,7 +479,7 @@ Error (404 Not Found) – tag with that `tagId` does not exist
 
 ---
 
-### 5.2. Bulk Delete Photos
+### Bulk Delete Photos
 
 - HTTP Method: `DELETE`
 - URL Path: `/api/delphotos`
@@ -509,9 +509,9 @@ Response:
 
 ---
 
-## 6. Creating Tags
+## Creating Tags
 
-### 6.1. Create a New Tag and Return Recommended Related Photos
+### Create a New Tag and Return Recommended Related Photos
 
 Create a new tag name and select base photos to attach; the response should also include recommended related photos.
 
@@ -565,7 +565,7 @@ Error (409 Conflict) – tag name already exists
 
 ---
 
-### 6.2. Add Photos to an Existing Tag
+### Add Photos to an Existing Tag
 
 - HTTP Method: `POST`
 - URL Path: `/api/tags/{tagId}/photos`
@@ -601,9 +601,9 @@ Response:
 
 ---
 
-## 7. Stories Features
+## Stories Features
 
-### 7.1. Story Photos Retrieval (with Recommended Tags)
+### Story Photos Retrieval (with Recommended Tags)
 
 - HTTP Method: `GET`
 - URL Path: `/api/stories`
@@ -661,7 +661,7 @@ Success (200 OK) – returns stories with photos and recommended tags
 
 ---
 
-### 7.2. Select Recommended Tag for a Story Photo (A/B)
+### Select Recommended Tag for a Story Photo (A/B)
 
 - HTTP Method: `POST`
 - URL Path: `/api/photos/{photoId}/tags`
@@ -696,7 +696,7 @@ Response:
 
 ---
 
-### 7.3. Story Retrieval (Retrospective Use?)
+### Story Retrieval (Retrospective Use?)
 
 The app retrieves photos for stories automatically according to some criteria.
 
