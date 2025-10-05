@@ -54,6 +54,55 @@ By combining Qdrant for vector storage and MySQL for structured metadata, this h
 
 # Testing Plan
 
+## Unit Testing & Integration Testing
+
+### Android Frontend
+- Unit Test: jUnit
+- Integration Test: jUnit + Compose UI Test
+
+The Android application follows the MVVM architecture. Therefore the logic is concentrated in the Repository and ViewModel layers.
+For unit testing, we employ JUnit to validate core logic and synchronization between the local and remote repositories. Mock objects and MockWebServer are used for simulating network responses without depending on actual backend communication.
+
+Since we use Jetpack Compose in our project, and composable functions are declarative without business logic, they are not a direct subject of unit test. Instead, integration tests using JUnit and Compose UI Test are performed to ensure that user interactions trigger the expected ViewModel updates and UI state changes correctly. The Compose UI Test enables simulation of user activities such as pressing the button and navigating through pages.
+
+### Backend
+- Unit Test: unittest + DRF APITestCase
+- Integration Test: DRF APIClient
+
+For backend testing, we use Python’s unittest framework and Django REST Framework’s APITestCase to perform unit tests on models, serializers, and views. For integration test, we use the DRF APIClient to simulate API requests and responses. These tests simulates interactions between models, serializers, and views. 
+
+By combining these tests, we ensure data consistency between our relational database and Qdrant, and verify that both systems work properly under realistic client actions. 
+
+## Acceptance Testing
+
+These are the five user stories for user acceptance testing. 
+
+### Natural language photo search
+As a user with a large photo collection,
+I can search photos using natural language,
+so that I can quickly find the images I want.
+
+### Personalized Tags
+As a user who struggles with ambiguous categories,
+I can search by personalized tags,
+so that I can easily locate and group photos that match my interests (e.g., escape room photos).
+
+### Find similar photos effectively
+As a user managing many photos,
+I can filter by mood or theme tags,
+so that I can select photos that fit a desired aesthetic for Instagram or product pages efficiently.
+
+### Tag recommendations
+
+As a user who wants better photo organization,
+I can automatically generate tags and approve them via a story feature,
+so that my photos are effectively categorized without manual effort.
+
+### Incomplete memory-based photo search
+As a user with incomplete memories of a specific event,
+I can search for photos related to that event,
+so that I can find images even if I don’t remember all the details.
+
 # Proof of Concept
 
 ## Embedding & Natural Language Query Experiments
