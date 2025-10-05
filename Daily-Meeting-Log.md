@@ -22,6 +22,11 @@
 - 🔧 Today: UI : Weekly meeting, iteration wrap-up
 - ⚠️ Blockers: None
 
+## Changmin Yun
+- ✅ Yesterday: Prepare iteration 1 demo
+- 🔧 Today: UI : Weekly meeting, paper review(FashionIQ)
+- ⚠️ Blockers: None
+
 </details>
 
 
@@ -252,6 +257,11 @@
 
 ## Hyukjun Kwon
 - ✅ Yesterday: Prepare for document initialization
+- 🔧 Today: Weekly meeting
+- ⚠️ Blockers: None
+
+## Mingi Kim
+- ✅ Yesterday: Interview participants who have more than 50,000 photos.
 - 🔧 Today: Weekly meeting
 - ⚠️ Blockers: None
 
