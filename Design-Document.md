@@ -1,7 +1,7 @@
 # Document Revision History
 | Date | Version | Details |
 |-|-|-|
-
+| 2025/10/05 | v1.0 | Initial Documentation |
 # System Design
 
 ## System Architecture
@@ -15,8 +15,26 @@ On the backend, the application runs on Amazon EC2 using the Django REST Framewo
 ## Class Diagrams and Data Models
 
 ### Android Class Diagram
+<img style="width:1000px; height:auto" alt="image" src="https://github.com/user-attachments/assets/73de8a6d-71b3-425f-88fd-38b25b03f81e" />
+
+This is a class diagram of an Android application designed based on the MVVM (Model-View-ViewModel) architecture. It is structured as follows:
+View (UI Layer)
+- MainActivity: The app's entry point
+- AppNavigation: Manages navigation between screens using a Navigation Component
+- Screens (HomeScreen, LocalPhotoScreen, AlbumScreen, etc.): Composable functions that compose each UI screen. These screens are updated based on data status changes.
+ViewModel
+- LocalViewModel: Manages local data
+- ServerViewModel: Manages data received from a remote server
+Model
+- Repository (LocalRepository, RemoteRepository): Abstracts the data source and separates it from the ViewModel
+- Data Source: Implements APIService via Retrofit and communicates with the server
+- Data Class: Tag, Photo, Album
 
 ### Backend Class Diagram
+
+<img style="width:700px; height:auto;" alt="image" src="https://github.com/user-attachments/assets/721a95b4-e98c-4aa1-87da-b7c5450f33c2" />
+
+This class diagram outlines the backend architecture for the MomenTag app, a photo management system designed for tag-based searching and recommendations. The core components are the User, Photos, and Tags classes. The User class manages user accounts and authentication. The Photos class stores image data, including crucial attributes like a vector embedding and location data, which enable semantic search and location-based filtering. The Tags class allows users to create personalized tags, which also have their own embedding vector for similarity comparisons. A many-to-many relationship between photos and tags is established through the Photo_Tag join table, allowing a single photo to have multiple tags and a single tag to be applied to many photos. This structure supports key functionalities like searching photos via tags, adding or changing a photo's tags, and generating recommendations within the MomenTag application.
 
 ### ER Diagram
 
@@ -45,34 +63,30 @@ By combining Qdrant for vector storage and MySQL for structured metadata, this h
 - Text embedding model: clip-ViT-B-32-multilingual
 - Image embedding model: clip-ViT-B-32
 - Dataset: COCO 2017 validation set (5000 images, ~778MB): Each image is labeled with some categories.
+- Metric: Cosine similarity
 - Total embedding time: 28s
 
 ### Natural Language Query (Semantic Search)
 
 - Query Processing: Naive (embedded the whole query as a single block)
 - Time: All the query took less then 1 second
-- Query: 갈색 개 
-<img width="1836" style="height:500px; width:auto" alt="image" src="https://github.com/user-attachments/assets/50a7409b-2aa2-41fb-b9b2-a97d7081d9c3" />
-<br>
-<br>
-
-- Query: 공연을 준비하는 밴드
-<img width="1766" style="height:500px; width:auto" alt="image" src="https://github.com/user-attachments/assets/d4bdec3f-5e10-4630-8425-3db760e02716" />
-<br>
-<br>
-
-- Query: 카페에서 노트북으로 일하는 모습
-<img width="1811" style="height:500px; width:auto" alt="image" src="https://github.com/user-attachments/assets/66323db5-146c-4a32-bd05-ec4abbfa16b3" />
+- Query: 도시의 야경
+<img style="width:1189px; height:auto" alt="image1" src="https://github.com/user-attachments/assets/9c776cbd-2677-4b40-8b8c-fc222413ca4f" />
 <br>
 <br>
 
 - Query: 평화로운 시골 풍경
-<img width="1766" style="height:500px; width:auto" alt="image" src="https://github.com/user-attachments/assets/44dc9dbd-72ba-484a-a6bd-a16b44af1fbc" />
+<img style="width:1225px; height:auto" alt="image2" src="https://github.com/user-attachments/assets/b1262532-6f50-4163-b981-a7f09a3461bd" />
+<br>
+<br>
+
+- Query: 갈색 개
+<img style="width:1232px; height:auto" alt="result0" src="https://github.com/user-attachments/assets/9801db27-573b-4161-a95f-d8afa08a4265" />
 <br>
 <br>
 
 - Query: 현대적인 건물 사이로 보이는 하늘
-<img width="1766" style="height:500px; width:auto" alt="image" src="https://github.com/user-attachments/assets/fff33ce3-a34f-4231-997f-7e9f027d0a53" />
+<img style="width:1219; height:auto" alt="result3" src="https://github.com/user-attachments/assets/e486d52d-01c7-4986-a60d-6b143220aeac" />
 <br>
 <br>
 
@@ -96,7 +110,7 @@ By combining Qdrant for vector storage and MySQL for structured metadata, this h
 - Method: We compare the two vectors: an embedding of a tag, and its corresponding center vector. In this experiment, the corresponding center vector was set as the arithmetic mean of multiple embeddings whose original photo has the tag. The cosine similarity was used as the metric.
 - Result: The cosine similarity between an embedding of a tag and its corresponding center vector is around 0.3.
 
-### Comparing Naive Tag-Embedding Search and Center Vector Search
+### Comparing Naive Tag-Embedding Search with Center Vector Search
 
 - Method: Two experiments were carried out. Before conducting the experiments, a category was chosen and all the photos that were categorized as the category was tagged. In this experiment, the number of photos that were included in this category was 65 out of 5000. 
 
@@ -155,7 +169,7 @@ We have used the cosine similarity. This experiment is repeated through all the 
 
 Tag-Embedding Search (top-10)
 
-| | Search Accuracy | time/(textembedding+...) |
+| | Search Accuracy | Time of Text Embedding and Sorting |
 |-|-|-|
 | cos | 0.81 | 0.04464 |
 | euc | 0.31 | 0.01683 |
@@ -166,13 +180,13 @@ Tag-Embedding Search (top-10)
 
 Center-Recommend (top-10, $p=0.1$)
 
-| | Recommendation Accuracy | Total Time | time/sort |
-|-|-|-|-|
-| cos | 0.7 | 7.6 | 0.7333 |
-| euc | 0.73 | 0.79 | 0.00597 |
-| man | 0.71 | 0.85 | 0.00566 |
-| lin(dot) | 0.52 | 4.05 | 0.01402 |
-| pol | 0.5 | 1.5 | 0.01861 |
-| rbf | 0.7 | 0.01 | 0.00334 | 
+| | Recommendation Accuracy | Time of Sorting |
+|-|-|-|
+| cos | 0.7 | 0.07333 |
+| euc | 0.73 | 0.00597 |
+| man | 0.71 | 0.00566 |
+| lin(dot) | 0.52 | 0.01402 |
+| pol | 0.5 | 0.01861 |
+| rbf | 0.7 | 0.00334 | 
 
 - Analysis: There are some difference in accuracy but, there is no dramatic improvement from cosine similarity. However, the difference in total time is significant. Also, between the two experiments, the most effective metric was different. Because the RBF kernel is nonlinear and local in its nature, it is not well-suited for text embeddings, which are characterized by abstraction; however, it performs well in center-based approaches where points are truly close in distance.
