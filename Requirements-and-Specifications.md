@@ -21,6 +21,10 @@ In general, the target customer of MomenTag includes people who take a lot of ph
 | Tag Recommendation | ❌ | ✅ | ❌ | ✅ |
 | Few-shot Personalization | ❌ | ❌ | ❌ | ✅ |
 
+- Google photo provides basic metadata filtering, photo tagging via short description, and natural language search on images. However, its date filter only work on explicit form (e.g., Sep-2024), and its search terms tend to be too broad.
+- Samsung gallery supports numerous features, including natural language search and automatic tag recommendations. However, it suggests the most recently used tags rather than the most contextually appropriate ones, meaning it falls short on few-shot personalization.
+- PicFind offers local image search using on-device AI. Nevetheless, it lacks metadata filter or tagging features, which means it fulfills only one criterion of our research.
+
 # Functional Requirements
 
 ## User Stories
