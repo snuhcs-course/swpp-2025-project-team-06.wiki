@@ -2,6 +2,7 @@
 | Date | Version | Details |
 |-|-|-|
 | 2025/10/05 | v1.0 | Initial Documentation |
+| 2025/10/10 | v1.1 | Update API Specifitation |
 # System Design
 
 ## System Architecture
@@ -54,696 +55,523 @@ By combining Qdrant for vector storage and MySQL for structured metadata, this h
 
 # API Specification
 
-## Register (Sign Up) and Sign In
+## Authentication APIs
 
-### Register - Create a new user account
+### Sign up
 
-- HTTP Method: `POST`
-- URL Path: `/api/regi`
-- Description: Create an account using user email, password, and username
+<details>
+  <summary><b>POST /api/auth/signup/</b></summary>
 
-#### Request Body (JSON)
+  Create a new user account.
 
-| Field Name | Type   | Required | Description                         |
-|-----------:|--------|:--------:|-------------------------------------|
-| email      | String |    O     | User email (account ID)             |
-| password   | String |    O     | Password (at least 8 characters, same rules apply) |
-| username   | String |    O     | User display name (nickname)        |
+  **Request**
 
-Example:
+  | Field Name | Type   | Required | Description            |
+  |-----------:|--------|:--------:|------------------------|
+  | username   | String |    O     | username of the user   |
+  | password   | String |    O     | password of the user   |
+  | email      | String |    O     | email of the user      |
 
-```http
-POST /api/regi
-Content-Type: application/json
+  **Response**
 
-{
-  "email": "user@example.com",
-  "password": "password123",
-  "username": "testuser"
-}
-```
+  | Field Name | Type | Description      |
+  |-----------:|------|------------------|
+  | id         | UUID | id of the user   |
 
-#### Response
+  - 201 Created: Success
+  - 400 Bad Request: Request form mismatch
+  - 409 Conflict: Email already in use
 
-| Field Name    | Type   | Required | Description |
-|---------------|--------|:--------:|-------------|
-| data.userId   | uuid   |    O     | User ID     |
-| data.email    | String |    O     | Registered email |
-| data.username | String |    O     | Nickname    |
+</details>
 
-Success (201 Created) – registration completed
+### Sign in
 
-```json
-{
-  "data": {
-    "userId": "uuid-for-user-1",
-    "email": "user@example.com",
-    "username": "testuser"
-  }
-}
-```
+<details>
+  <summary><b>POST /api/auth/signin/</b></summary>
 
-Error (409 Conflict) – email already in use
+  Sign in a user.
 
----
+  **Request**
 
-### Standard Sign In
+  | Field Name | Type   | Required | Description          |
+  |-----------:|--------|:--------:|----------------------|
+  | email      | String |    O     | email of the user    |
+  | password   | String |    O     | password of the user |
 
-- HTTP Method: `POST`
-- URL Path: `/api/signin`
-- Description: Authenticate user and grant access (issue token?)
+  **Response**
 
-#### Request Body (JSON)
+  | Field Name    | Type   | Description    |
+  |--------------:|--------|----------------|
+  | access_token  | String | access token   |
+  | refresh_token | String | refresh token  |
 
-| Field Name | Type   | Required | Description               |
-|-----------:|--------|:--------:|---------------------------|
-| email      | String |    O     | Email used during registration |
-| password   | String |    O     | Password                  |
+  - 200 OK: Success
+  - 400 Bad Request: Request form mismatch or No such user
+  - 401 Unauthorized: Wrong email or password
 
-Example:
+</details>
 
-```http
-POST /api/signin
-Content-Type: application/json
+### Sign out
 
-{
-  "email": "user@example.com",
-  "password": "password123"
-}
-```
+<details>
+  <summary><b>POST /api/auth/signout/</b></summary>
 
-#### Response
+  Sign out a user.
 
-| Field Name       | Type   | Required | Description                          |
-|-----------------:|--------|:--------:|--------------------------------------|
-| data.accessToken | String |    O     | JWT access token (signed with secret)|
+  **Request**
 
-Success (200 OK) – returns access token (in response header)
+  | Field Name    | Type   | Required | Description   |
+  |--------------:|--------|:--------:|---------------|
+  | refresh_token | String |    O     | refresh token |
 
-```
-Authorization: ~~
-```
+  **Response**
 
-Errors:
+  Empty response body.
 
-| Status | When                                |
-|------:|-------------------------------------|
-| 400   | Bad request format (missing/invalid) |
-| 401   | Email or password mismatch          |
-| 423   | Account locked/disabled             |
-| 429   | Too many login attempts             |
-| 500   | Server error                        |
+  - 204 No Content: Success
+  - 400 Bad Request: Request form mismatch
+  - 401 Unauthorized: The refresh token is expired
 
----
+</details>
 
-## Initial Permission Sync
+### Refresh token
 
-Synchronize metadata for photos the app is allowed to access on the user's device.
+<details>
+  <summary><b>POST /api/auth/refresh/</b></summary>
 
-### Sync Allowed Photos Metadata
+  Generate a new access token.
 
-- HTTP Method: `POST`
-- URL Path: `/api/photos/sync`
-- Description: Upload metadata (or album metadata) of photos that the app is permitted to access on the device and store them on the server
+  **Request**
 
-#### Request Body (JSON)
+  | Field Name    | Type   | Required | Description   |
+  |--------------:|--------|:--------:|---------------|
+  | refresh_token | String |    O     | refresh token |
 
-> `photos` contains an array of photo objects
+  **Response**
 
-| Field Name | Type   | Required | Description                                                |
-|-----------:|--------|:--------:|------------------------------------------------------------|
-| photoId    | uuid   |    O     | Unique photo identifier assigned by the app               |
-| filename   | String |    O     | Photo file name                                            |
-| createdAt  | String |    O     | Photo creation timestamp (e.g., `2025-09-15T10:30:00Z`)   |
-| location   | Object |    X     | Location info. May include `latitude` and `longitude`; can be `null` if absent |
+  | Field Name   | Type   | Description  |
+  |-------------:|--------|--------------|
+  | access_token | String | access token |
 
-Example:
+  - 200 OK: Success
+  - 400 Bad Request: Request form mismatch
+  - 401 Unauthorized: The refresh token is expired or wrong
 
-```json
-{
-  "photos": [
-    {
-      "photoId": "uuid-for-photo-1",
-      "filename": "IMG_001.jpg",
-      "createdAt": "2025-09-15T10:30:00Z",
-      "location": {
-        "latitude": 37.5665,
-        "longitude": 126.9780
-      }
-    }
-  ]
-}
-```
+</details>
 
-#### Response
+## Gallery APIs
 
-- Success (202 Accepted) – the sync request was accepted
-- Error (400 Bad Request) – invalid photo data format
+### Retrieve photo list
 
----
+<details>
+  <summary><b>GET /api/photos/</b></summary>
 
-### Sync Allowed Album Metadata
+  Get all the photos the user has uploaded.
 
-- HTTP Method: `POST`
-- URL Path: `/api/albums/sync`
-- Description: Upload metadata for albums the app is permitted to access on the device and store it on the server. An album groups multiple photos; each album has a unique ID and a list of photo IDs. Use this when permission is set at album level.
+  **Request**
 
-#### Request Body (JSON)
+  Empty request body.
 
-> `albums` contains an array of album objects
+  **Response**
 
-| Field Name | Type       | Required | Description                         |
-|-----------:|------------|:--------:|-------------------------------------|
-| albumId    | uuid       |    O     | Unique album identifier assigned by the app |
-| title      | String     |    O     | Album name                          |
-| createdAt  | String     |    O     | Album creation timestamp (e.g., `2025-08-01T00:00:00Z`) |
-| photoIds   | Uuid Array |    O     | Array of `photoId` values included in the album |
+  | Field Name     | Type        | Description                       |
+  |---------------:|-------------|-----------------------------------|
+  | photos         | Array       | array of photo objects            |
+  | photo_id       | UUID        | photo id                          |
+  | photo_path_id  | Integer     | photo path id for MediaStore url  |
 
-Example:
+  - 200 OK: Success
+  - 400 Bad Request: Request form mismatch
+  - 401 Unauthorized: The refresh token is expired
 
-```json
-{
-  "albums": [
-    {
-      "albumId": "uuid-for-album-1",
-      "title": "Screenshot",
-      "createdAt": "2025-08-01T00:00:00Z",
-      "photoIds": ["uuid-for-photo-1"]
-    }
-  ]
-}
-```
+</details>
 
-#### Response
+### Retrieve photo detail
 
-- Success (202 Accepted) – the sync request was accepted
-- Error (400 Bad Request) – invalid album data format
+<details>
+  <summary><b>GET /api/photos/{photo_id}/</b></summary>
 
----
+  Get detailed information of tags of a single photo.
 
-## Home Screen
+  **Request**
 
-### Tag Group Album View
+  Empty request body.
 
-- HTTP Method: `GET`
-- URL Path: `/api/home/tags-view`
-- Description: Retrieve tag-based album information to render a grid of albums on the home screen
-- Request Params: none
+  **Response**
 
-#### Response
+  | Field Name    | Type    | Description                      |
+  |--------------:|---------|----------------------------------|
+  | photo_path_id | Integer | photo path id for MediaStore url |
+  | tags          | Array   | array of tag objects             |
+  | tag_id        | UUID    | tag id                           |
+  | tag           | String  | tag name                         |
 
-| Field Name    | Type   | Required | Description   |
-|--------------:|--------|:--------:|---------------|
-| tagId         | uuid   |    O     | Tag ID        |
-| tagName       | String |    O     | Tag name      |
-| photoCount    | Number |    O     | Number of photos |
-| coverPhotoUrl | String |    O     | Cover thumbnail URL |
+  - 200 OK: Success
+  - 400 Bad Request: Request form mismatch
+  - 401 Unauthorized: The refresh token is expired
+  - 404 Not Found: No photo with photo_id as its id
 
-Success (200 OK) – returns tag-grouped album info
+</details>
 
-```json
-{
-  "data": [
-    {
-      "tagId": "uuid-for-tag-1",
-      "tagName": "Travel",
-      "photoCount": 58,
-      "coverPhotoUrl": "https://.../thumb_101.jpg"
-    }
-  ]
-}
-```
+### Upload photos
 
----
+<details>
+  <summary><b>POST /api/photos/</b></summary>
 
-### Delete Tag Completely
+  Upload photos to the backend.
 
-- HTTP Method: `DELETE`
-- URL Path: `/api/tags/{tagId}`
-- Description: Permanently remove a specific tag from the system (also removes it from photos that had the tag)
+  **Request**
 
-Path Parameter:
+  | Field Name    | Type     | Required | Description                      |
+  |--------------:|----------|:--------:|----------------------------------|
+  | photos        | Array    |    O     | array of photo objects           |
+  | photo         | File     |    O     | photo file                       |
+  | filename      | String   |    O     | the name of the photo            |
+  | photo_path_id | Integer  |    O     | photo path id for MediaStore url |
+  | created_at    | DateTime |    O     | when is the photo created        |
+  | location      | Object   |    O     | location object                  |
+  | lat           | Float    |    O     | latitude                         |
+  | lng           | Float    |    O     | longitude                        |
 
-| Key   | Type | Required | Description      |
-|------:|------|:--------:|------------------|
-| tagId | uuid |    O     | ID of the tag to delete |
+  **Response**
 
-Example:
+  | Field Name | Type  | Description                        |
+  |-----------:|-------|------------------------------------|
+  | photo_ids  | Array | array of photo id objects          |
+  | photo_id   | UUID  | primary key for the Photos table   |
 
-```http
-DELETE /api/tags/uuid-for-tag-1
-```
+  - 200 OK: Success
+  - 400 Bad Request: Request form mismatch
+  - 401 Unauthorized: The refresh token is expired
 
-#### Response
+</details>
 
-| Field Name | Type | Required | Description |
-|-----------:|------|:--------:|-------------|
-| tagId      | uuid |    O     | Deleted tag ID |
+### Delete a photo
 
-- Success (204 No Content) – returns only status code with no body on success
-- Error (404 Not Found) – tag not found
+<details>
+  <summary><b>DELETE /api/photos/{photo_id}/</b></summary>
 
----
+  Delete a photo from the app.
 
-## Search and Photo Details
+  **Request**
 
-### Keyword Photo Search
+  Empty request body.
 
-- HTTP Method: `GET`
-- URL Path: `/api/search/photos`
-- Description: Search photos relevant to the user-provided query (`q`)
+  **Response**
 
-Query Parameter:
+  Empty response body.
 
-| Key | Type   | Required | Description |
-|----:|--------|:--------:|-------------|
-| q   | String |    O     | Search keyword(s) |
+  - 204 No Content: Success
+  - 400 Bad Request: Request form mismatch
+  - 401 Unauthorized: The refresh token is expired
 
-Example:
+</details>
 
-```http
-GET /api/search/photos?q=Seoul%20travel HTTP/1.1
-```
+### Delete photos
 
-#### Response
+<details>
+  <summary><b>POST /api/photos/bulk-delete/</b></summary>
 
-| Field Name    | Type   | Required | Description     |
-|---------------|--------|:--------:|-----------------|
-| photoId       | uuid   |    O     | Photo ID        |
-| thumbnailUrl  | String |    O     | Thumbnail URL   |
+  Delete multiple photos from the app.
 
-Success (200 OK) – returns list of photos matching the query
+  **Request**
 
-```json
-{
-  "data": [
-    {
-      "photoId": "uuid-for-photo-1",
-      "thumbnailUrl": "https://.../thumb_101.jpg"
-    }
-  ]
-}
-```
+  | Field Name | Type  | Required | Description            |
+  |-----------:|-------|:--------:|------------------------|
+  | photos     | Array |    O     | array of photo objects |
+  | photo_id   | UUID  |    O     | photo id               |
 
----
+  **Response**
 
-### AI Tag Recommendations for a Photo
+  Empty response body.
 
-- HTTP Method: `GET`
-- URL Path: `/api/photos/{photoId}/tags/recommendations`
-- Description: Returns AI-recommended tags that would be suitable to add to the specified photo
+  - 204 No Content: Success
+  - 400 Bad Request: Request form mismatch
+  - 401 Unauthorized: The refresh token is expired
 
-Path Parameter:
+</details>
 
-| Key     | Type | Required | Description              |
-|--------:|------|:--------:|--------------------------|
-| photoId | uuid |    O     | Photo ID to get recommendations for |
+### Add a tag to a photo
 
-Example:
+<details>
+  <summary><b>POST /api/photos/{photo_id}/tags/</b></summary>
 
-```http
-GET /api/photos/uuid-for-photo-1/tags/recommendations
-```
+  Create a new Tag-Photo relation.
 
-#### Response
+  **Request**
 
-| Field Name | Type   | Required | Description   |
-|-----------:|--------|:--------:|---------------|
-| name       | String |    O     | Recommended tag name |
+  | Field Name | Type | Required | Description |
+  |-----------:|------|:--------:|-------------|
+  | tag_id     | UUID |    O     | tag id      |
 
-Success (200 OK) – returns list of recommended tags
+  **Response**
 
-```json
-{
-  "data": [
-    { "name": "sea" }
-  ]
-}
-```
+  | Field Name | Type | Description             |
+  |-----------:|------|-------------------------|
+  | pt_id      | UUID | photo-tag relation id   |
 
----
+  - 201 Created: Success
+  - 400 Bad Request: Request form mismatch
+  - 401 Unauthorized: The refresh token is expired
+  - 404 Not Found: No such tag or photo
 
-### Replace Photo's Tag List
+</details>
 
-- HTTP Method: `PUT`
-- URL Path: `/api/photos/{photoId}/tags`
-- Description: Replace the tag list for a photo with the specified list
+### Delete a tag from a photo
 
-Path Parameter:
+<details>
+  <summary><b>DELETE /api/photos/{photo_id}/tags/{tag_id}/</b></summary>
 
-| Key     | Type | Required | Description         |
-|--------:|------|:--------:|---------------------|
-| photoId | Uuid |    O     | ID of the photo to update |
+  Delete a Tag-Photo relation.
 
-Request Body (JSON):
+  **Request**
 
-| Field Name | Type       | Required | Description          |
-|-----------:|------------|:--------:|----------------------|
-| tagIds    | Uuid Array |    O     | Array of tag IDs to set on the photo |
+  Empty request body.
 
-Example:
+  **Response**
 
-```http
-PUT /api/photos/uuid-for-photo-1/tags
-Content-Type: application/json
+  Empty response body.
 
-{
-  "tagIds": ["uuid-for-tag-1"]
-}
-```
+  - 204 No Content: Success
+  - 400 Bad Request: Request form mismatch
+  - 401 Unauthorized: The refresh token is expired
+  - 404 Not Found: No such tag or photo
 
-Response (may vary by implementation):
+</details>
 
-| Field Name | Type       | Required | Description |
-|-----------:|------------|:--------:|-------------|
-| tagIds     | Uuid Array |    O     | Array of tag IDs |
+### Retrieve photos list for a tag
+<details>
+  <summary><b>GET /api/photos/albums/{tag_id}/</b></summary>
 
-Success (200 OK) – photo tags were successfully updated
+  Get a list of photos in a tag album.
 
-```json
-{
-  "data": [
-    { "tagId": "uuid-for-tag-1", "name": "Travel" }
-  ]
-}
-```
+  **Request**
 
----
+  Empty request body.
 
-## Tag-specific Features
+  **Response**
 
-### Get Photos by Tag
+  | Field Name    | Type    | Description                      |
+  |--------------:|---------|----------------------------------|
+  | photos        | Array   | array of photo objects           |
+  | photo_id      | UUID    | photo id                         |
+  | photo_path_id | Integer | photo path id for MediaStore url |
 
-- HTTP Method: `GET`
-- URL Path: `/api/tags/{tagId}/photos`
-- Description: Retrieve all photos associated with the selected tag (used from home or search screens)
+  - 200 OK: Success
+  - 400 Bad Request: Request form mismatch
+  - 401 Unauthorized: The refresh token is expired
+  - 404 Not Found: No tags with tag_id as its id
 
-Path Parameter:
+</details>
 
-| Key   | Type | Required | Description     |
-|------:|------|:--------:|-----------------|
-| tagId | uuid |    O     | Tag ID to query |
+### Retrieve tag list
 
-Example:
+<details>
+  <summary><b>GET /api/tags/</b></summary>
 
-```http
-GET /api/tags/uuid-for-tag-1/photos HTTP/1.1
-```
+  Get all the tags that the user created.
 
-#### Response
+  **Request**
 
-| Field Name    | Type   | Required | Description   |
-|--------------:|--------|:--------:|---------------|
-| tagId         | uuid   |    O     | Tag ID        |
-| tagName       | String |    O     | Tag name      |
-| photoId       | String |    O     | Photo ID      |
-| thumbnailUrl  | String |    O     | Thumbnail URL |
+  Empty request body.
 
-Success (200 OK) – returns tag info and list of photos with that tag
+  **Response**
 
-```json
-{
-  "data": {
-    "tagInfo": {
-      "tagId": "uuid-for-tag-1",
-      "tagName": "Travel"
-    },
-    "photos": [
-      { "photoId": "uuid-for-photo-1", "thumbnailUrl": "https://.../thumb_101.jpg" }
-    ]
-  }
-}
-```
+  | Field Name | Type   | Description |
+  |-----------:|--------|-------------|
+  | tags       | Array  | array of tag objects |
+  | tag_id     | UUID   | tag id      |
+  | tag        | String | tag name    |
 
-Error (404 Not Found) – tag with that `tagId` does not exist
+  - 200 OK: Success
+  - 400 Bad Request: Request form mismatch
+  - 401 Unauthorized: The refresh token is expired
+  - 404 Not Found: No tag with tag_id as its id
 
----
+</details>
 
-### Bulk Delete Photos
+### Create a tag
 
-- HTTP Method: `DELETE`
-- URL Path: `/api/delphotos`
-- Description: Permanently delete multiple photos on the device by passing multiple photo IDs
+<details>
+  <summary><b>POST /api/tags/</b></summary>
 
-Request Body (JSON):
+  Create a new tag.
 
-| Field Name | Type       | Required | Description                 |
-|-----------:|------------|:--------:|-----------------------------|
-| photoIds   | Uuid Array |    O     | Array of photo IDs to delete |
+  **Request**
 
-Example:
+  | Field Name | Type   | Required | Description |
+  |-----------:|--------|:--------:|-------------|
+  | tag        | String |    O     | tag name    |
 
-```http
-DELETE /api/delphotos
-Content-Type: application/json
+  **Response**
 
-{
-  "photoIds": ["uuid-for-photo-1"]
-}
-```
+  | Field Name | Type | Description |
+  |-----------:|------|-------------|
+  | tag_id     | UUID | tag id      |
 
-Response:
+  - 201 Created: Success
+  - 400 Bad Request: Request form mismatch
+  - 401 Unauthorized: The refresh token is expired
 
-- Success (200 OK) – requested photos were deleted
-- Error (400 Bad Request) – `photoIds` array is empty
+</details>
 
----
+### Delete a tag
 
-## Creating Tags
+<details>
+  <summary><b>DELETE /api/tags/{tag_id}/</b></summary>
 
-### Create a New Tag and Return Recommended Related Photos
+  Delete a tag.
 
-Create a new tag name and select base photos to attach; the response should also include recommended related photos.
+  **Request**
 
-- HTTP Method: `POST`
-- URL Path: `/api/tags`
-- Description: Create a new tag and return recommended photos
+  Empty request body.
 
-Request Body (JSON):
+  **Response**
 
-| Key     | Type       | Required | Description                     |
-|--------:|------------|:--------:|---------------------------------|
-| tagName | String     |    O     | Name of the new tag             |
-| photoIds| Uuid Array |    O     | Photo IDs to initially attach to the tag |
+  Empty response body.
 
-Example:
+  - 200 OK: Success
+  - 400 Bad Request: Request form mismatch
+  - 401 Unauthorized: The refresh token is expired
+  - 404 Not Found: No Tags such that tag's id == tag_id
 
-```http
-POST /api/tags
-Content-Type: application/json
+</details>
 
-{
-  "tagName": "Jeju Family Trip",
-  "photoIds": ["uuid-for-photo-1"]
-}
-```
+### Rename a tag
 
-#### Response
+<details>
+  <summary><b>PUT /api/tags/{tag_id}/</b></summary>
 
-| Field Name   | Type  | Required | Description |
-|-------------:|-------|:--------:|-------------|
-| photoId      | uuid  |    O     | Photo ID    |
-| thumbnailUrl | String|    O     | Thumbnail URL |
+  Change the name of a tag.
 
-Success (201 Created) – returns created tag info and recommended photos
+  **Request**
 
-```json
-{
-  "data": {
-    "createdTag": {
-      "tagId": "uuid-for-tag-15",
-      "tagName": "Jeju Family Trip"
-    },
-    "recommendedPhotos": [
-      { "photoId": "uuid-for-photo-2", "thumbnailUrl": "https://.../thumb_102.jpg" }
-    ]
-  }
-}
-```
+  | Field Name | Type   | Required | Description       |
+  |-----------:|--------|:--------:|-------------------|
+  | tag        | String |    O     | new name of the tag |
 
-Error (409 Conflict) – tag name already exists
+  **Response**
 
----
+  | Field Name | Type | Description             |
+  |-----------:|------|-------------------------|
+  | tag_id     | UUID | tag_id of the new tag   |
 
-### Add Photos to an Existing Tag
+  - 200 OK: Success
+  - 400 Bad Request: Request form mismatch
+  - 401 Unauthorized: The refresh token is expired
+  - 404 Not Found: No Tags such that tag's id == tag_id
 
-- HTTP Method: `POST`
-- URL Path: `/api/tags/{tagId}/photos`
-- Description: Add multiple photos to a specific existing tag
+</details>
 
-Path Parameter:
+### Retrieve tag detail
 
-| Key   | Type | Required | Description     |
-|------:|------|:--------:|-----------------|
-| tagId | uuid |    O     | Tag ID to add photos to |
+<details>
+  <summary><b>GET /api/tags/{tag_id}/</b></summary>
 
-Request Body (JSON):
+  Get information about a tag.
 
-| Field Name | Type       | Required | Description                 |
-|-----------:|------------|:--------:|-----------------------------|
-| photoIds   | Uuid Array |    O     | Array of photo IDs to add to the tag |
+  **Request**
 
-Example:
+  Empty request body.
 
-```http
-POST /api/tags/uuid-for-tag-15/photos
-Content-Type: application/json
+  **Response**
 
-{
-  "photoIds": ["uuid-for-photo-2"]
-}
-```
+  | Field Name | Type   | Description    |
+  |-----------:|--------|----------------|
+  | tag        | String | tag name       |
+  | embedding  | Vector | tag embedding  |
 
-Response:
+  - 200 OK: Success
+  - 400 Bad Request: Request form mismatch
+  - 401 Unauthorized: The refresh token is expired
+  - 404 Not Found: No tag with tag_id as its id
 
-- Success (201 Created) – photos added to tag
-- Error (404 Not_found) – non-existent photo or tag
+</details>
 
----
+## Search APIs
 
-## Stories Features
+### Semantic Search with a Natural Language Query
 
-### Story Photos Retrieval (with Recommended Tags)
+<details>
+  <summary><b>GET /api/search/semantic/</b></summary>
 
-- HTTP Method: `GET`
-- URL Path: `/api/stories`
-- Description: Retrieve automatically generated story lists; each photo should include recommended tags
+  Search photos using natural language query.
 
-Query Parameters:
+  **Request**
 
-| Key      | Type   | Required | Description                                |
-|---------:|--------|:--------:|--------------------------------------------|
-| priority | String |    X     | Sorting criteria (`latest`, `recommended`) |
+  | Field Name | Type   | Required | Description              |
+  |-----------:|--------|:--------:|--------------------------|
+  | query      | String |    O     | natural language query   |
 
-Example:
+  **Response**
 
-```http
-GET /api/stories?priority=latest
-```
+  | Field Name    | Type    | Description                              |
+  |--------------:|---------|------------------------------------------|
+  | photos        | Array   | array of photo objects                   |
+  | photo_path_id | Integer | id for reconstructing MediaStore url     |
 
-#### Response
+  - 200 OK: Success
+  - 400 Bad Request: Request form mismatch
+  - 401 Unauthorized: The refresh token is expired
+  - 404 Not Found: No tag with tag_id as its id
 
-| Field Name      | Type   | Required | Description      |
-|----------------:|--------|:--------:|------------------|
-| photoId         | uuid   |    O     | Photo ID         |
-| originalUrl     | String |    O     | Original photo URL |
-| details         | Object |    X     | Photo details     |
-| recommendedTags | Object Array | O  | Array of recommended tags for the photo |
+</details>
 
-`recommendedTags` item structure:
+### Keyword-Based Search with a Query
 
-| Field Name | Type   | Required | Description |
-|-----------:|--------|:--------:|-------------|
-| tagId      | uuid   |    O     | Tag ID      |
-| name       | String |    O     | Tag name    |
+<details>
+  <summary><b>GET /api/search/keyword/</b></summary>
 
-Success (200 OK) – returns stories with photos and recommended tags
+  Search photos using keyword query.
 
-```json
-{
-  "data": [
-    {
-      "title": "Last weekend, Seoul outing",
-      "photos": [
-        {
-          "photoId": "uuid-for-photo-210",
-          "originalUrl": "https://.../original_210.jpg",
-          "details": {},
-          "recommendedTags": [
-            { "tagId": "uuid-for-tag-25", "name": "sea" }
-          ]
-        }
-      ]
-    }
-  ]
-}
-```
+  **Request**
 
----
+  | Field Name | Type   | Required | Description              |
+  |-----------:|--------|:--------:|--------------------------|
+  | query      | String |    O     | natural language query   |
 
-### Select Recommended Tag for a Story Photo (A/B)
+  **Response**
 
-- HTTP Method: `POST`
-- URL Path: `/api/photos/{photoId}/tags`
-- Description: Add a single tag to a photo — typically used in the Story UI where two AI-suggested tags are shown and one is chosen
+  | Field Name    | Type    | Description                              |
+  |--------------:|---------|------------------------------------------|
+  | photos        | Array   | array of photo objects                   |
+  | photo_path_id | Integer | id for reconstructing MediaStore url     |
 
-Path Parameter:
+  - 200 OK: Success
+  - 400 Bad Request: Request form mismatch
+  - 401 Unauthorized: The refresh token is expired
+  - 404 Not Found: No tag with tag_id as its id
 
-| Key     | Type | Required | Description     |
-|--------:|------|:--------:|-----------------|
-| photoId | uuid |    O     | Photo ID to add the tag to |
+</details>
 
-Request Body (JSON):
+## Story APIs
 
-| Key   | Type | Required | Description       |
-|------:|------|:--------:|-------------------|
-| tagId | uuid |    O     | ID of the tag to add |
+### Get a Story Photo List
 
-Example:
+<details>
+  <summary><b>GET /api/story/</b></summary>
 
-```http
-POST /api/photos/uuid-for-photo-210/tags
-Content-Type: application/json
+  Get a list of photos and recommended tags for the story feature.
 
-{
-  "tagId": "uuid-for-tag-1"
-}
-```
+  **Request**
 
-Response:
+  Empty request body.
 
-- Success (201 Created)
+  **Response**
 
----
+  | Field Name | Type    | Description           |
+  |-----------:|---------|-----------------------|
+  | recs       | Array   | array of rec objects  |
+  | tag_id1    | UUID    | the first tag id      |
+  | tag_id2    | UUID    | the second tag id     |
+  | photo_id   | Integer | photo id              |
 
-### Story Retrieval (Retrospective Use?)
+  - 200 OK: Success
+  - 400 Bad Request: Request form mismatch
+  - 401 Unauthorized: The refresh token is expired
 
-The app retrieves photos for stories automatically according to some criteria.
+</details>
 
-- HTTP Method: `GET`
-- URL Path: `/api/stories`
-- Description: Retrieve automatically generated story lists. I suggested adding `priority` to specify sort order.
-
-Query Parameter:
-
-| Key      | Type   | Required | Description                         |
-|---------:|--------|:--------:|-------------------------------------|
-| priority | String |    X     | Sort order (e.g., `latest`, `recommended`) |
-
-Example:
-
-```http
-GET /api/v1/stories?priority=latest HTTP/1.1
-```
-
-#### Response
-
-Success (200 OK) – returns photos included in each story
-
-```json
-{
-  "isSuccess": true,
-  "code": 200,
-  "message": "Story retrieval successful",
-  "data": [
-    {
-      "title": "Last weekend, Seoul outing",
-      "photos": [
-        {
-          "photoId": "uuid-for-photo-210",
-          "originalUrl": "...",
-          "details": {}
-        },
-        {
-          "photoId": "uuid-for-photo-215",
-          "originalUrl": "...",
-          "details": {}
-        }
-      ]
-    }
-  ]
-}
-```
 
 # Testing Plan
 
