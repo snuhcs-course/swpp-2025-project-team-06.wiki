@@ -177,6 +177,10 @@ By combining Qdrant for vector storage and MySQL for structured metadata, this h
   | Field Name     | Type        | Description                       |
   |---------------:|-------------|-----------------------------------|
   | photos         | Array       | array of photo objects            |
+  
+  photos array element
+  | Field Name     | Type        | Description                       |
+  |---------------:|-------------|-----------------------------------|
   | photo_id       | UUID        | photo id                          |
   | photo_path_id  | Integer     | photo path id for MediaStore url  |
 
@@ -203,6 +207,10 @@ By combining Qdrant for vector storage and MySQL for structured metadata, this h
   |--------------:|---------|----------------------------------|
   | photo_path_id | Integer | photo path id for MediaStore url |
   | tags          | Array   | array of tag objects             |
+
+  tags array element
+  | Field Name    | Type    | Description                      |
+  |--------------:|---------|----------------------------------|
   | tag_id        | UUID    | tag id                           |
   | tag           | String  | tag name                         |
 
@@ -238,6 +246,10 @@ By combining Qdrant for vector storage and MySQL for structured metadata, this h
   | Field Name | Type  | Description                        |
   |-----------:|-------|------------------------------------|
   | photo_ids  | Array | array of photo id objects          |
+  
+  photo_ids array element
+  | Field Name | Type  | Description                        |
+  |-----------:|-------|------------------------------------|
   | photo_id   | UUID  | primary key for the Photos table   |
 
   - 200 OK: Success
@@ -306,9 +318,7 @@ By combining Qdrant for vector storage and MySQL for structured metadata, this h
 
   **Response**
 
-  | Field Name | Type | Description             |
-  |-----------:|------|-------------------------|
-  | pt_id      | UUID | photo-tag relation id   |
+  Empty response body.
 
   - 201 Created: Success
   - 400 Bad Request: Request form mismatch
@@ -354,6 +364,10 @@ By combining Qdrant for vector storage and MySQL for structured metadata, this h
   | Field Name    | Type    | Description                      |
   |--------------:|---------|----------------------------------|
   | photos        | Array   | array of photo objects           |
+
+  photos array element
+  | Field Name    | Type    | Description                      |
+  |--------------:|---------|----------------------------------|
   | photo_id      | UUID    | photo id                         |
   | photo_path_id | Integer | photo path id for MediaStore url |
 
@@ -380,6 +394,9 @@ By combining Qdrant for vector storage and MySQL for structured metadata, this h
   | Field Name | Type   | Description |
   |-----------:|--------|-------------|
   | tags       | Array  | array of tag objects |
+  tags array element
+  | Field Name | Type   | Description |
+  |-----------:|--------|-------------|
   | tag_id     | UUID   | tag id      |
   | tag        | String | tag name    |
 
@@ -508,6 +525,10 @@ By combining Qdrant for vector storage and MySQL for structured metadata, this h
   | Field Name    | Type    | Description                              |
   |--------------:|---------|------------------------------------------|
   | photos        | Array   | array of photo objects                   |
+
+  photos array element
+  | Field Name    | Type    | Description                              |
+  |--------------:|---------|------------------------------------------|
   | photo_path_id | Integer | id for reconstructing MediaStore url     |
 
   - 200 OK: Success
@@ -535,6 +556,10 @@ By combining Qdrant for vector storage and MySQL for structured metadata, this h
   | Field Name    | Type    | Description                              |
   |--------------:|---------|------------------------------------------|
   | photos        | Array   | array of photo objects                   |
+
+  photos array element
+  | Field Name    | Type    | Description                              |
+  |--------------:|---------|------------------------------------------|
   | photo_path_id | Integer | id for reconstructing MediaStore url     |
 
   - 200 OK: Success
@@ -562,6 +587,10 @@ By combining Qdrant for vector storage and MySQL for structured metadata, this h
   | Field Name | Type    | Description           |
   |-----------:|---------|-----------------------|
   | recs       | Array   | array of rec objects  |
+
+  recs array element
+  | Field Name | Type    | Description           |
+  |-----------:|---------|-----------------------|
   | tag_id1    | UUID    | the first tag id      |
   | tag_id2    | UUID    | the second tag id     |
   | photo_id   | Integer | photo id              |
