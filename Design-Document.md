@@ -230,10 +230,15 @@ By combining Qdrant for vector storage and MySQL for structured metadata, this h
 
   **Request**
 
+  _Content-Type: multipart/form-data_
+
+  - photo[i]: an image file to upload
+  - metadata[i]: metadata corresponding to the image file
+
+  metadata fields
+
   | Field Name    | Type     | Required | Description                      |
   |--------------:|----------|:--------:|----------------------------------|
-  | photos        | Array    |    O     | array of photo objects           |
-  | photo         | File     |    O     | photo file                       |
   | filename      | String   |    O     | the name of the photo            |
   | photo_path_id | Integer  |    O     | photo path id for MediaStore url |
   | created_at    | DateTime |    O     | photo created timestamp          |
@@ -243,16 +248,7 @@ By combining Qdrant for vector storage and MySQL for structured metadata, this h
 
   **Response**
 
-  | Field Name | Type  | Description                        |
-  |-----------:|-------|------------------------------------|
-  | photo_ids  | Array | array of photo id objects          |
-  
-  photo_ids array element
-  | Field Name | Type  | Description                        |
-  |-----------:|-------|------------------------------------|
-  | photo_id   | UUID  | primary key for the Photos table   |
-
-  - 200 OK: Success
+  - 202 Accepted: Success
   - 400 Bad Request: Request form mismatch
   - 401 Unauthorized: The refresh token is expired
 
