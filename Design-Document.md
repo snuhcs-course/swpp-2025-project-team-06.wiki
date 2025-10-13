@@ -74,9 +74,9 @@ By combining Qdrant for vector storage and MySQL for structured metadata, this h
 
   **Response**
 
-  | Field Name | Type | Description      |
-  |-----------:|------|------------------|
-  | id         | UUID | id of the user   |
+  | Field Name | Type    | Description      |
+  |-----------:|---------|------------------|
+  | id         | Integer | id of the user   |
 
   - 201 Created: Success
   - 400 Bad Request: Request form mismatch
