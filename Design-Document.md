@@ -95,7 +95,7 @@ By combining Qdrant for vector storage and MySQL for structured metadata, this h
 
   | Field Name | Type   | Required | Description          |
   |-----------:|--------|:--------:|----------------------|
-  | email      | String |    O     | email of the user    |
+  | username   | String |    O     | username of the user |
   | password   | String |    O     | password of the user |
 
   **Response**
@@ -236,7 +236,7 @@ By combining Qdrant for vector storage and MySQL for structured metadata, this h
   | photo         | File     |    O     | photo file                       |
   | filename      | String   |    O     | the name of the photo            |
   | photo_path_id | Integer  |    O     | photo path id for MediaStore url |
-  | created_at    | DateTime |    O     | when is the photo created        |
+  | created_at    | DateTime |    O     | photo created timestamp          |
   | location      | Object   |    O     | location object                  |
   | lat           | Float    |    O     | latitude                         |
   | lng           | Float    |    O     | longitude                        |
