@@ -134,31 +134,31 @@ In general, the target customer of MomenTag includes people who take a lot of ph
 
 # User Interface Requirements
 ## Initial settings
-<img width="800" height="auto" alt="initial-settings" src="https://github.com/user-attachments/assets/5ee674b6-536f-4a7b-9042-8054268535be" />
+<img width="800" height="auto" alt="initial-settings" src="https://github.com/user-attachments/assets/402be00f-dc65-4a4f-a518-a0d66d13b818" />
 
 Users can sign up to service with username, email, and password. Signing in requires username and password, and users should allow permission to access images in their devices.
 
 ## Main Page and Search
-<img width="1200" height="auto" alt="search-wireframe" src="https://github.com/user-attachments/assets/1428553d-9c0c-4c06-a6ca-fc2f08586c48" />
+<img width="1200" height="auto" alt="search-wireframe" src="https://github.com/user-attachments/assets/9127c86d-63f9-471e-b459-f4050802b17e" />
 
 Users can check their images grouped by tags on home screen. They can search uploaded images with natural language query.
 
 ## Pic Detail Pages
-<img width="1000" height="auto" alt="pic-detail-wireframe" src="https://github.com/user-attachments/assets/cf9db727-18d7-45fc-addb-8f7af86b23c0" />
+<img width="1000" height="auto" alt="pic-detail-wireframe" src="https://github.com/user-attachments/assets/1b336b18-5b4b-4f1a-a971-8b7bd21ae9e6" />
 
 By touching each image on search result or album, users can view detail of selected image. Tags added to the image appears on the bottom of the image, and tag recommendations are shown with slightly transparent color. By long-pressing a tag, users can delete a tag from the image. Swiping up shows metadata of the image, and swiping left and right moves to the previous/next image. Users can accept tag recommendations, i.e., adding auto-generated tags to image, by touching them.
 
 ## Tag Album
-<img width="576" height="auto" alt="tag-wireframe" src="https://github.com/user-attachments/assets/32c9bf00-8c02-4e0f-84b1-fafd9b565ca3" />
+<img width="576" height="auto" alt="tag-wireframe" src="https://github.com/user-attachments/assets/1a22cb16-85ac-4a41-8c62-02499937f59b" />
 
 Users can view their images grouped by tags in tag album screen.
 
 ## Creating new tag
-<img width="576" height="auto" alt="add-tag-wireframe" src="https://github.com/user-attachments/assets/37018989-b370-4b66-9d9a-7553b44aa06d" />
+<img width="576" height="auto" alt="add-tag-wireframe" src="https://github.com/user-attachments/assets/bd29b06f-73aa-4155-a2c1-c7c7337119c6" />
 
 When creating a new tag, users can select photos to add new tag. MomenTag also recommends images similar with selected photos.
 
 ## Story feature
-<img width="576" height="auto" alt="story-wireframe" src="https://github.com/user-attachments/assets/97e13689-d68e-490f-88b8-301c1d355123" />
+<img width="576" height="auto" alt="story-wireframe" src="https://github.com/user-attachments/assets/40a415ba-d5cb-4b17-a432-de1f44cca2e5" />
 
 MomenTag's story feature provides users a chance to add tags to forgotten images. Users can swipe images either left or right to add new, recommended tag to the image. This feature helps users finding and organizing old photos.
