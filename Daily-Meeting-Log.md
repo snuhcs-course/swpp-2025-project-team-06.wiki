@@ -1,3 +1,293 @@
+# 2025-10-15 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+## Changmin Yun
+- ✅ Yesterday: Code review(backend search API)
+- 🔧 Today: Prepare TA meeting
+- ⚠️ Blockers: None
+
+## Mingi Kim
+- ✅ Yesterday: Implement search API integration
+- 🔧 Today: Implement search API integration
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: Optimize captioning time, precise tag search structure
+- 🔧 Today: Implement recommendation using captioning, implement upload photo API integration
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: pre-class meeting, set up docker
+- 🔧 Today: Set up docker, ec2 deploy
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: Handle outliers
+- 🔧 Today: Rewrite search functions spec
+- ⚠️ Blockers: None
+</details>
+
+# 2025-10-14 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+## Changmin Yun
+- ✅ Yesterday: Code review(android home search ui), test features
+- 🔧 Today: Code review(backend search API)
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: Resolve celery/qdrant/docker issue, pull request
+- 🔧 Today: Set up docker
+- ⚠️ Blockers: None
+
+## Mingi Kim
+- ✅ Yesterday: Test login API integration
+- 🔧 Today: Implement search API integration
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: Preprocess, test real image set, code review
+- 🔧 Today: Optimize captioning time, precise tag search structure
+- ⚠️ Blockers: None
+
+## Junseoup Byun
+- ✅ Yesterday: Improve accuracy, multi tag search
+- 🔧 Today: Handle outliers
+- ⚠️ Blockers: None
+</details>
+
+# 2025-10-13 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+## Mingi Kim
+- ✅ Yesterday: Implement login API integration
+- 🔧 Today: Test login API integration, pic clicked swipe
+- ⚠️ Blockers: Appointment with professor
+
+## Changmin Yun
+- ✅ Yesterday: Code review(android home search ui)
+- 🔧 Today: Test implemented features
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: Resolve celery/qdrant/docker issue, code review
+- 🔧 Today: Resolve celery/qdrant/docker issue, pull request
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: Follow up backend code
+- 🔧 Today: Preprocess and test real image set, code review
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: Implement tag search PoC
+- 🔧 Today: Improve accuracy, multi tag search
+- ⚠️ Blockers: None
+</details>
+
+# 2025-10-12 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+## Changmin Yun
+- ✅ Yesterday: Test implemented features
+- 🔧 Today: Code review(android home search ui), weekly meeting
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: Improve tag search
+- 🔧 Today: Implement tag search PoC
+- ⚠️ Blockers: None
+
+## Mingi Kim
+- ✅ Yesterday: Refactor home search ui
+- 🔧 Today: Implement login APi integration
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: Resolve celery/qdrant/docker issue
+- 🔧 Today: Resolve celery/qdrant/docker issue, code review
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: Implement basic photo recommendation using LLM captioning
+- 🔧 Today: Follow up backend code
+- ⚠️ Blockers: Midterm exam preparation
+</details>
+
+# 2025-10-11 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+## Changmin Yun
+- ✅ Yesterday: Code review(backend upload photo), check file upload implementation
+- 🔧 Today: Test implemented features
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: Resolve issues from code review
+- 🔧 Today: Improve tag search
+- ⚠️ Blockers: None
+
+## Mingi Kim
+- ✅ Yesterday: Implement home search ui
+- 🔧 Today: Refactor home search ui
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: Code review, follow up qdrant code
+- 🔧 Today: Resolve celery/qdrant/docker issue
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: Explore LLM models for rich features, set up environment
+- 🔧 Today: Implement basic photo recommendation using LLM captioning
+- ⚠️ Blockers: None
+</details>
+
+# 2025-10-10 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+## Changmin Yun
+- ✅ Yesterday: Code review(android sign in ui, backend upload photo), update API spec doc
+- 🔧 Today: Code review
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: Code review, API spec revision
+- 🔧 Today: Code review, follow up qdrant code
+- ⚠️ Blockers: None
+
+## Mingi Kim
+- ✅ Yesterday: Refactor tag variable, composable
+- 🔧 Today: Implement home search ui
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: Update code for embedding server
+- 🔧 Today: Resolve problems from code review
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: Group continuous taken photos
+- 🔧 Today: Explore LLM models for rich features, set up environment
+- ⚠️ Blockers: None
+</details>
+
+# 2025-10-09 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+## Changmin Yun
+- ✅ Yesterday: Code review(backend auth API), add CI workflow
+- 🔧 Today: Code review, update API spec
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: Implement authorization APIs
+- 🔧 Today: Code review, API spec revision
+- ⚠️ Blockers: None
+
+## Mingi Kim
+- ✅ Yesterday: Implement android home search ui
+- 🔧 Today: Refactor tag variable, composable
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: Implement upload image API
+- 🔧 Today: Update code for embedding server
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: Add authentication flow
+- 🔧 Today: Group continuous taken photos for real image set
+- ⚠️ Blockers: None
+</details>
+
+# 2025-10-08 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+## Changmin Yun
+- ✅ Yesterday: Search GitHub actions, review wireframe & API revision
+- 🔧 Today: Add CI GitHub action
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: Set up backend dir structure, API docs revision
+- 🔧 Today: Implement authorization APIs
+- ⚠️ Blockers: None
+
+## Mingi Kim
+- ✅ Yesterday: Wireframe revision: error handling pop-up
+- 🔧 Today: Implement android home search ui
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: Improve accuracy of tag search, test with bigger dataset
+- 🔧 Today: Implement upload image API
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: Add login/register ui
+- 🔧 Today: Add authentication flow
+- ⚠️ Blockers: None
+</details>
+
+# 2025-10-07 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+## Changmin Yun
+- ✅ Yesterday: Schedule iteration 2
+- 🔧 Today: Search useful GitHub actions
+- ⚠️ Blockers: None
+
+## Mingi Kim
+- ✅ Yesterday: Wireframe revision
+- 🔧 Today: Summarize failure cases & wireframe revision: error handling pop-up
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: Set up backend dir structure, API docs revision
+- 🔧 Today: Set up backend dir structure, API docs revision
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: Set up tag search test
+- 🔧 Today: Improve accuracy of tag search, test with bigger dataset
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: Follow up previous ui implementation
+- 🔧 Today: Add login/register ui
+- ⚠️ Blockers: Dependency of work
+</details>
+
+# 2025-10-06 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+## Soyoung Yoon
+- ✅ Yesterday: Weekly meeting, follow up wiki page and give feedback
+- 🔧 Today: Follow up previous ui implementation and add login/register ui
+- ⚠️ Blockers: None
+
+## Mingi Kim
+- ✅ Yesterday: Code review and finding UI/UX references
+- 🔧 Today: Wireframe revision
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: Weekly meeting
+- 🔧 Today: Setting tag search test
+- ⚠️ Blockers: None
+
+## Changmin Yun
+- ✅ Yesterday: Weekly meeting, demo deployment
+- 🔧 Today: Assign iteration 2 schedule
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: Weekly meeting, iteration wrap-up
+- 🔧 Today: API spec revision, set up initial dir structure
+- ⚠️ Blockers: None
+</details>
+
 # 2025-10-05 AM 10:00
 <details>
 <summary>클릭해서 펼치기</summary>
