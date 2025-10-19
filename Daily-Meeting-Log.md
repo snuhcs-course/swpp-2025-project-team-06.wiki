@@ -1,6 +1,7 @@
 # 2025-10-15 AM 10:00
 <details>
 <summary>클릭해서 펼치기</summary>
+
 ## Changmin Yun
 - ✅ Yesterday: Code review(backend search API)
 - 🔧 Today: Prepare TA meeting
@@ -30,6 +31,7 @@
 # 2025-10-14 AM 10:00
 <details>
 <summary>클릭해서 펼치기</summary>
+
 ## Changmin Yun
 - ✅ Yesterday: Code review(android home search ui), test features
 - 🔧 Today: Code review(backend search API)
@@ -59,6 +61,7 @@
 # 2025-10-13 AM 10:00
 <details>
 <summary>클릭해서 펼치기</summary>
+
 ## Mingi Kim
 - ✅ Yesterday: Implement login API integration
 - 🔧 Today: Test login API integration, pic clicked swipe
@@ -88,6 +91,7 @@
 # 2025-10-12 AM 10:00
 <details>
 <summary>클릭해서 펼치기</summary>
+
 ## Changmin Yun
 - ✅ Yesterday: Test implemented features
 - 🔧 Today: Code review(android home search ui), weekly meeting
@@ -117,6 +121,7 @@
 # 2025-10-11 AM 10:00
 <details>
 <summary>클릭해서 펼치기</summary>
+
 ## Changmin Yun
 - ✅ Yesterday: Code review(backend upload photo), check file upload implementation
 - 🔧 Today: Test implemented features
@@ -146,6 +151,7 @@
 # 2025-10-10 AM 10:00
 <details>
 <summary>클릭해서 펼치기</summary>
+
 ## Changmin Yun
 - ✅ Yesterday: Code review(android sign in ui, backend upload photo), update API spec doc
 - 🔧 Today: Code review
@@ -175,6 +181,7 @@
 # 2025-10-09 AM 10:00
 <details>
 <summary>클릭해서 펼치기</summary>
+
 ## Changmin Yun
 - ✅ Yesterday: Code review(backend auth API), add CI workflow
 - 🔧 Today: Code review, update API spec
@@ -204,6 +211,7 @@
 # 2025-10-08 AM 10:00
 <details>
 <summary>클릭해서 펼치기</summary>
+
 ## Changmin Yun
 - ✅ Yesterday: Search GitHub actions, review wireframe & API revision
 - 🔧 Today: Add CI GitHub action
@@ -233,6 +241,7 @@
 # 2025-10-07 AM 10:00
 <details>
 <summary>클릭해서 펼치기</summary>
+
 ## Changmin Yun
 - ✅ Yesterday: Schedule iteration 2
 - 🔧 Today: Search useful GitHub actions
@@ -262,6 +271,7 @@
 # 2025-10-06 AM 10:00
 <details>
 <summary>클릭해서 펼치기</summary>
+
 ## Soyoung Yoon
 - ✅ Yesterday: Weekly meeting, follow up wiki page and give feedback
 - 🔧 Today: Follow up previous ui implementation and add login/register ui
