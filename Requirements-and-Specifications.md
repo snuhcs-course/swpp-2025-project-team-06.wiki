@@ -2,7 +2,7 @@
 | Date | Version | Details |
 |------|---------|---------|
 | 2025/10/05 | v1.0 | Initial Documentation |
-| 2025/10/19 | v1.1 | Add user acceptance criteria |
+| 2025/10/19 | v2.0 | Add user acceptance criteria, update wireframe |
 
 # Project Abstract
 
@@ -129,31 +129,36 @@ In general, the target customer of MomenTag includes people who take a lot of ph
   **then** the tag on such side is added to the photo.
 
 # Non-functional Requirements
-- Response Latency: Natural language search queries and tag recommendations should be done in a reasonably short time.
-- Scalability: MomenTag can handle at least 50K photos.
+- Response Latency: Natural language search queries and tag recommendations should be done in at most few seconds.
+- Scalability: MomenTag can handle at least 50K photos per user.
 
 # User Interface Requirements
-## From Initial Setting to The Main Page
-<img style="width:500px; height:auto;" alt="image" src="https://github.com/user-attachments/assets/29d06afd-fa01-4820-a234-23c6c029d37e" />
+## Initial settings
+<img width="800" height="auto" alt="initial-settings" src="https://github.com/user-attachments/assets/5ee674b6-536f-4a7b-9042-8054268535be" />
 
-This is the flow from the login/register step to initial setting and main page. After registering, the user is required to allow the app to access the storage. After the permission grant step is done, the app is navigated into the main page. 
+Users can sign up to service with username, email, and password. Signing in requires username and password, and users should allow permission to access images in their devices.
 
 ## Main Page and Search
-<img style="width:500px; height:auto;" alt="image" src="https://github.com/user-attachments/assets/6dcbe55b-1f70-4bfb-99a8-3dc68c041683" />
+<img width="1200" height="auto" alt="search-wireframe" src="https://github.com/user-attachments/assets/1428553d-9c0c-4c06-a6ca-fc2f08586c48" />
 
-After the user goes into the main page, he can see tag albums and a search bar. The tag albums are albums of the photos that has the tag. From the search bar, we support not only both classical search with metadata and tag, but also semantic search.
+Users can check their images grouped by tags on home screen. They can search uploaded images with natural language query.
 
 ## Pic Detail Pages
-<img style="width:250px; height:auto;" alt="image" src="https://github.com/user-attachments/assets/95199363-6421-46bf-88d7-7f408b5d02d9" />
+<img width="1000" height="auto" alt="pic-detail-wireframe" src="https://github.com/user-attachments/assets/cf9db727-18d7-45fc-addb-8f7af86b23c0" />
 
-These are the page to view a photo in more detail. Dark gray button represents current hashtags, and light gray button represents our models recommendation to the possible tags. User can get more recommendation by pressing + button. The user can add the tag by pressing a light gray hashtag button. Deleting the current tags can be done by long-pressing a dark gray hashtag button and pressing x. 
+By touching each image on search result or album, users can view detail of selected image. Tags added to the image appears on the bottom of the image, and tag recommendations are shown with slightly transparent color. By long-pressing a tag, users can delete a tag from the image. Swiping up shows metadata of the image, and swiping left and right moves to the previous/next image. Users can accept tag recommendations, i.e., adding auto-generated tags to image, by touching them.
 
 ## Tag Album
-<img sytle="width:300px; height:auto;" alt="image" src="https://github.com/user-attachments/assets/cab0b65d-708b-4e78-9130-06c80ab00cdc" />
+<img width="576" height="auto" alt="tag-wireframe" src="https://github.com/user-attachments/assets/32c9bf00-8c02-4e0f-84b1-fafd9b565ca3" />
 
-This is the tag album, where photos categorized with the tag is clustered.
+Users can view their images grouped by tags in tag album screen.
 
-## Story Pages
-<img style="width:300px; height:auto;" alt="image" src="https://github.com/user-attachments/assets/3a3f1b6b-9ccf-4236-aca9-f15e3cebd800" />
+## Creating new tag
+<img width="576" height="auto" alt="add-tag-wireframe" src="https://github.com/user-attachments/assets/37018989-b370-4b66-9d9a-7553b44aa06d" />
 
-These are the story pages, our main unique feature compared to other photo apps. The story page can be reached by sliding the screen sideways from the main page. The story page helps reduce the user’s effort in tagging.
+When creating a new tag, users can select photos to add new tag. MomenTag also recommends images similar with selected photos.
+
+## Story feature
+<img width="576" height="auto" alt="story-wireframe" src="https://github.com/user-attachments/assets/97e13689-d68e-490f-88b8-301c1d355123" />
+
+MomenTag's story feature provides users a chance to add tags to forgotten images. Users can swipe images either left or right to add new, recommended tag to the image. This feature helps users finding and organizing old photos.
