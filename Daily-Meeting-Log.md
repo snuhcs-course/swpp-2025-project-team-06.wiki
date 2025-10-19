@@ -1,3 +1,123 @@
+# 2025-10-19 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Changmin Yun
+- ✅ Yesterday: Code review(android upload photos api), draw system architecture diagram
+- 🔧 Today: Working demo 2 deployment, docs revision
+- ⚠️ Blockers: None
+
+## Mingi Kim
+- ✅ Yesterday: Draw UML diagram
+- 🔧 Today: Prepare materials for UI/UX discussion
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: Resolve issues from code review
+- 🔧 Today: Document tag search results
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: Minor CORS rollback
+- 🔧 Today: Weekly meeting preparation
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: Match function formats
+- 🔧 Today: Document PoC demo, capture working videos
+- ⚠️ Blockers: None
+</details>
+
+# 2025-10-18 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Hyukjun Kwon
+- ✅ Yesterday: Revise backend class diagram & ERD
+- 🔧 Today: Minor CORS rollback
+- ⚠️ Blockers: None
+
+## Mingi Kim
+- ✅ Yesterday: Draw UML diagram, code review
+- 🔧 Today: Draw UML class diagram
+- ⚠️ Blockers: None
+
+## Changmin Yun
+- ✅ Yesterday: Code review(android search api)
+- 🔧 Today: Code review(android upload photos api), test implemented features, draw system architecture diagram
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: Tag search PoC
+- 🔧 Today: Resolve issues from code review
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: Draw structure diagram, match function formats
+- 🔧 Today: Match function formats
+- ⚠️ Blockers: None
+</details>
+
+# 2025-10-17 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Mingi Kim
+- ✅ Yesterday: Test search API, implement pic detail swipe gesture
+- 🔧 Today: Draw UML diagram, code review
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: Test upload photo API integration, tag search PoC
+- 🔧 Today: Tag search PoC, code review
+- ⚠️ Blockers: None
+
+## Changmin Yun
+- ✅ Yesterday: Capture working live demo
+- 🔧 Today: Code review(android search api)
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: ec2 deploy, explore GPU server connection methods
+- 🔧 Today: Revise backend class diagram & ERD
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: Rewrite search functions spec, confirm pipeline structure
+- 🔧 Today: Draw structure diagram, match function formats
+- ⚠️ Blockers: None
+</details>
+
+# 2025-10-16 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Changmin Yun
+- ✅ Yesterday: Prepare TA meeting
+- 🔧 Today: Capture working live demo
+- ⚠️ Blockers: None
+
+## Mingi Kim
+- ✅ Yesterday: Implement search API integration
+- 🔧 Today: Test search API integration, implement pic detail swipe
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: Implement recommendation using captioning, implement upload photo API integration
+- 🔧 Today: Test upload photo API integration, tag search PoC
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: Set up docker, ec2 deploy
+- 🔧 Today: ec2 deploy, explore GPU server connection methods
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: Rewrite search functions spec
+- 🔧 Today: Rewrite search functions spec, confirm pipeline structure
+- ⚠️ Blockers: None
+</details>
+
 # 2025-10-15 AM 10:00
 <details>
 <summary>클릭해서 펼치기</summary>
