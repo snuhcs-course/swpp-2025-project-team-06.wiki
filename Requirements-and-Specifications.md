@@ -2,6 +2,7 @@
 | Date | Version | Details |
 |------|---------|---------|
 | 2025/10/05 | v1.0 | Initial Documentation |
+| 2025/10/19 | v1.1 | Add user acceptance criteria |
 
 # Project Abstract
 
@@ -29,18 +30,107 @@ In general, the target customer of MomenTag includes people who take a lot of ph
 
 ## User Stories
 
-| Index | Key functionality | User Story | User Acceptance Criteria |
-|-|-|-|-|
-| **#1** | Natural language photo search | **As a** user with a large photo collection,<br> **I can** search photos using natural language,<br> **so that** I can quickly find the images I want. | **Scenario:**<br>  **Given** ,<br> **when** ,<br> **then** . |
-| **#2** | Personalized tags | **As a** user who struggles with ambiguous categories,<br> **I can** search by personalized tags,<br> **so that** I can easily locate and group photos that match my interests (e.g., escape room photos). | **Scenario:**<br>  **Given** ,<br> **when** ,<br> **then** . |
-| **#3** | Find similar photos effectively | **As a** user managing many photos,<br> **I can** filter by mood or theme tags,<br> **so that** I can select photos that fit a desired aesthetic for Instagram or product pages efficiently. | **Scenario:**<br>  **Given** ,<br> **when** ,<br> **then** . |
-| **#4** | Tag recommendations  | **As a** user who wants better photo organization,<br> **I can** automatically generate tags and approve them via a story feature,<br> **so that** my photos are effectively categorized without manual effort. | **Scenario:**<br>  **Given** ,<br> **when** ,<br> **then** . |
-| **#5** | Incomplete memory-based photo search | **As a** user with incomplete memories of a specific event,<br> **I can** search for photos related to that event,<br> **so that** I can find images even if I don’t remember all the details. | **Scenario:**<br>  **Given** ,<br> **when** ,<br> **then** . |
+### Authentication
+
+- User story
+
+  **As a** first-time user,<br>
+  **I can** sign up and sign in using username and password,<br>
+  **so that** I can use MomenTag's features.
+
+- User acceptance criteria
+
+  **Given** MomenTag's sign up screen,<br>
+  **when** the user touches "sign up" with valid username, email and password,<br>
+  **then** new account is registered and the user is signed in with the account.<br>
+
+### Image upload
+
+- User story
+
+  **As an** authorized user,<br>
+  **I can** upload my images to the service,<br>
+  **so that** I can search uploaded images later.
+
+- User acceptance criteria
+
+  **Given** pop-up for image permission request,<br>
+  **when** the user selects images to allow access,<br>
+  **then** selected images are uploaded, and appear on later search.
+
+### Natural language photo search
+
+- User story
+
+  **As an** user with a large photo collection,<br>
+  **I can** search photos using natural language,<br>
+  **so that** I can quickly find the images I want.
+
+- User acceptance criteria
+
+  **Given** search bar for text query,<br>
+  **when** the user enters natural language query and touches "search" button,<br>
+  **then** uploaded images are shown, in decreasing order of relevance.
+
+### Personalized tags
+
+- User story
+
+  **As an** user enjoying room escape,<br>
+  **I can** mark my photos taken after each room escape with tag "room escape",<br>
+  **so that** I can group my photos, and search later with "room escape".
+
+- User acceptance criteria
+
+  **Given** a detailed screen of an image,<br>
+  **when** I touch "+" on tag and enter personal keyword,<br>
+  **then** I can add tag to the image, and the image can be searched using the tag.
+
+### Tag recommendation
+
+- User story
+
+  **As an** user enjoying room escape,<br>
+  **I can** accept automatically generated tag "room escape" for my new escape room photos,<br>
+  **so that** I can add tag to images effortlessly.
+
+- User acceptance criteria
+
+  **Given** a detailed screen of an image,<br>
+  **when** I touch "+" on recommended tag,<br>
+  **then** the tag is added to the image.
+
+### Image recommendation
+
+- User story
+
+  **As an** user who wants to add new tag for selected images,<br>
+  **I can** also select recommended images which are similar to images already selected,<br>
+  **so that** I can add tag to similar images easily.
+
+- User acceptance criteria
+
+  **Given** a screen of adding new tag,<br>
+  **when** I touch one of the recommended images,<br>
+  **then** I can add such image to selection.
+
+### Story feature
+
+- User story
+
+  **As a** photo-heavy user,<br>
+  **I can** skim through recommended images,<br>
+  **so that** I can find forgotten photos and add tags to them.
+
+- User acceptance criteria
+
+  **Given** a recommended photo and two tags,<br>
+  **when** the user swipe the photo to either left or right,<br>
+  **then** the tag on such side is added to the photo.
 
 # Non-functional Requirements
 - Response Latency: Natural language search queries and tag recommendations should be done in a reasonably short time.
-- Scalability: MomenTag can handle many photos.
-- Security: Customer's plain photo data should not be directly uploaded to remote servers.
+- Scalability: MomenTag can handle at least 50K photos.
 
 # User Interface Requirements
 ## From Initial Setting to The Main Page
