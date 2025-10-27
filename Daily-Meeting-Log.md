@@ -100,7 +100,7 @@
 ## Changmin Yun
 - ✅ Yesterday: Integrate tag feature into backend logic
 - 🔧 Today: Test rrf on photo recommendation
-- ⚠️ Blockers: mid-term exam
+- ⚠️ Blockers: None
 
 ## Mingi Kim
 - ✅ Yesterday: code image preprocessing
@@ -130,7 +130,7 @@
 ## Changmin Yun
 - ✅ Yesterday: Follow up tag feature implementation
 - 🔧 Today: Integrate tag feature into backend logic
-- ⚠️ Blockers: mid-term exam
+- ⚠️ Blockers: None
 
 ## Mingi Kim
 - ✅ Yesterday: Revision Figma
@@ -145,7 +145,7 @@
 ## Junseop Byun
 - ✅ Yesterday: image recommendation ui
 - 🔧 Today: image recommendation ui
-- ⚠️ Blockers: None
+- ⚠️ Blockers: mid-term exam
 </details>
 
 # 2025-10-21 AM 10:00
