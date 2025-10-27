@@ -1,3 +1,213 @@
+# 2025-10-26 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Mingi Kim
+- ✅ Yesterday: Code Story UI & Bottom Nav Bar
+- 🔧 Today: Testing Image Resizing & Story UI and Fixing Botom Nav Bar
+- ⚠️ Blockers: EM2 Exam
+
+## Changmin Yun
+- ✅ Yesterday: Modify photo recommendation logic to use RRF, fix frontend response data class
+- 🔧 Today: Fix frontend response data class, refactor viewmodels
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: minor PR conflict resolution
+- 🔧 Today: Story API & fixes on previous backend codes related to tagging
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: resolve problem from tag api integration
+- 🔧 Today: resolve 500 server error
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: Code review
+- 🔧 Today: Midterm presentation preparation
+- ⚠️ Blockers: None
+</details>
+
+# 2025-10-25 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Mingi Kim
+- ✅ Yesterday: Code image preprocessing & Design Story UI
+- 🔧 Today: Code Story UI & Bottom Nav Bar
+- ⚠️ Blockers: None
+
+## Changmin Yun
+- ✅ Yesterday: Add initial captioning on image upload
+- 🔧 Today: Modify photo recommendation logic, integrate recommend api into android
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: signup api minor refactoring, image recommendation code review
+- 🔧 Today: minor PR conflict resolution
+- ⚠️ Blockers: academic club & homeworks
+
+## Junseop Byun
+- ✅ Yesterday: tag api integration
+- 🔧 Today: resolve problem from tag api integration
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: Create git issue & midterm presentation preparation
+- 🔧 Today: Code review
+- ⚠️ Blockers: None
+</details>
+
+# 2025-10-24 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Soyoung Yoon
+- ✅ Yesterday: TA meeting
+- 🔧 Today: Code review & create git issue & midterm presentation preparation
+- ⚠️ Blockers: None
+
+## Mingi Kim
+- ✅ Yesterday: Update the UI in Figma
+- 🔧 Today: Code image preprocessing & Design Story UI & Code Story UI
+- ⚠️ Blockers: None
+
+## Changmin Yun
+- ✅ Yesterday: Test rrf on photo recommendation
+- 🔧 Today: Add initial captioning on image upload
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: Tag associate api & test
+- 🔧 Today: signup api minor refactoring, image recommendation code review
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: tag api integration
+- 🔧 Today: tag api integration
+- ⚠️ Blockers: None
+</details>
+
+# 2025-10-23 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Soyoung Yoon
+- ✅ Yesterday: API spec revision
+- 🔧 Today: Code review & TA meeting preparation
+- ⚠️ Blockers: None
+
+## Changmin Yun
+- ✅ Yesterday: Integrate tag feature into backend logic
+- 🔧 Today: Test rrf on photo recommendation
+- ⚠️ Blockers: mid-term exam
+
+## Mingi Kim
+- ✅ Yesterday: code image preprocessing
+- 🔧 Today: Update the UI in Figma
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: Tag associate api
+- 🔧 Today: Tag associate api & test
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: image recommendation ui
+- 🔧 Today: tag api integration
+- ⚠️ Blockers: mid-term exam
+</details>
+
+# 2025-10-22 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Soyoung Yoon
+- ✅ Yesterday: API spec revision
+- 🔧 Today: Code review & TA meeting preparation
+- ⚠️ Blockers: None
+
+## Changmin Yun
+- ✅ Yesterday: Follow up tag feature implementation
+- 🔧 Today: Integrate tag feature into backend logic
+- ⚠️ Blockers: mid-term exam
+
+## Mingi Kim
+- ✅ Yesterday: Revision Figma
+- 🔧 Today: code image preprocessing
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: GCP deploy
+- 🔧 Today: Tag associate api
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: image recommendation ui
+- 🔧 Today: image recommendation ui
+- ⚠️ Blockers: None
+</details>
+
+# 2025-10-21 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Mingi Kim
+- ✅ Yesterday: DIscussion UI/UX & Revision High-Fidelity Prototype
+- 🔧 Today: Revision Figma & Draft UI/UX Design Document
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: image recommendation ui & api integrate
+- 🔧 Today: image recommendation ui
+- ⚠️ Blockers: mid-term exam
+
+## Hyukjun Kwon
+- ✅ Yesterday: GCP deploy preparation
+- 🔧 Today: GCP deploy
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: Update schedule
+- 🔧 Today: API spec revision
+- ⚠️ Blockers: None
+
+## Changmin Yun
+- ✅ Yesterday: Discuss UI/UX flow
+- 🔧 Today: Follow up tag feature implementation
+- ⚠️ Blockers: None
+</details>
+
+# 2025-10-20 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Mingi Kim
+- ✅ Yesterday: Prepare materials for UI/UX discussion
+- 🔧 Today: DIscussion UI/UX & Revision High-Fidelity Prototype
+- ⚠️ Blockers: None
+
+## Changmin Yun
+- ✅ Yesterday: Working demo deployment, docs revision
+- 🔧 Today: Discuss UI/UX flow
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: write readme & make working videos
+- 🔧 Today: image recommendation ui & api integrate
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: weekly meeting preparation
+- 🔧 Today: GCP deploy preparation
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: Fill result of tag search in docs
+- 🔧 Today: Update schedule
+- ⚠️ Blockers: None
+</details>
+
 # 2025-10-19 AM 10:00
 <details>
 <summary>클릭해서 펼치기</summary>
