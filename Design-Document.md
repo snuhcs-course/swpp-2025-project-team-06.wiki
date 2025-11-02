@@ -5,6 +5,7 @@
 | 2025/10/10 | v1.1 | Update API Specification |
 | 2025/10/14 | v1.2 | Remove API Specification |
 | 2025/10/19 | v2.0 | Separate PoC page, update diagrams |
+| 2025/10/19 | v3.0 | Update testing plan & diagrams |
 # System Design
 
 ## System Architecture
@@ -21,7 +22,7 @@ MomenTag uses two kinds of database. Image embeddings and their metadata are sav
 ## Class Diagrams and Data Models
 
 ### Android Class Diagram
-<img width="1160" height="auto" alt="frontend-class-diagram" src="https://github.com/user-attachments/assets/a19b3b93-8579-4fe6-999f-a611cb914c41" />
+<img width="8944" height="6529" alt="frontend" src="https://github.com/user-attachments/assets/98df854c-a42e-4339-a47e-6712aef3c90a" />
 
 This is a class diagram of an Android application designed based on the MVVM (Model-View-ViewModel) architecture. It is structured as follows:
 
@@ -34,9 +35,13 @@ This is a class diagram of an Android application designed based on the MVVM (Mo
   - LocalViewModel: Manages local data; original user images
   - AuthViewModel: Manages authentication state
   - SearchViewModel: Manages search results
-  - ServerViewModel: Manages tag related data
   - ImageDetailViewModel: Manages detailed info of images
   - PhotoViewModel: Manages photos to upload
+  - HomeViewModel: Managees home screen
+  - AlbumViewModel: Manages tag albums
+  - AddTagViewModel: Manages tag creation with recommendation
+  - SelectImageViewModel: Manages image selecting
+  - StoryViewModel: Manages story(moment) feature
 
 - Model
   - Repository (LocalRepository, SearchRepository, etc.): Abstracts the data source and separates it from the ViewModel
@@ -44,23 +49,49 @@ This is a class diagram of an Android application designed based on the MVVM (Mo
   - Data Class (Tag, Photo, etc.): Representation of data
 
 ### Backend Class Diagram
-<img width="800" height="auto" alt="backend-class-diagram-rdb" src="https://github.com/user-attachments/assets/d974a2ad-ba4a-4a17-9a7b-b04bb3f47784" />
 
-The core components are the User and Tags classes. User class manages user accounts and authentication. Tags class allows users to create personalized tags, which also have their own embedding vector for similarity comparisons. A many-to-many relationship between photos and tags is established through the Photo_Tag join table, allowing a single photo to have multiple tags and a single tag to be applied to many photos. This structure supports key functionalities like searching photos via tags, adding or changing a photo's tags, and generating recommendations within the MomenTag application.
+<img width="335" height="658" alt="backend_models" src="https://github.com/user-attachments/assets/bb4d882b-826f-4c07-a2f5-d3c7db97c10a" />
+
+<img width="729" height="589" alt="backend_api_1" src="https://github.com/user-attachments/assets/309e9260-88c1-42e6-afe7-626a8c98cba1" />
+
+<img width="946" height="149" alt="backend_api_2" src="https://github.com/user-attachments/assets/6ab219c4-58b9-4d89-81e0-a15d9824179e" />
+
+
+The diagrams above represent the models and APIs of the gallery and search apps, which serve as the core components of the backend.
+The backend consists of the User, Tags, Captions, RepVec, and Photos databases, along with Photo_Tag and Photo_Caption tables that connect these entities.
+
+The backend is organized into two main applications:
+
+the gallery app, which provides methods to add, delete, and modify data used for searching, and
+
+the search app, which handles the actual search functionality.
+
+The search app supports personalized tag-based search, understanding the semantic meaning of the user-created tags and using them to perform image searches tailored to each user.
+
+The gallery app allows users to upload their photos, thereby adding them to the searchable dataset, or remove photos from search results.
+Users can also add or remove tags associated with each photo.
+
+When a user uploads a photo, the system generates a caption for it using an LLM, storing descriptive information that helps analyze the photo’s content.
+
+To enhance user convenience, the system can recommend tag names for photos or suggest relevant photos for existing tags.
+
+Finally, to support efficient search, the backend processes tag and caption data to create, update, or delete auxiliary structures such as graphs and representative vectors—the latter serving as embedding vectors that represent each tag.
 
 ### ER Diagram
 
-<img width="776" height="412" alt="erd-rdb" src="https://github.com/user-attachments/assets/2a88746d-4885-4c52-a216-9e00a6d43693" />
+<img width="938" height="805" alt="erd" src="https://github.com/user-attachments/assets/d89d62ce-3481-41b5-a21b-8970383623df" />
 
-MomenTag stores User, Tags, and Photo_Tag tables in RDB.
+MomenTag stores the User, Tags, Photo_Tag, Captions, and Photo_Caption tables in MySQL as an RDB, while the Photos and RepVec collections are stored in Qdrant DB.
 
-- User table contains the information (username, password, and email) for each user. id is the primary key.
-- Tags table stores semantic labels and their corresponding embeddings, enabling flexible search and association with photos. 
-- Photo_Tag table serves as a junction entity, allowing many-to-many relationships between photos and tags, which captures the rich, dynamic connections between visual content and its conceptual meanings.
+The User table contains the information (username, password, and email) for each user. id is the primary key.
+The Tags table stores semantic labels, enabling flexible search and association with photos.
+The Photo_Tag table serves as a junction entity, allowing many-to-many relationships between photos and tags, which captures the rich, dynamic connections between visual content and its conceptual meanings.
+The Captions table stores captions for photos, which are generated by an LLM and split word by word.
+The Photo_Caption table serves as a junction entity, allowing many-to-many relationships between photos and tags, which captures the rich, dynamic connections between visual content and its conceptual meanings.
 
-<img width="382" height="auto" alt="erd-qdrant" src="https://github.com/user-attachments/assets/29895517-f9d7-496b-bbdc-2681bb7c9f84" />
+Additionally, metadata related to each image is stored in the vector DB along with the image's embedding. photo_id is the primary key, and id is a foreign key that indicates who posted the photo. photo_path_id is the photo ID for using the MediaStore URL, which allows for the reconstruction of the URL to access and load the photo via the MediaStore API. The embedding field stores the photo’s semantic representation vector, while created_at, location_lat, and location_lng are metadata for the photo.
 
-Also, metadata related to each images are stored in vector DB, with embedding of the image. photo_id is the primary key, and id is a foreign key that indicates who posted the photo. photo_path_id is the photo id for using MediaStore url, so we can reconstruct the url to access via MediaStore api to load the photo. embedding field stores the photo’s semantic representation vector, created_at, location_lat, location_lng is metadata of the photo. 
+Finally, the RepVec collection stores representative vectors for each tag. For each tag, representative vectors are calculated based on the average value of vectors within $k$ groups generated through K-means clustering. Furthermore, representative vectors are also generated for outliers (특이값) if they exist.
 
 Since two different databases are used, MomenTag has to take extra care for maintaining data integrity. However, by combining vector DB and traditional RDB, MomenTag achieves the best of both worlds: efficient semantic retrieval through vector similarity search and reliable relational integrity for user and metadata management.
 
@@ -68,14 +99,27 @@ Since two different databases are used, MomenTag has to take extra care for main
 
 ## Unit Testing & Integration Testing
 
+### Method
+- Who
+  - Tests for the existing code are conducted by one coder
+  - Tests for future code will be conducted by each coder
+- When
+  - At every PR
+
 ### Android Frontend
 - Unit Test: JUnit
 - Integration Test: JUnit + Compose UI Test
+- Architecture: MVVM 
+  - Model: test coverage for all business logic 
+  - ViewModel: test coverage for state and data handling 
 
 The Android application follows the MVVM architecture. Therefore the logic is concentrated in the Repository and ViewModel layers.
 For unit testing, we employ JUnit to validate core logic and synchronization between the local and remote repositories. Mock objects and MockWebServer are used for simulating network responses without depending on actual backend communication.
 
 Since we use Jetpack Compose in our project, and composable functions are declarative without business logic, they are not a direct subject of unit test. Instead, integration tests using JUnit and Compose UI Test are performed to ensure that user interactions trigger the expected ViewModel updates and UI state changes correctly. The Compose UI Test enables simulation of user activities such as pressing the button and navigating through pages.
+
+- Results
+{photo}
 
 ### Backend
 - Unit Test: unittest + DRF APITestCase
@@ -85,27 +129,30 @@ For backend testing, we use Python’s unittest framework and Django REST Framew
 
 By combining these tests, we ensure data consistency between our relational database and Qdrant, and verify that both systems work properly under realistic client actions. 
 
+- Results
+{photo}
+
 ## Acceptance Testing
 
 These are the five user stories for user acceptance testing. 
-
-### Authentication
-
-**As a** first-time user,<br>
-**I can** sign up and sign in using username and password,<br>
-**so that** I can use MomenTag's features.
-
-### Image upload
-
-**As an** authorized user,<br>
-**I can** upload my images to the service,<br>
-**so that** I can search uploaded images later.
 
 ### Natural language photo search
 
 **As an** user with a large photo collection,<br>
 **I can** search photos using natural language,<br>
 **so that** I can quickly find the images I want.
+
+### Personalized tag aware natural language photo search
+
+**As a** user who has photos with personalized tags,<br>
+**I can** search photos based on my personalized tags,<br>
+**so that** I can easily perform searches related to my personalized tags.
+
+### Photo recommendation
+
+**As an** user who wants to add tags to my photos,<br>
+**I can** receive recommendations of similar images even if I tag only a few photos,<br>
+**so that** I can easily make tags with many related photos.
 
 ### Tag recommendation
 
