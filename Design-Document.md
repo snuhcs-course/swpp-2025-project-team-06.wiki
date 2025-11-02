@@ -22,7 +22,8 @@ MomenTag uses two kinds of database. Image embeddings and their metadata are sav
 ## Class Diagrams and Data Models
 
 ### Android Class Diagram
-<img width="8944" height="6529" alt="frontend" src="https://github.com/user-attachments/assets/98df854c-a42e-4339-a47e-6712aef3c90a" />
+
+<img width="894" height="653" alt="frontend" src="https://github.com/user-attachments/assets/e4c416f0-66e6-40be-bdc7-6320e42fce47" />
 
 This is a class diagram of an Android application designed based on the MVVM (Model-View-ViewModel) architecture. It is structured as follows:
 
