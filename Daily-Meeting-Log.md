@@ -1,3 +1,213 @@
+# 2025-11-02 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Soyoung Yoon
+- ✅ Yesterday: Code reviews & integration test
+- 🔧 Today: Write docs & prepare demo
+- ⚠️ Blockers: None
+
+## Changmin Yun
+- ✅ Yesterday: Resolve unit test mismatch
+- 🔧 Today: Reflect comments on code review
+- ⚠️ Blockers: None
+
+## Mingi Kim
+- ✅ Yesterday: Code feat/navi_bar & Draw FrontEnd Class Diagram
+- 🔧 Today: Code Recommend in Tag Album & Testing V,VM,M
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: search with RWR
+- 🔧 Today: backend diagram, parameter test
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: image batch upload
+- 🔧 Today: image batch upload unit test, documentation
+- ⚠️ Blockers: None
+</details>
+
+# 2025-11-01 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Mingi Kim
+- ✅ Yesterday: Code feat/navi_bar
+- 🔧 Today: Code feat/navi_bar & Draw FrontEnd Class Diagram
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: image batch upload
+- 🔧 Today: image batch upload
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: Test features
+- 🔧 Today: Code reviews & integration test
+- ⚠️ Blockers: None
+
+## Changmin Yun
+- ✅ Yesterday: Integrate story API
+- 🔧 Today: Resolve unit test mismatch
+- ⚠️ Blockers: Midterm exam
+
+## Junseop Byun
+- ✅ Yesterday: search with RWR
+- 🔧 Today: search with RWR, conflict resolve
+- ⚠️ Blockers: None
+</details>
+
+# 2025-10-31 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Mingi Kim
+- ✅ Yesterday: Testing VM & Model , code feat/navi_bar
+- 🔧 Today: Code feat/navi_bar
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: gallery associated apis unit test, transfer metadatas from qdrant to RDB
+- 🔧 Today: image batch upload
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: Code reviews & prepare TA meeting
+- 🔧 Today: Test features
+- ⚠️ Blockers: None
+
+## Changmin Yun
+- ✅ Yesterday: Resolve merge conflict, modify tag recommendation response
+- 🔧 Today: Integrate story API
+- ⚠️ Blockers: Midterm exam
+
+## Junseop Byun
+- ✅ Yesterday: representative vector generation
+- 🔧 Today: search with RWR
+- ⚠️ Blockers: None
+</details>
+
+# 2025-10-30 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Mingi Kim
+- ✅ Yesterday: Testing VM &VIew
+- 🔧 Today: Testing VM & Model , code feat/navi_bar
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: gallery associated apis stabilization
+- 🔧 Today: gallery associated apis unit test, transfer metadatas from qdrant to RDB
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: Rescheduling & midterm presentation preparation
+- 🔧 Today: Code reviews & prepare TA meeting
+- ⚠️ Blockers: None
+
+## Changmin Yun
+- ✅ Yesterday: Implement image to image recommendation, integrate recommendation APIs
+- 🔧 Today: Resolve merge conflict
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: representative vector generation
+- 🔧 Today: representative vector generation
+- ⚠️ Blockers: None
+</details>
+
+# 2025-10-29 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Mingi Kim
+- ✅ Yesterday: Unit Testing for View
+- 🔧 Today: Testing VM &VIew
+- ⚠️ Blockers: None
+
+## Changmin Yun
+- ✅ Yesterday: Resolve merge conflict
+- 🔧 Today: Implement image to image recommendation, integrate recommendation APIs
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: Catch up refactoring & code reviews
+- 🔧 Today: Rescheduling & midterm presentation preparation
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: resolve db problem
+- 🔧 Today: representative vector generation
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: gallery associated apis stabilization
+- 🔧 Today: gallery associated apis stabilization
+- ⚠️ Blockers: None
+</details>
+
+# 2025-10-28 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Mingi Kim
+- ✅ Yesterday: Unit Testing for View
+- 🔧 Today: Unit test for view
+- ⚠️ Blockers: None
+
+## Changmin Yun
+- ✅ Yesterday: Resolve merge conflict
+- 🔧 Today: Resolve merge conflict
+- ⚠️ Blockers: Midterm exam
+
+## Hyukjun Kwon
+- ✅ Yesterday: gallery associated apis stabilization
+- 🔧 Today: gallery associated apis stabilization
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: Try to catch api unmatch problem and resolve it
+- 🔧 Today: Catch up refactoring & code reviews
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: resolve db problem
+- 🔧 Today: resolve db problem
+- ⚠️ Blockers: None
+</details>
+
+# 2025-10-27 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Mingi Kim
+- ✅ Yesterday: Testing Image Resizing & Story UI and Fixing Botom Nav Bar
+- 🔧 Today: Unit Testing for View
+- ⚠️ Blockers: Submitting for IRB review
+
+## Hyukjun Kwon
+- ✅ Yesterday: minor PR conflict resolution
+- 🔧 Today: gallery associated apis stabilization
+- ⚠️ Blockers: Stats. Lab Exam
+
+## Junseop Byun
+- ✅ Yesterday: resolve 500 server error
+- 🔧 Today: resolve db problem
+- ⚠️ Blockers: mid-term exam
+
+## Changmin Yun
+- ✅ Yesterday: Fix frontend response data class, refactor viewmodels
+- 🔧 Today: Resolve merge conflict
+- ⚠️ Blockers: Midterm exam
+
+## Soyoung Yoon
+- ✅ Yesterday: Midterm presentation preparation
+- 🔧 Today: Try to catch api unmatch problem and resolve it
+- ⚠️ Blockers: Midterm exam
+</details>
+
 # 2025-10-26 AM 10:00
 <details>
 <summary>클릭해서 펼치기</summary>
