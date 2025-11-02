@@ -7,6 +7,7 @@
 | 2025/10/19 | v2.0 | Separate PoC page, update diagrams |
 | 2025/10/19 | v3.0 | Update testing plan & diagrams |
 | 2025/11/02 | v4.0 | Update diagrams |
+| 2025/11/02 | v4.1 | Add search & recommendation algorithm |
 # System Design
 
 ## System Architecture
@@ -113,6 +114,7 @@ Since two different databases are used, MomenTag has to take extra care for main
 - Integration Test: JUnit + Compose UI Test
 - Architecture: MVVM 
   - Model: test coverage for all business logic 
+  - View: test coverage for all UI behavior
   - ViewModel: test coverage for state and data handling 
 
 The Android application follows the MVVM architecture. Therefore the logic is concentrated in the Repository and ViewModel layers.
@@ -140,6 +142,32 @@ frontend
 backend
 
 <img width="797" height="64" alt="backend_test" src="https://github.com/user-attachments/assets/fcd3d0f9-9c28-47e5-ae68-dcd1d1256d5a" />
+
+## Search & Recommendation Algorithms
+
+### Preprocessing
+
+<img width="497" height="421" alt="ReadyForSearch" src="https://github.com/user-attachments/assets/a2d52570-bb11-421c-b7d9-7bfb804253e8" />
+
+To improve upload speed, the original photo's file size is reduced before uploading. Uploaded photos are embedded into vectors using an embedding model. After an initial, one-time scan for similar photos, any duplicate photos are removed, leaving only a single copy. Additionally, when a user adds a tag to a photo while using the app, this tag data is also stored. A caption is generated for each photo once at the time of upload, utilizing an LLM.
+
+### Search Algorithms
+
+<img width="567" height="317" alt="SearchWithTag" src="https://github.com/user-attachments/assets/89c41acc-94c3-46e3-8bc0-ec52b026b2cb" />
+
+After distinguishing between tags and natural language within the user's input sentence, the RWR (Random Walk with Restart) algorithm is utilized, leveraging the embedded vectors, captions, and tag data.
+
+Each weight is generated based on the Adamic/Adar index, reflecting factors such as the relationship with tags and vector similarity. This process is then used to conduct the photo search.
+
+### Recommendation Algorithms
+
+<img width="488" height="157" alt="ImageRecommendation" src="https://github.com/user-attachments/assets/35392b1a-78a1-4120-901d-fd26c2e54964" />
+
+Image recommendations for an image set are calculated using the RWR (Random Walk with Restart) algorithm, which leverages the embedded vectors, captions, and tag data.
+
+<img width="477" height="160" alt="TagRecommendation" src="https://github.com/user-attachments/assets/a6b9342d-d1bf-485b-af01-b2a59783f8d2" />
+
+Tag recommendations for an image are calculated using representative vectors.
 
 ## Acceptance Testing
 
