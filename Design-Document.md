@@ -130,7 +130,14 @@ For backend testing, we use Python’s unittest framework and Django REST Framew
 By combining these tests, we ensure data consistency between our relational database and Qdrant, and verify that both systems work properly under realistic client actions. 
 
 - Results
-{photo}
+
+frontend
+
+<img width="1031" height="555" alt="frontend_test" src="https://github.com/user-attachments/assets/85b2f37d-9dc3-48e5-94b1-17bfbe2d5212" />
+
+backend
+
+<img width="797" height="64" alt="backend_test" src="https://github.com/user-attachments/assets/fcd3d0f9-9c28-47e5-ae68-dcd1d1256d5a" />
 
 ## Acceptance Testing
 
