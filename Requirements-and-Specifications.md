@@ -160,6 +160,7 @@ Users can view their images grouped by tags in tag album screen.
 When creating a new tag, users can select photos to add new tag. MomenTag also recommends images similar with selected photos.
 
 ## Story feature
-<img width="340" height="auto" alt="image" src="https://github.com/user-attachments/assets/0a6769f1-8f5d-450a-ae57-4c3a669fa747" />  
+<img width="340" height="auto" alt="image" src="https://github.com/user-attachments/assets/92e8a241-3a2b-4a4d-a4ae-777459993d12" />
+
 
 MomenTag's Story feature lets you easily organize your forgotten memories. You can scroll down to conveniently select recommended tags, or create and add your own custom tags by tapping the '+' button. This feature helps you find and manage your old photos effortlessly
