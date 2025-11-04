@@ -1,3 +1,33 @@
+# 2025-11-03 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Mingi Kim
+- ✅ Yesterday: Code Recommend in Tag Album & Testing V,VM,M
+- 🔧 Today: Update schedule & Update story ui Document & Revision Figma
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: image batch upload unit test, documentation
+- 🔧 Today: migrate to RDB
+- ⚠️ Blockers: None
+
+## Changmin Yun
+- ✅ Yesterday: Reflect comments on code review
+- 🔧 Today: Set up server deployment
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: Write docs & prepare demo
+- 🔧 Today: Tag album delete & rename
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: backend diagram, parameter test
+- 🔧 Today: improve search accuracy
+- ⚠️ Blockers: None
+</details>
+
 # 2025-11-02 AM 10:00
 <details>
 <summary>클릭해서 펼치기</summary>
