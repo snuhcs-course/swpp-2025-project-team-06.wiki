@@ -1,3 +1,33 @@
+# 2025-11-04 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Mingi Kim
+- ✅ Yesterday: Update schedule & Update story ui Document & Revision Figma
+- 🔧 Today: Code Tag w/o selected Photo & Code Review
+- ⚠️ Blockers: Armed reserve
+
+## Hyukjun Kwon
+- ✅ Yesterday: migrate to RDB
+- 🔧 Today: HE Dataset Selection
+- ⚠️ Blockers: Armed reserve
+
+## Changmin Yun
+- ✅ Yesterday: Set up server network, implement self-hosted storage service integration
+- 🔧 Today: Resolve merge conflict, test on server
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: Tag album delete & rename
+- 🔧 Today: Code Recoommend Pic Quick Add
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: improve search accuracy
+- 🔧 Today: server test
+- ⚠️ Blockers: None
+</details>
+
 # 2025-11-03 AM 10:00
 <details>
 <summary>클릭해서 펼치기</summary>
