@@ -1,3 +1,33 @@
+# 2025-11-05 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Mingi Kim
+- ✅ Yesterday: Code Tag w/o selected Photo & Code Review
+- 🔧 Today: Code Review & Prepare HE
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: HE Dataset Selection
+- 🔧 Today: HE Dataset Upload, getPhotos pagenation
+- ⚠️ Blockers: armed reserve
+
+## Changmin Yun
+- ✅ Yesterday: Resolve merge conflict, test on server
+- 🔧 Today: Simple batch processing, HE preparation
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: Code Recoommend Pic Quick Add
+- 🔧 Today: HE preparation
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: server test
+- 🔧 Today: upload photo ui & upload photo
+- ⚠️ Blockers: None
+</details>
+
 # 2025-11-04 AM 10:00
 <details>
 <summary>클릭해서 펼치기</summary>
