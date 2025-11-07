@@ -1,3 +1,33 @@
+# 2025-11-07 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Mingi Kim
+- ✅ Yesterday: Update Schedule & Organize HE Feedback
+- 🔧 Today: Update Schedule & Fix Problem
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: HE preparation
+- 🔧 Today: Story api revision
+- ⚠️ Blockers: None
+
+## Changmin Yun
+- ✅ Yesterday: HE hotfix
+- 🔧 Today: Refactoring color palette
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: HE hotfix
+- 🔧 Today: Set consistency of selection mode
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: search improvement
+- 🔧 Today: delete duplicate photos in db & upload improvement & upload photos by unit
+- ⚠️ Blockers: None
+</details>
+
 # 2025-11-06 AM 10:00
 <details>
 <summary>클릭해서 펼치기</summary>
