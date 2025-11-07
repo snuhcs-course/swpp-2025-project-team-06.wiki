@@ -1,3 +1,33 @@
+# 2025-11-06 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Mingi Kim
+- ✅ Yesterday: Code Review & Prepare HE
+- 🔧 Today: Update Schedule & Organize HE Feedback
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: HE Dataset Upload, getPhotos pagenation
+- 🔧 Today: HE preparation
+- ⚠️ Blockers: None
+
+## Changmin Yun
+- ✅ Yesterday: Simple batch processing, HE preparation
+- 🔧 Today: HE hotfix
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: HE preparation
+- 🔧 Today: HE hotfix
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: upload photo ui & upload photo
+- 🔧 Today: search improvement
+- ⚠️ Blockers: None
+</details>
+
 # 2025-11-05 AM 10:00
 <details>
 <summary>클릭해서 펼치기</summary>
