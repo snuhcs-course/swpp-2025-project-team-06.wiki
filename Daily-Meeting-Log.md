@@ -1,3 +1,63 @@
+# 2025-11-09 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Mingi Kim
+- ✅ Yesterday: Code Auth UI & Code review
+- 🔧 Today: Code Tag_Home_UI & Revision add tag UI
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: Story api revision
+- 🔧 Today: pinch zoom & detailed animation for image detail screen, tag load timing revision
+- ⚠️ Blockers: None
+
+## Changmin Yun
+- ✅ Yesterday: Improve story UI/UX
+- 🔧 Today: Implement photo sharing, improve story UI/UX
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: Show search history & code review
+- 🔧 Today: Reflect code review
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: homescreen ui
+- 🔧 Today: homescreen ui
+- ⚠️ Blockers: None
+</details>
+
+# 2025-11-08 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Mingi Kim
+- ✅ Yesterday: Update Schedule & Fix Problem
+- 🔧 Today: Code Auth UI & Code review
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: Story api revision
+- 🔧 Today: Story api revision
+- ⚠️ Blockers: None
+
+## Changmin Yun
+- ✅ Yesterday: Refactoring using color palette
+- 🔧 Today: Improve story UI/UX
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: Set consistency of selection mode
+- 🔧 Today: Show search history & code review
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: delete duplicate photos in db & upload improvement & upload photos by unit
+- 🔧 Today: homescreen ui
+- ⚠️ Blockers: None
+</details>
+
 # 2025-11-07 AM 10:00
 <details>
 <summary>클릭해서 펼치기</summary>
