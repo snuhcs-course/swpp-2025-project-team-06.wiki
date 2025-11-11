@@ -1,3 +1,33 @@
+# 2025-11-10 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Mingi Kim
+- ✅ Yesterday: Code review & Fix Tag Home
+- 🔧 Today: Revision add tag UI & Selected Picture UI
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: pinch zoom & detailed animation for image detail screen, tag load timing revision
+- 🔧 Today: image focus mode, ImageDetail UI revision
+- ⚠️ Blockers: None
+
+## Changmin Yun
+- ✅ Yesterday: Implement photo sharing, improve story UI/UX
+- 🔧 Today: Add custom tag chip, story loading indicator
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: Reflect code review
+- 🔧 Today: Make tag chip on search bar
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: homescreen ui
+- 🔧 Today: test and feedback
+- ⚠️ Blockers: None
+</details>
+
 # 2025-11-09 AM 10:00
 <details>
 <summary>클릭해서 펼치기</summary>
