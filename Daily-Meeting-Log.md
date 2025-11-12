@@ -1,3 +1,33 @@
+# 2025-11-11 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Mingi Kim
+- ✅ Yesterday: Revision add tag UI & Selected Picture UI
+- 🔧 Today: Update Schedule & Code Review
+- ⚠️ Blockers: IRB 재심의 의뢰
+
+## Hyukjun Kwon
+- ✅ Yesterday: ImageDetail UI revision + corresponding backend changes
+- 🔧 Today: tag-related operations in ImageDetailScreen
+- ⚠️ Blockers: None
+
+## Changmin Yun
+- ✅ Yesterday: Add custom tag chip, story loading indicator
+- 🔧 Today: Add image detail focus mode
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: Make tag chip on search bar
+- Todeay: Make tag chip on search bar & create tag redirecting
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: test and feedback
+- 🔧 Today: warning banner
+- ⚠️ Blockers: None
+</details>
+
 # 2025-11-10 AM 10:00
 <details>
 <summary>클릭해서 펼치기</summary>
