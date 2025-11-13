@@ -1,3 +1,33 @@
+# 2025-11-12 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Mingi Kim
+- ✅ Yesterday: Update Schedule & Code Review
+- 🔧 Today: Code Standardize tag chip
+- ⚠️ Blockers: exam ..
+
+## Hyukjun Kwon
+- ✅ Yesterday: tag-related operations in ImageDetailScreen
+- 🔧 Today: Search Bar UI fix, apply warning banner to image detail screen
+- ⚠️ Blockers: None
+
+## Changmin Yun
+- ✅ Yesterday: Add image detail focus mode, resolve celery worker init issue
+- 🔧 Today: Block scroll in story image
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: Make tag chip on search bar & create tag redirecting
+- 🔧 Today: Make tag chip on search bar & code review
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: warning banner
+- 🔧 Today: resolve upload error
+- ⚠️ Blockers: None
+</details>
+
 # 2025-11-11 AM 10:00
 <details>
 <summary>클릭해서 펼치기</summary>
