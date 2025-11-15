@@ -1,3 +1,33 @@
+# 2025-11-13 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Mingi Kim
+- ✅ Yesterday: Code Standardize tag chip
+- 🔧 Today: Prepare TA Session & Code Search Filter
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: Search Bar UI fix, apply warning banner to image detail screen
+- 🔧 Today: navigation bar control for image detail screen
+- ⚠️ Blockers: None
+
+## Changmin Yun
+- ✅ Yesterday: Block scroll in story image
+- 🔧 Today: Recommend from tag preset
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: Make tag chip on search bar & code review
+- 🔧 Today: Reflect code review
+- ⚠️ Blockers: Lab meeting
+
+## Junseop Byun
+- ✅ Yesterday: resolve upload error
+- 🔧 Today: upload ui
+- ⚠️ Blockers: None
+</details>
+
 # 2025-11-12 AM 10:00
 <details>
 <summary>클릭해서 펼치기</summary>
