@@ -1,3 +1,33 @@
+# 2025-11-14 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Mingi Kim
+- ✅ Yesterday: Prepare TA Session & Code Search Filter
+- 🔧 Today: Update Schedule & Figma
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: navigation bar control for image detail screen
+- 🔧 Today: minor UI revisions
+- ⚠️ Blockers: None
+
+## Changmin Yun
+- ✅ Yesterday: Recommend from tag preset
+- 🔧 Today: Refine add tag workflow
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: Reflect code review
+- 🔧 Today: Search tag chip refactoring
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: upload ui
+- 🔧 Today: back navigation
+- ⚠️ Blockers: None
+</details>
+
 # 2025-11-13 AM 10:00
 <details>
 <summary>클릭해서 펼치기</summary>
