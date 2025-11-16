@@ -14,7 +14,7 @@
 # System Design
 
 ## System Architecture
-<img width="1414" height="691" alt="system-architecture" src="https://github.com/user-attachments/assets/567ddbe8-1896-46a5-9ba7-804798a05e03" />
+<img width="auto" height="auto" alt="system-architecture" src="https://github.com/user-attachments/assets/567ddbe8-1896-46a5-9ba7-804798a05e03" />
 
 The figure above illustrates the overall architecture of MomenTag, which is composed of three layers: the Android frontend, the Django REST backend, and several external hosts used for vector search and embedding generation.
 
