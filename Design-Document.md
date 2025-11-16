@@ -8,6 +8,7 @@
 | 2025/10/19 | v3.0 | Update testing plan & diagrams |
 | 2025/11/02 | v4.0 | Update diagrams |
 | 2025/11/02 | v4.1 | Add search & recommendation algorithm |
+| 2025/11/16 | v5.0 | Update front diagram, testing result |
 # System Design
 
 ## System Architecture
@@ -25,31 +26,41 @@ MomenTag uses two kinds of database. Image embeddings and their metadata are sav
 
 ### Android Class Diagram
 
-<img width="894" height="653" alt="frontend" src="https://github.com/user-attachments/assets/e4c416f0-66e6-40be-bdc7-6320e42fce47" />
+<img width="auto" height="auto" alt="Untitled diagram-2025-11-16-100642" src="https://github.com/user-attachments/assets/068bd49d-269a-465a-a88a-dbb61fff66c5" />
 
-This is a class diagram of an Android application designed based on the MVVM (Model-View-ViewModel) architecture. It is structured as follows:
+This is a class diagram of an Android application designed based on the MVVM (Model–View–ViewModel) architecture. It is structured as follows:
 
-- View
-  - MainActivity: App's entry point
-  - AppNavigation: Manages navigation between screens using navigation component
-  - Screens (HomeScreen, SearchResultScreen, etc.): Composable functions that compose each UI screen. These screens are updated based on ui state changes
+- **View**
+  - **MainActivity**: Serves as the app’s entry point and sets up the navigation host.
+  - **Navigation** (AppNavigation): A composable that manages navigation between screens using the Navigation component and `NavHostController`.
+  - **Screens** (`HomeScreen`, `LoginScreen`, `RegisterScreen`, `AlbumScreen`, `LocalGalleryScreen`, `LocalAlbumScreen`, `ImageDetailScreen`, `SearchResultScreen`, `AddTagScreen`, `SelectImageScreen`, `StoryScreen`, `MyTagsScreen`):  
+    Composable functions that build each UI screen.  
+    Each screen observes one or more `ViewModel`s and updates its UI reactively based on the corresponding UI state.
 
-- ViewModel
-  - LocalViewModel: Manages local data; original user images
-  - AuthViewModel: Manages authentication state
-  - SearchViewModel: Manages search results
-  - ImageDetailViewModel: Manages detailed info of images
-  - PhotoViewModel: Manages photos to upload
-  - HomeViewModel: Managees home screen
-  - AlbumViewModel: Manages tag albums
-  - AddTagViewModel: Manages tag creation with recommendation
-  - SelectImageViewModel: Manages image selecting
-  - StoryViewModel: Manages story(moment) feature
+- **ViewModel**
+  - **AuthViewModel**: Manages authentication-related state (login, register, token refresh, logout) using `TokenRepository`.
+  - **HomeViewModel**: Manages the home screen state including home tags, grouped photos, all photos, selection mode, pagination, and tag deletion.
+  - **PhotoViewModel**: Manages photo upload logic by coordinating between `LocalRepository` and `RemoteRepository`.
+  - **AlbumViewModel**: Manages photos filtered by a specific tag (tag album view).
+  - **LocalViewModel**: Manages local device data such as original user images, albums, and photo selection inside a local album via `LocalRepository` and `ImageBrowserRepository`.
+  - **SearchViewModel**: Manages semantic search results, tag loading, search history, and photo selection for search results using `SearchRepository` and other repositories.
+  - **ImageDetailViewModel**: Manages detailed information of a single image and its browsing context (`ImageContext`) via `ImageBrowserRepository`.
+  - **AddTagViewModel**: Manages tag creation (with recommendations) and the mapping between a tag and selected photos, including validation and save state.
+  - **SelectImageViewModel**: Manages selecting photos for a tag, loading all photos, pagination, and recommended photos for a given tag.
+  - **StoryViewModel**: Manages the “story” (moment) feature, including loading stories by tag and handling user interactions such as custom tag.
+  - **MyTagsViewModel**: Manages the user’s tag list screen, including edit mode, bulk selection, sorting, tag actions (rename, delete), and associated photo selection.
 
-- Model
-  - Repository (LocalRepository, SearchRepository, etc.): Abstracts the data source and separates it from the ViewModel
-  - Data Source: Implements APIService using Retrofit as HTTP client and communicates with the backend
-  - Data Class (Tag, Photo, etc.): Representation of data
+- **Model**
+  - **Repository Layer** (`RemoteRepository`, `LocalRepository`, `TokenRepository`, `SearchRepository`, `RecommendRepository`, `PhotoSelectionRepository`, `ImageBrowserRepository`):  
+    Abstracts data sources (remote API, local storage, in-memory selection) and exposes high-level operations to the ViewModels. This separates data access logic from UI logic.
+  - **Data Source / Network Layer**
+    - **ApiService**: Retrofit interface that defines HTTP endpoints such as fetching tags, photos by tag, semantic search, uploading photos, authentication, recommendations, and stories.
+    - **RetrofitInstance**: Provides a configured `ApiService` instance, wiring in `AuthInterceptor` and `TokenAuthenticator`.
+    - **AuthInterceptor** & **TokenAuthenticator**: Handle attaching access tokens to requests and refreshing tokens when needed using `SessionStore`.
+  - **Session / Persistence**
+    - **SessionStore** (interface) & **SessionManager** (implementation): Manage access and refresh tokens using `DataStore`, providing a reactive token store for the rest of the app.
+  - **Data Classes** (`Tag`, `Photo`, `Album`, `PhotoMeta`, `ImageContext`, `StoryModel`, etc.):  
+    Represent the core domain and network data models used throughout the View and ViewModel layers.
 
 ### Backend Class Diagram
 
@@ -123,7 +134,8 @@ For unit testing, we employ JUnit to validate core logic and synchronization bet
 Since we use Jetpack Compose in our project, and composable functions are declarative without business logic, they are not a direct subject of unit test. Instead, integration tests using JUnit and Compose UI Test are performed to ensure that user interactions trigger the expected ViewModel updates and UI state changes correctly. The Compose UI Test enables simulation of user activities such as pressing the button and navigating through pages.
 
 - Results
-{photo}
+<img width="600" height="auto" alt="image" src="https://github.com/user-attachments/assets/b8820fa8-e0eb-41ea-bb0f-75ec3c46d15d" />
+
 
 ### Backend
 - Unit Test: unittest + DRF APITestCase
@@ -134,14 +146,7 @@ For backend testing, we use Python’s unittest framework and Django REST Framew
 By combining these tests, we ensure data consistency between our relational database and Qdrant, and verify that both systems work properly under realistic client actions. 
 
 - Results
-
-frontend
-
-<img width="1031" height="555" alt="frontend_test" src="https://github.com/user-attachments/assets/85b2f37d-9dc3-48e5-94b1-17bfbe2d5212" />
-
-backend
-
-<img width="797" height="64" alt="backend_test" src="https://github.com/user-attachments/assets/fcd3d0f9-9c28-47e5-ae68-dcd1d1256d5a" />
+<img width="1200" height="auto" alt="image" src="https://github.com/user-attachments/assets/7801f21c-be54-41ba-96f1-33c6b2ed80c5" />
 
 ## Search & Recommendation Algorithms
 
