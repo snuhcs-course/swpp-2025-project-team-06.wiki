@@ -12,21 +12,23 @@
 # System Design
 
 ## System Architecture
-<img width="1258" height="auto" alt="system-architecture" src="https://github.com/user-attachments/assets/557235ca-ee5a-485a-9037-8ba711b4422e" />
+<img width="1414" height="691" alt="system-architecture" src="https://github.com/user-attachments/assets/567ddbe8-1896-46a5-9ba7-804798a05e03" />
 
-The figure above illustrates overall architecture of MomenTag. MomenTag consists of 3 layers; android frontend, DRF backend and cloud-based resources.
+The figure above illustrates the overall architecture of MomenTag, which is composed of three layers: the Android frontend, the Django REST backend, and several external hosts used for vector search and embedding generation.
 
-The frontend, built with Android and jetpack compose communicates with the backend using Retrofit as HTTP client, to handle user interactions such as uploading photos, tagging images, and retrieving semantic search results.
+The frontend, built with Android and Jetpack Compose, communicates with the backend using Retrofit as the HTTP client. It handles user interactions such as displaying photos, uploading images, adding tags, and retrieving semantic search results.
 
-On the backend, the application runs on containerized environment within Google Cloud Platform compute engine, using the Django REST Framework to process client requests, manage user data, and coordinate external services. When a text query or an image is uploaded, the backend utilizes a Vision Transformer model from HuggingFace for generating an embedding vector. Work distribution is performed using Celery as task queue, with redis container as broker. 
+On the backend host, the application runs on a containerized environment and uses the Django REST Framework as the main web server for processing client requests and managing user data. MariaDB is used as the relational database for storing user profiles, authentication information, and various metadata. MinIO provides bucket storage for managing original images. Redis functions both as a cache and as the message broker for Celery, which is responsible for distributing asynchronous tasks such as embedding generation and vector insertion.
 
-MomenTag uses two kinds of database. Image embeddings and their metadata are saved on Qdrant, a vector database optimized for similarity search, enabling fast and accurate retrieval of contextually related images. Meanwhile, user profiles, authentication data, and metadata are maintained in Cloud SQL, ensuring reliability and scalability. This modular architecture allows efficient communication between components and supports both high-performance vector search and flexible backend management for future expansion.
+External hosts are utilized for AI-powered features. When a user uploads an image or submits a text query, the backend calls an embedding service (using a Vision Transformer model) to generate embedding vectors. These vectors, along with image metadata, are stored in Qdrant, a high-performance vector database optimized for similarity search. The backend then queries Qdrant to efficiently retrieve semantically relevant images.
+
+This modular and service-oriented architecture enables efficient communication between components, supports fast vector search, and maintains scalability for future feature expansion.
 
 ## Class Diagrams and Data Models
 
 ### Android Class Diagram
 
-<img width="auto" height="auto" alt="Untitled diagram-2025-11-16-100642" src="https://github.com/user-attachments/assets/068bd49d-269a-465a-a88a-dbb61fff66c5" />
+<img width="auto" height="auto" alt="android_class_diagram" src="https://github.com/user-attachments/assets/068bd49d-269a-465a-a88a-dbb61fff66c5" />
 
 This is a class diagram of an Android application designed based on the MVVM (Model–View–ViewModel) architecture. It is structured as follows:
 
@@ -64,36 +66,21 @@ This is a class diagram of an Android application designed based on the MVVM (Mo
 
 ### Backend Class Diagram
 
-<img width="335" height="658" alt="backend_models" src="https://github.com/user-attachments/assets/bb4d882b-826f-4c07-a2f5-d3c7db97c10a" />
+<img width="auto" height="auto" alt="back_class_diagram" src="https://github.com/user-attachments/assets/0b5a9d4e-4e43-4dbc-894c-8067b18d0214" />
 
-<img width="729" height="589" alt="backend_api_1" src="https://github.com/user-attachments/assets/309e9260-88c1-42e6-afe7-626a8c98cba1" />
+The backend system is organized into two primary applications, the gallery app and the search app, which operate on shared data models including User, Photos, Tags, Captions, RepVec, and the linking tables Photo_Tag and Photo_Caption.
 
-<img width="946" height="149" alt="backend_api_2" src="https://github.com/user-attachments/assets/6ab219c4-58b9-4d89-81e0-a15d9824179e" />
+The gallery app manages all photo related data flow. It handles photo uploads, generates captions through a language model, assigns or removes user created tags, and updates auxiliary structures such as representative vectors and graph metadata. Whenever photos, tags, or captions are modified, the gallery app refreshes embeddings and relational data to keep the search layer consistent and accurate.
 
+The search app is responsible for both natural language search and personalized tag based search. It interprets user queries semantically, performs similarity search using embeddings, and applies user specific tag representations to return results that reflect each user’s tagging behavior and preferences.
 
-The diagrams above represent the models and APIs of the gallery and search apps, which serve as the core components of the backend.
-The backend consists of the User, Tags, Captions, RepVec, and Photos databases, along with Photo_Tag and Photo_Caption tables that connect these entities.
+Additional features include automatic caption creation for uploaded photos, tag name recommendations, and photo suggestions for existing tags.
 
-The backend is organized into two main applications:
-
-the gallery app, which provides methods to add, delete, and modify data used for searching, and
-
-the search app, which handles the actual search functionality.
-
-The search app supports personalized tag-based search, understanding the semantic meaning of the user-created tags and using them to perform image searches tailored to each user.
-
-The gallery app allows users to upload their photos, thereby adding them to the searchable dataset, or remove photos from search results.
-Users can also add or remove tags associated with each photo.
-
-When a user uploads a photo, the system generates a caption for it using an LLM, storing descriptive information that helps analyze the photo’s content.
-
-To enhance user convenience, the system can recommend tag names for photos or suggest relevant photos for existing tags.
-
-Finally, to support efficient search, the backend processes tag and caption data to create, update, or delete auxiliary structures such as graphs and representative vectors—the latter serving as embedding vectors that represent each tag.
+Overall, these components form a unified backend architecture that integrates photo management, metadata generation, semantic modeling, and personalized retrieval to provide a scalable and efficient photo search experience.
 
 ### ER Diagram
 
-<img width="938" height="805" alt="erd" src="https://github.com/user-attachments/assets/d89d62ce-3481-41b5-a21b-8970383623df" />
+<img width="auto" height="auto" alt="erd" src="https://github.com/user-attachments/assets/fd3f6753-da43-4c8f-8293-4ff1d19e9472" />
 
 MomenTag stores the User, Tags, Photo_Tag, Captions, and Photo_Caption tables in MySQL as an RDB, while the Photos and RepVec collections are stored in Qdrant DB.
 
@@ -134,7 +121,7 @@ For unit testing, we employ JUnit to validate core logic and synchronization bet
 Since we use Jetpack Compose in our project, and composable functions are declarative without business logic, they are not a direct subject of unit test. Instead, integration tests using JUnit and Compose UI Test are performed to ensure that user interactions trigger the expected ViewModel updates and UI state changes correctly. The Compose UI Test enables simulation of user activities such as pressing the button and navigating through pages.
 
 - Results
-<img width="600" height="auto" alt="image" src="https://github.com/user-attachments/assets/b8820fa8-e0eb-41ea-bb0f-75ec3c46d15d" />
+<img width="600" height="auto" alt="front_test_result" src="https://github.com/user-attachments/assets/b8820fa8-e0eb-41ea-bb0f-75ec3c46d15d" />
 
 
 ### Backend
@@ -146,7 +133,7 @@ For backend testing, we use Python’s unittest framework and Django REST Framew
 By combining these tests, we ensure data consistency between our relational database and Qdrant, and verify that both systems work properly under realistic client actions. 
 
 - Results
-<img width="1200" height="auto" alt="image" src="https://github.com/user-attachments/assets/7801f21c-be54-41ba-96f1-33c6b2ed80c5" />
+<img width="1200" height="auto" alt="backend_test_result" src="https://github.com/user-attachments/assets/7801f21c-be54-41ba-96f1-33c6b2ed80c5" />
 
 ## Search & Recommendation Algorithms
 
