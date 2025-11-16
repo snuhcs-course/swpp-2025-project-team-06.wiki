@@ -1,3 +1,33 @@
+# 2025-11-15 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Mingi Kim
+- ✅ Yesterday: Update Schedule & Figma & Code standardize TagChip
+- 🔧 Today: Code Review & FrontEnd Class Diagram & improve UI/UX
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: minor UI revisions
+- 🔧 Today: minor UI revisions + backend tests
+- ⚠️ Blockers: None
+
+## Changmin Yun
+- ✅ Yesterday: Refine add tag workflow
+- 🔧 Today: Rewrite android unit tests
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: Search tag chip refactoring
+- Todeay: Search tag chip & history & nav bar refactoring
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: back navigation
+- 🔧 Today: integration test
+- ⚠️ Blockers: None
+</details>
+
 # 2025-11-14 AM 10:00
 <details>
 <summary>클릭해서 펼치기</summary>
