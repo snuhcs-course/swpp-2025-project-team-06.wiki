@@ -9,6 +9,8 @@
 | 2025/11/02 | v4.0 | Update diagrams |
 | 2025/11/02 | v4.1 | Add search & recommendation algorithm |
 | 2025/11/16 | v5.0 | Update front diagram, testing result |
+| 2025/11/16 | v5.1 | Update diagrams |
+
 # System Design
 
 ## System Architecture
