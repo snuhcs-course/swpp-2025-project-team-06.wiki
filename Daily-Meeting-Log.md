@@ -1,3 +1,33 @@
+# 2025-11-17 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Mingi Kim
+- ✅ Yesterday:  Wiki Update, prepare demo & wrap up
+- 🔧 Today : Refatoring VM, V
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: backend tests + backend diagram
+- 🔧 Today: backend structure check
+- ⚠️ Blockers: None
+
+## Changmin Yun
+- ✅ Yesterday: Write instrumented tests for add tag / my tags screen
+- 🔧 Today: Plan repository refactoring with hilt
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: Search tag chip
+- 🔧 Today: Home/Search integration test
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: integration test
+- 🔧 Today: schedule, code review, integration test
+- ⚠️ Blockers: None
+</details>
+
 # 2025-11-16 AM 10:00
 <details>
 <summary>클릭해서 펼치기</summary>
