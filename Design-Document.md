@@ -11,6 +11,109 @@
 | 2025/11/16 | v5.0 | Update front diagram, testing result |
 | 2025/11/16 | v5.1 | Update diagrams |
 | 2025/11/24 | v6.0 | Update system architecture & backend diagram & ER diagram description |
+| 2025/11/24 | v6.1 | Add techstack & key features |
+
+# Architecture
+
+```
+MomenTag/
+├── backend/      # Django REST API + Celery (Python)
+└── android/      # Kotlin + Jetpack Compose
+```
+
+The project follows a client-server architecture with a mobile-first approach.
+
+## Server Infrastructure
+
+| Server | Components |
+|--------|------------|
+| CPU Server | Django REST API, MySQL Database, Redis |
+| GPU Server | Celery Workers (gpu queue, interactive queue) |
+| Cloud | Qdrant Cloud (Vector DB) |
+
+# Tech Stack
+
+## Backend
+| Technology | Purpose |
+|------------|---------|
+| Django 5.2 + DRF | REST API Framework |
+| Celery + Redis | Asynchronous task processing |
+| MySQL | Primary database |
+| Qdrant | Vector database for semantic search |
+| Sentence Transformers | Image/text embedding generation |
+| PyTorch | GPU-accelerated ML inference |
+
+## Android
+| Technology | Purpose |
+|------------|---------|
+| Kotlin + Jetpack Compose | UI Framework |
+| MVVM + Hilt | Architecture & Dependency Injection |
+| Retrofit + OkHttp | Network layer |
+| Room + DataStore | Local storage |
+| WorkManager | Background processing |
+| Coil | Image loading |
+
+# Key Features
+
+## Main Features
+
+1. Semantic image search based on user-generated tags
+
+2. Tag recommendations for images
+
+3. Image recommendations for image sets grouped by tags
+
+4. Moment: Tag recommendations for old photos
+
+## Detailed Features
+
+| Feature | Description |
+|---------|-------------|
+| Authentication | JWT-based Sign Up/Log In/Log Out, Token refresh |
+| Photo Upload | Batch processing (8 photos per batch), GPS metadata extraction |
+| Tag Management | Create/Delete user tag albums, Link photos to tags |
+| Semantic Search | Natural language photo search (powered by Qdrant Vector DB) |
+| Hybrid Search | Combined Tag + Semantic search using `{TagName}` syntax |
+| AI Recommendation | Recommend photos for tags, Recommend tags for photos |
+| Moments | Scrollable photo feed + Dynamic tag recommendations |
+| Auto Captioning | Automatic photo description generation using Vision-Language models |
+
+# Core Workflow
+
+1. **Photo Upload** → GPU worker generates image embeddings → Stored in Qdrant
+2. **Search** → Query embedding generated → Vector similarity search → Results returned
+3. **Recommendation** → K-means clustering + Graph analysis → Related photos/tags suggested
+
+# API Endpoints
+
+## Authentication
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/accounts/signup/` | User registration |
+| POST | `/api/accounts/signin/` | Login |
+| POST | `/api/accounts/signout/` | Logout |
+| POST | `/api/accounts/token/refresh/` | Token refresh |
+
+## Gallery
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/gallery/photo/` | Upload photos (multipart) |
+| GET | `/api/gallery/photo/` | Get user's photos |
+| DELETE | `/api/gallery/photo/<photo_id>/` | Delete photo |
+| POST | `/api/gallery/tag/` | Create tag |
+| GET | `/api/gallery/tag/` | List tags |
+| DELETE | `/api/gallery/tag/<tag_id>/` | Delete tag |
+| POST | `/api/gallery/tag/<tag_id>/recommend/` | Get photo recommendations |
+| GET | `/api/gallery/tag-recommendations/<photo_id>/` | Get tag suggestions |
+| GET | `/api/gallery/story/` | Get story/moment data |
+| POST | `/api/gallery/story/` | Generate story |
+
+## Search
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/search/?query=<query>&offset=<n>` | Semantic & hybrid search |
+
+Supports tag syntax: `query {TagName} more text` 
 
 # System Design
 
