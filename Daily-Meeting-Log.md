@@ -1,3 +1,183 @@
+# 2025-11-23 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Mingi Kim
+- ✅ Yesterday: Tag home sorting, close icon
+- 🔧 Today: UAT docs
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: MyTagsScreen backhandling, duplicate story handling
+- 🔧 Today: Docs updates: VM, repository, Integration Test
+- ⚠️ Blockers: None
+
+## Changmin Yun
+- ✅ Yesterday: Automatic logout on session expiration
+- 🔧 Today: Backend processing progress tracking
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: UI revision of loading indicator & nav bar
+- 🔧 Today: Weekly meeting
+- ⚠️ Blockers: Preparation hpc 2nd midterm
+
+## Junseop Byun
+- ✅ Yesterday: code review, UI/UX improvement
+- 🔧 Today: code review, UI/UX Revision
+- ⚠️ Blockers: None
+</details>
+
+# 2025-11-22 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Mingi Kim
+- ✅ Yesterday: Error Msg Format Check & UI/UX Revision
+- 🔧 Today: UAT docs, Tag home sorting, close icon
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: UI/UX Resivion
+- 🔧 Today: MyTagsScreen backhandling, duplicate story handling
+- ⚠️ Blockers: None
+
+## Changmin Yun
+- ✅ Yesterday: Add vertical scrollbar, code review
+- 🔧 Today: Automatic logout on session expiration
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: UI revision for image grid & upload
+- 🔧 Today: UI revision of loading indicator & nav bar
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: code review, document scheduling
+- 🔧 Today: code review, UI/UX improvement
+- ⚠️ Blockers: None
+</details>
+
+# 2025-11-21 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Mingi Kim
+- ✅ Yesterday: Error Msg Format Check
+- 🔧 Today: Error Msg Format Check & UI/UX Revision
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: refactor repository --> viewmodel
+- 🔧 Today: UI/UX Resivion
+- ⚠️ Blockers: None
+
+## Changmin Yun
+- ✅ Yesterday: Add vertical scrollbar
+- 🔧 Today: Add vertical scrollbar, code review
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday:  Add integration tests for missing or insufficient tests
+- 🔧 Today: UI revision for image grid & upload
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: code review, TA meeting
+- 🔧 Today:  code review, document scheduling
+- ⚠️ Blockers: None
+</details>
+
+# 2025-11-20 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Mingi Kim
+- ✅ Yesterday: improve animation usage concistency
+- 🔧 Today: Error Msg Format Check
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: Unit test refactoring
+- 🔧 Today: refactor repository --> viewmodel
+- ⚠️ Blockers: None
+
+## Changmin Yun
+- ✅ Yesterday: Improve UX writing
+- 🔧 Today: Add vertical scrollbar
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: Refact integartion test
+- 🔧 Today: Add integration tests for missing or insufficient tests
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: code review, flow chart
+- 🔧 Today: code review, TA meeting
+- ⚠️ Blockers: None
+</details>
+
+# 2025-11-19 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Mingi Kim
+- ✅ Yesterday: code UI standard
+- 🔧 Today: improve animation usage concistency
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: Hilt Follow Up
+- 🔧 Today: Unit test refactoring
+- ⚠️ Blockers: None
+
+## Changmin Yun
+- ✅ Yesterday: Refactoring: DI using hilt
+- 🔧 Today: Improve UX writing
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: Image integration test & state class refactoring
+- 🔧 Today: refact integartion test
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: code review, integration test
+- 🔧 Today: code review, flow chart
+- ⚠️ Blockers: None
+</details>
+
+# 2025-11-18 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Mingi Kim
+- ✅ Yesterday: Refatoring VM, V
+- 🔧 Today: code UI standard
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: backend tests + backend diagram
+- 🔧 Today: Hilt Follow Up
+- ⚠️ Blockers: None
+
+## Changmin Yun
+- ✅ Yesterday: Plan refactoring using hilt
+- 🔧 Today: Refactoring: DI using hilt
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: Home/Search integration test
+- 🔧 Today: Image integration test & decouple data source
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: schedule, code review, integration test
+- 🔧 Today: code review, integration test
+- ⚠️ Blockers: None
+</details>
+
 # 2025-11-17 AM 10:00
 <details>
 <summary>클릭해서 펼치기</summary>
