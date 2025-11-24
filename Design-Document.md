@@ -11,7 +11,7 @@
 | 2025/11/16 | v5.0 | Update front diagram, testing result |
 | 2025/11/16 | v5.1 | Update diagrams |
 | 2025/11/24 | v6.0 | Update system architecture & backend diagram & ER diagram description |
-| 2025/11/24 | v6.1 | Add techstack & key features |
+| 2025/11/24 | v6.1 | Add tech stack |
 
 # Architecture
 
@@ -52,37 +52,6 @@ The project follows a client-server architecture with a mobile-first approach.
 | Room + DataStore | Local storage |
 | WorkManager | Background processing |
 | Coil | Image loading |
-
-# Key Features
-
-## Main Features
-
-1. Semantic image search based on user-generated tags
-
-2. Tag recommendations for images
-
-3. Image recommendations for image sets grouped by tags
-
-4. Moment: Tag recommendations for old photos
-
-## Detailed Features
-
-| Feature | Description |
-|---------|-------------|
-| Authentication | JWT-based Sign Up/Log In/Log Out, Token refresh |
-| Photo Upload | Batch processing (8 photos per batch), GPS metadata extraction |
-| Tag Management | Create/Delete user tag albums, Link photos to tags |
-| Semantic Search | Natural language photo search (powered by Qdrant Vector DB) |
-| Hybrid Search | Combined Tag + Semantic search using `{TagName}` syntax |
-| AI Recommendation | Recommend photos for tags, Recommend tags for photos |
-| Moments | Scrollable photo feed + Dynamic tag recommendations |
-| Auto Captioning | Automatic photo description generation using Vision-Language models |
-
-# Core Workflow
-
-1. **Photo Upload** → GPU worker generates image embeddings → Stored in Qdrant
-2. **Search** → Query embedding generated → Vector similarity search → Results returned
-3. **Recommendation** → K-means clustering + Graph analysis → Related photos/tags suggested
 
 # API Endpoints
 
