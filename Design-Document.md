@@ -12,6 +12,7 @@
 | 2025/11/16 | v5.1 | Update diagrams |
 | 2025/11/24 | v6.0 | Update system architecture & backend diagram & ER diagram description |
 | 2025/11/24 | v6.1 | Add tech stack |
+| 2025/11/25 | v6.2 | Update ER diagram & terminology changes |
 
 # Architecture
 
@@ -165,7 +166,7 @@ Additional features include automatic caption generation, context-aware tag reco
 
 ### ER Diagram
 
-<img width="auto" height="auto" alt="erd" src="https://github.com/user-attachments/assets/fd3f6753-da43-4c8f-8293-4ff1d19e9472" />
+<img width="890" height="717" alt="image" src="https://github.com/user-attachments/assets/4107d4ba-19e1-43a4-a11f-df4b5e2509ae" />
 
 Data Schema & Storage
 
