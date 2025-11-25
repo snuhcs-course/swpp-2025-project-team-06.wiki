@@ -13,6 +13,7 @@
 | 2025/11/24 | v6.0 | Update system architecture & backend diagram & ER diagram description |
 | 2025/11/24 | v6.1 | Add tech stack |
 | 2025/11/25 | v6.2 | Update ER diagram & terminology changes |
+| 2025/11/26 | v6.3 | Update UAT |
 
 # Architecture
 
@@ -261,32 +262,107 @@ Tag recommendations for an image are calculated using representative vectors.
 
 These are the five user stories for user acceptance testing. 
 
-### Natural language photo search
+### Authentication (Sign Up/In)
 
-**As an** user with a large photo collection,<br>
-**I can** search photos using natural language,<br>
-**so that** I can quickly find the images I want.
+#### User Stories
+- As a first-time user, I see the Sign Up/In screen when the app launches so I can create an account or log in.
+- As a first-time user, I can enter a username and password to register a new account.
+- As a registered user, I can tap `Sign In` to access my MomenTag App.
 
-### Personalized tag aware natural language photo search
+#### Test Cases
 
-**As a** user who has photos with personalized tags,<br>
-**I can** search photos based on my personalized tags,<br>
-**so that** I can easily perform searches related to my personalized tags.
+| Test Data | Precondition (Given) | User Action (When) | Pos / Neg | Acceptance Criteria (Then) |
+|-----------|----------------------|---------------------|-----------|-----------------------------|
+| None | App launches | User views the screen | Positive | `username` and `password` fields and a `Sign Up` button are displayed |
+| Valid username and password | Sign Up screen is displayed | Enter valid username and password and tap `Sign Up` | Positive | A new account is created and the app returns to the Login screen |
+| Same username and password used for Sign Up | Completed Sign Up and on Login screen | Enter username and password and tap `Sign In` | Positive | User is authenticated and navigated to the Main Gallery Page |
+| Invalid email or empty fields | Sign Up screen is displayed | Enter invalid data and tap `Sign Up` | Negative | Error message "Please check your input" is shown and remain on the Sign Up screen |
 
-### Photo recommendation
+---
 
-**As an** user who wants to add tags to my photos,<br>
-**I can** receive recommendations of similar images even if I tag only a few photos,<br>
-**so that** I can easily make tags with many related photos.
+### Permissions & Upload
 
-### Tag recommendation
+#### User Stories
+- As an authorized user, I see a system permission request so I can allow the app to access my device photos.
+ - As an authorized user, I can tap `Allow` (or `Select Photos`) and the Home Screen displays a prompt guiding me to upload or select images (the app does not automatically start indexing).
+- As an authorized user, I want to tap the `Upload Photos` button(or `cloud upload icons`) to select images or albums, So that I can store my pictures in the app and receive a confirmation notification indicating the upload is complete.
 
-**As an** user enjoying room escape,<br>
-**I can** accept automatically generated tag "room escape" for my new escape room photos,<br>
-**so that** I can add tag to images effortlessly.
+| Test Data | Precondition (Given) | User Action (When) | Pos / Neg | Acceptance Criteria (Then) |
+|-----------|----------------------|---------------------|-----------|-----------------------------|
+| None | Signed in for the first time | Main screen attempts to load | Positive | System pop-up requesting `Storage/Gallery Access` is shown |
+| None | Permission pop-up is displayed | Tap `Allow` or `Select Photos` | Positive | Home Screen displays a prompt guiding the user to upload or select images |
+| None | User is signed in and on the Home Screen | Tap Upload Photos button (or Upload Icon) | Positive | Navigate to the Local Albums screen listing device folders (e.g., Camera, Screenshot) |
+| Album Name: "Camera" | User is on the Local Albums screen | Tap a specific album card (e.g., Camera) | Positive | Navigate to Local Album View displaying a grid of photos within that album |
+| Selected Photo(s) | User is on Local Album View | Select photo(s) and tap the Upload/Confirm action | Positive | 1. System processes the upload.<br>2. A System Notification appears in the status bar.<br>3. Expanding the notification shows: "All Photos uploaded successfully". |
+| Network Error | User is on Local Album View with no internet connection | Select photo(s) and tap Upload | Negative | A error notification appears (e.g., "Upload failed. Please checks your connection"). |
 
-### Story feature
 
-**As a** photo-heavy user,<br>
-**I can** skim through recommended images,<br>
-**so that** I can find forgotten photos and add tags to them.
+---
+
+### HomeScreen ( Search , Photos View)
+
+#### User Stories
+- As a user, I can see a Search Bar at the top to search my photos.
+- As a user, I can browse my uploaded images in a photo grid.
+- As a user, I can tap the Search button to run a natural language search.
+
+#### Test Cases
+
+| Test Data | Precondition (Given) | User Action (When) | Pos / Neg | Acceptance Criteria (Then) |
+|-----------|----------------------|---------------------|-----------|-----------------------------|
+| None | On the Main Gallery Page | Look at the top of the screen | Positive | Text input with placeholder `Search your moments (e.g., Cat sleeping)` is visible |
+| Natural language query (e.g., "Photos of my cat sleeping") | Search Bar is visible | Enter query and tap `Search` icon | Positive | Photo grid updates to show relevant images sorted by relevance |
+| Photo tagged `Exam study` | Photo shows `desk` but tagged `Exam study` | Search for `Exam study` | Positive | Photo appears in results (manual tag prioritized) |
+| Tag name (e.g., #Room Escape) | Search Bar is visible, user has tagged photos | Type #tagname, select tag chip, add additional query | Positive | Photos with the tag and matching additional query are shown |
+
+---
+
+### Image Detail & Tagging
+
+#### User Stories
+- As a user, I can tap a photo to open its Detail View.
+- As a user, I can add a manual tag via a `+` button next to tags.
+- As a user, I can accept AI-recommended tags shown in the tag list.
+
+#### Test Cases
+
+| Test Data | Precondition (Given) | User Action (When) | Pos / Neg | Acceptance Criteria (Then) |
+|-----------|----------------------|---------------------|-----------|-----------------------------|
+| None | On the Main Gallery Page | Tap a photo | Positive | App navigates to full-screen Detail View for that image |
+| Keyword (e.g., `Room Escape`) | In Detail View | Tap `+`, enter keyword and confirm | Positive | Tag is attached to the image|
+| AI-suggested exisiting tags (e.g., `Hobby`, `Puzzle`) | System has analyzed the image | Tap on a suggested tag | Positive | Recommended tag is added to the image |
+
+---
+
+### Image Recommendation
+
+#### User Stories
+- As a user, I see `Similar Images` when adding a tag so I can apply the tag to multiple photos at once.
+- As a user, I can tap recommended images to include them in the selection.
+
+#### Test Cases
+
+| Test Data | Precondition (Given) | User Action (When) | Pos / Neg | Acceptance Criteria (Then) |
+|-----------|----------------------|---------------------|-----------|-----------------------------|
+| None | Adding a tag to a photo | `Add Tag` modal opens | Positive | List of visually similar or temporally related images is presented |
+| None | Similar images are displayed | Select one or more and confirm tag addition | Positive | New tag is applied to all selected images simultaneously |
+
+---
+
+### Moment Feature
+
+#### User Stories
+- As a photo-heavy user, I can rediscover forgotten moments via a `Moment` card that features a recommended photo.
+- As a user, I see four suggested tags to help quick categorization.
+- To tag a Moment, I can select one or more recommended tags or create a custom tag, then tap `Done` to apply tags and advance to the next Moment.
+- To edit a previous Moment, I can swipe down (top-to-bottom) to move to the previous Moment and tap `Edit` to modify attached tags.
+- To skip tagging a Moment, I can swipe up (bottom-to-top) to immediately advance to the next Moment without adding tags.
+
+#### Test Cases
+
+| Test Data | Precondition (Given) | User Action (When) | Pos / Neg | Acceptance Criteria (Then) |
+|-----------|----------------------|---------------------|-----------|-----------------------------|
+| None | On the Main Page or MyTags tab | Open Moment Tab | Positive | Single recommended photo (Moment) with 4 suggested tags is shown |
+| Selected tags or custom tag | Viewing a Moment card | Select tags and tap `Done` | Positive |<br>1. Tags are saved to current photo.<br>2. Auto-advance to the next photo in the queue immediately.|
+| None | Viewing Moments | Swipe down to previous Moment and tap `Edit` | Positive | Can modify attached tags and save changes |
+| None | Viewing a Moment card | Swipe up | Positive | Current Moment is skipped and next Moment appears (no tags added) |
