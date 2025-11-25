@@ -5,6 +5,7 @@
 | 2025/10/19 | v2.0 | Add user acceptance criteria, update wireframe |
 | 2025/11/03 | v2.1 | Update Story UI Wireframe |
 | 2025/11/16 | v3.0 | Update UI Requirements (UI Revision & New Features) |
+| 2025/11/26 | v4.0 | Update non-functional requirements |
 
 
 # Project Abstract
@@ -132,8 +133,13 @@ In general, the target customer of MomenTag includes people who take a lot of ph
   **then** the tag on such side is added to the photo.
 
 # Non-functional Requirements
-- Response Latency: Natural language search queries and tag recommendations should be done in at most few seconds.
-- Scalability: MomenTag can handle at least 50K photos per user.
+
+| Aspect            | Requirement        | Description / Metric                                                                 |
+|-------------------|--------------------|--------------------------------------------------------------------------------------|
+| Response Latency  | Search & Tagging   | Natural language search queries and tag recommendations should complete in **a few seconds**; under normal conditions, results should start showing within **≤ 3 seconds**. Specifically, P50 (median response time): 1.0-1.5 seconds, P95 (95th percentile): ≤ 3 seconds. |
+| Scalability       | Photos per User    | MomenTag must handle at least **50K photos per user** without breaking search or tag recommendation features. |
+| Reliability       | Core Features      | Core flows (sign in, image upload, search, tag/Story feature) should work **reliably during demos and evaluations**, with graceful error messages instead of crashes on failure. |
+| Security & Privacy| User Data Access   | Each user can only access their own photos, tags, and search results; **no cross-user data leakage** must be possible through API or UI. |
 
 # User Interface Requirements
 ## Initial settings
