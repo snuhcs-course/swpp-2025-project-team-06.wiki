@@ -1,10 +1,10 @@
 # Document Revision History
 | Date | Version | Details |
 |------|---------|---------|
-| 2025/10/05 | v1.0 | Initial Documentation |
+| 2025/10/05 | v1.0 | Initial documentation |
 | 2025/10/19 | v2.0 | Add user acceptance criteria, update wireframe |
-| 2025/11/03 | v2.1 | Update Story UI Wireframe |
-| 2025/11/16 | v3.0 | Update UI Requirements (UI Revision & New Features) |
+| 2025/11/03 | v2.1 | Update story UI wireframe |
+| 2025/11/16 | v3.0 | Update UI requirements (UI revision & new features) |
 | 2025/11/26 | v4.0 | Update non-functional requirements |
 
 
