@@ -21,14 +21,14 @@ MomenTag/
 ├── backend/      # Django REST API + Celery (Python)
 └── android/      # Kotlin + Jetpack Compose
 ```
-
+My
 The project follows a client-server architecture with a mobile-first approach.
 
 ## Server Infrastructure
 
 | Server | Components |
 |--------|------------|
-| CPU Server | Django REST API, MySQL Database, Redis |
+| CPU Server | Django REST API, MariaDB Database, Redis |
 | GPU Server | Celery Workers (gpu queue, interactive queue) |
 | Cloud | Qdrant Cloud (Vector DB) |
 
@@ -39,7 +39,7 @@ The project follows a client-server architecture with a mobile-first approach.
 |------------|---------|
 | Django 5.2 + DRF | REST API Framework |
 | Celery + Redis | Asynchronous task processing |
-| MySQL | Primary database |
+| MariaDB | Primary database |
 | Qdrant | Vector database for semantic search |
 | Sentence Transformers | Image/text embedding generation |
 | PyTorch | GPU-accelerated ML inference |
@@ -96,7 +96,7 @@ Android Frontend: Built with Jetpack Compose and Retrofit, it manages the user i
 
 Distributed Backend:
 
-- CPU Server: Hosts the Django REST Framework API, MySQL database (for storing metadata, tags, and user profiles), and Redis (acting as both cache and Celery message broker).
+- CPU Server: Hosts the Django REST Framework API, MariaDB database (for storing metadata, tags, and user profiles), and Redis (acting as both cache and Celery message broker).
 
 - GPU Server: Executes Celery workers across two specialized queues to optimize performance:
 
@@ -154,7 +154,7 @@ This is a class diagram of an Android application designed based on the MVVM (Mo
 
 The backend architecture is organized into three core applications: accounts, gallery, and search. These components operate on shared data models, including User, Photos, Tags, Captions, and their respective linking tables (Photo_Tag, Photo_Caption).
 
-The system runs on a distributed infrastructure where a CPU server hosts the Django REST API, MySQL database, and Redis broker, while a GPU server executes Celery workers across two specialized queues. The gpu queue handles compute-intensive tasks such as image embedding generation and caption creation, while the interactive queue processes latency-sensitive tasks, including story generation, vector computation, and recommendations. Vector embeddings are stored in Qdrant Cloud to ensure scalable semantic search.
+The system runs on a distributed infrastructure where a CPU server hosts the Django REST API, MariaDB database, and Redis broker, while a GPU server executes Celery workers across two specialized queues. The gpu queue handles compute-intensive tasks such as image embedding generation and caption creation, while the interactive queue processes latency-sensitive tasks, including story generation, vector computation, and recommendations. Vector embeddings are stored in Qdrant Cloud to ensure scalable semantic search.
 
 - Accounts App: Manages user authentication via JWT, handling sign-up, log-in, log-out, and token refresh operations.
 
@@ -170,9 +170,9 @@ Additional features include automatic caption generation, context-aware tag reco
 
 Data Schema & Storage
 
-MomenTag employs a hybrid storage strategy, utilizing MySQL for relational data and Qdrant Cloud for vector embeddings.
+MomenTag employs a hybrid storage strategy, utilizing MariaDB for relational data and Qdrant Cloud for vector embeddings.
 
-- MySQL Tables
+- MariaDB Tables
 
   - User: Manages account credentials (username, password, email).
 
@@ -190,7 +190,7 @@ MomenTag employs a hybrid storage strategy, utilizing MySQL for relational data 
 
   - RepVec: Maintains representative vectors for tags. These are derived using K-means clustering (for centroids) and Isolation Forest (for outlier detection) to accurately represent the semantic space of a tag.
 
-Synchronization Data consistency between the relational database and the vector store is orchestrated via Celery workers on the GPU server, ensuring that metadata updates in MySQL are immediately reflected in the Qdrant vector index.
+Synchronization Data consistency between the relational database and the vector store is orchestrated via Celery workers on the GPU server, ensuring that metadata updates in MariaDB are immediately reflected in the Qdrant vector index.
 
 # Testing Plan
 
