@@ -6,6 +6,7 @@
 | 2025/11/03 | v2.1 | Update story UI wireframe |
 | 2025/11/16 | v3.0 | Update UI requirements (UI revision & new features) |
 | 2025/11/26 | v4.0 | Update non-functional requirements |
+| 2025/11/26 | v4.1 | Update competitive landscape |
 
 
 # Project Abstract
@@ -20,10 +21,10 @@ In general, the target customer of MomenTag includes people who take a lot of ph
 
 | Criteria | Google Photo | Samsung Gallery | PicFind | Ours(MomenTag) |
 |-|-|-|-|-|
-| Metadata Filters | ⚠️ | ✅ | ❌ | ✅ | 
 | Photo Tagging | ⚠️ | ✅ | ❌ | ✅ |
-| Natural Language Search | ⚠️ | ✅ | ✅ | ✅ |
-| Tag Recommendation | ❌ | ✅ | ❌ | ✅ |
+| NL Search | ⚠️ | ✅ | ✅ | ✅ |
+| NL-Tag Mixed Search | ❌ | ❌ | ❌ | ✅ |
+| Tag Recommendation | ❌ | ⚠️ | ❌ | ✅ |
 | Few-shot Personalization | ❌ | ❌ | ❌ | ✅ |
 
 - Google photo provides basic metadata filtering, photo tagging via short description, and natural language search on images. However, its date filter only work on explicit form (e.g., Sep-2024), and its search terms tend to be too broad.
