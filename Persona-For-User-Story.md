@@ -1,7 +1,8 @@
 # Document Revision History
 | Date | Version | Details |
 |-|-|-|
-| 2025/11/27 | v1.0 | Initial Documentation |
+| 2025/11/27 | v1.0 | Initial documentation |
+| 2025/11/28 | v1.2 | Add photos & Appendix |
 
 # Persona Analysis
 
@@ -69,6 +70,8 @@ Classification of the two personas (Haneul, Seo-woo) across four behavioral axes
 
 ## Primary Persona: Haneul Kim
 
+<img width="962" height="672" alt="image" src="https://github.com/user-attachments/assets/290b5c7e-026b-47b6-ae75-27866da7efd1" />
+
 > **"If I tag just 20-30 photos, I want the rest of the related photos to be classified automatically."**
 
 ### Profile Overview
@@ -113,6 +116,8 @@ Ultimately, Haneul’s goal is to enjoy organization and retrospection with mini
 
 ## Secondary Persona: Seo-woo Park
 
+<img width="962" height="672" alt="image" src="https://github.com/user-attachments/assets/f6b707b2-df23-4fd3-91aa-2151b401a9a9" />
+
 > **"I want to pick the photos I need within 3 minutes, with auto-captions included."**
 
 ### Profile Overview
@@ -153,3 +158,43 @@ Given her role, collaboration is frequent. She needs to create shared albums wit
 While she needs speed, Seo-woo is also sensitive to privacy and copyright issues. She wants to feel safe while sharing content rapidly. Since she refuses to spend time organizing, she relies heavily on the **reliable quality of AI defaults** to handle personalization automatically.
 
 Ultimately, Seo-woo's goal is to retrieve photos immediately after shooting without any manual organization, complete with captions, and share them effortlessly. Her core values are **Immediacy, Collaboration Convenience, and Reliable AI Default Quality.**
+
+## Appendix: User Research & Interview Logs
+
+**Description:** This section summarizes the raw data collected from in-depth interviews with potential users. The insights derived from their photo management habits, storage volumes, and pain points served as the foundation for defining our Primary Persona (Haneul Kim) and Secondary Persona (Seo-woo Park).
+
+---
+
+### 1. Group A: High-Volume Archivers & Context Seekers
+**Target Persona:** Primary (Haneul Kim)  
+**Characteristics:** Users possessing tens of thousands of photos who struggle to retrieve specific past moments, inspirations, or evidentiary documents due to the sheer volume.
+
+| ID | User Profile | Volume (Est.) | Key Behaviors | Pain Points & Needs | Connection |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **User A** | **Art Student**<br>(Senior Year) | **~55,000** | • Participates in exhibitions 4+ times/year.<br>• Routinely captures objects for artistic "Inspiration." | • **[Context Gap]** "My gallery is a mix of artwork and random inspiration shots. It takes forever to find 'that specific texture' I saw months ago when I need it for a project." | **Context Search**<br>(Mood/Texture) |
+| **User B** | **Global Marketer**<br>(Instagram Heavy User) | **~33,000**<br>*(Was 70k)* | • Mixed library: Selfies, Travel, Work.<br>• Gave up migrating all photos when switching phones due to disorganization. | • **[Organization Fatigue]** "I tried to organize them, but the volume was overwhelming. I ended up deleting half because I couldn't sort personal from work photos." | **Auto-Classification**<br>(Work/Life Balance) |
+| **User C** | **Travel Enthusiast**<br>(Visited 20+ Countries) | **~66,000** | • Takes massive amounts of photos during trips.<br>• **Time-Lag Uploading:** Posts to social media weeks/months after the trip. | • **[Retrieval for Retro]** "I don't post immediately. When I want to upload a 'throwback' photo, scrolling back to find the best cut from a trip 3 months ago is exhausting." | **Retrospective View**<br>(Story-based) |
+| **User D** | **Job Seeker**<br>(Recent Grad) | **~30,000**<br>*(Screenshots > 10000)*  | • Captures job postings, resume evidence, and certificates.<br>• Keeps info-heavy screenshots. | • **[Asset Retrieval]** "I need to find specific certificates or proof of experience for my resume, but they are buried under thousands of random screenshots." | **Asset Search**<br>(Text/Document) |
+
+---
+
+### 2. Group B: Utility-Focused & Immediate Sharers
+**Target Persona:** Secondary (Seo-woo Park)  
+**Characteristics:** Users who view photos as temporary tools for work or sharing. They prioritize speed, curation, and immediate transmission over long-term storage.
+
+| ID | User Profile | Volume (Est.) | Key Behaviors | Pain Points & Needs | Connection |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **User E** | **Golf Caddy** | **Low**<br>*(High Turnover : Frequent Add/Delete)* | • Takes photos of clients and sends them immediately.<br>• Deletes photos often due to low storage capacity. | • **[Speed is Key]** "I have zero time to edit. I need to select the best shot and send it to the client before they leave (within 5 hours). Speed is the only thing that matters." | **Immediate Sharing**<br>(Quick Selection) |
+| **User F** | **Online Store Owner**<br>(Apparel) | **~15,000**<br>*(Frequent Deletion)* | • Takes photos of products, selects the best cuts, uploads, then deletes.<br>• Struggles with phone storage limits. | • **[Curation Fatigue]** "Picking the 'Best Cut' out of 50 similar photos (different angles/colors) is the hardest part. I need help selecting, not just storing." | **AI Curation**<br>(Best Cut) |
+| **User G** | **Interior Business Manager** | **Low**<br>*(Local Device)* | • Handles multiple construction sites.<br>• Offloads site photos to Cloud/Drive to share with the team. | • **[Collaboration]** "I don't want construction debris photos in my personal gallery. I move them to the team Drive immediately for sharing." | **Cloud/Team Sync**<br>(Separation) |
+| **User H** | **Grad Student** | **~5,000** | • Active on Blog/Instagram.<br>• Photo habits changed drastically after starting grad school. | • **[Lifecycle Change]** Demonstrates how photo accumulation patterns change based on life stages (e.g., student vs. worker). | **Adaptive System** |
+
+---
+
+### 3. Key Insights for Development
+Based on the interviews above, the following core requirements were identified:
+
+1.  **The "Time-Lag" Problem (User C):** Search features must support "vague memories" (context, mood) for users who organize or upload photos long after the event occurred.
+2.  **The "Semi-Auto" Sweet Spot (User A & B):** Users are overwhelmed by fully manual organization but find fully automatic AI inaccurate. They need a **"Few-Shot" system** where tagging a small sample (20-30 photos) automatically organizes the rest.
+3.  **The "Evidence" Need (User D):** Search capabilities must extend to screenshots and documents, treating photos as "Data Assets" for practical utility (e.g., Job hunting proofs, receipts).
+4.  **The "Gamified Reminiscence" (User B & C):** Users abandon "Bulk Organization" due to fatigue. However, they enjoy "Rediscovering" old photos.
