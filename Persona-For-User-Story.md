@@ -70,7 +70,7 @@ Classification of the two personas (Haneul, Seo-woo) across four behavioral axes
 
 ## Primary Persona: Haneul Kim
 
-<img width="2816" height="1536" alt="하늘이 사진" src="https://github.com/user-attachments/assets/22c29340-a8b9-4252-b339-0df71ba6a687" />
+<img width="704" height="384" alt="하늘이 사진" src="https://github.com/user-attachments/assets/22c29340-a8b9-4252-b339-0df71ba6a687" />
 
 > **"If I tag just 20-30 photos, I want the rest of the related photos to be classified automatically."**
 
@@ -116,7 +116,7 @@ Ultimately, Haneul’s goal is to enjoy organization and retrospection with mini
 
 ## Secondary Persona: Seo-woo Park
 
-<img width="2816" height="1536" alt="서우 사진" src="https://github.com/user-attachments/assets/69d0034f-2d96-45ea-9a9e-21bf071b1ef2" />
+<img width="704" height="384" alt="서우 사진" src="https://github.com/user-attachments/assets/69d0034f-2d96-45ea-9a9e-21bf071b1ef2" />
 
 > **"I want to pick the photos I need within 3 minutes, with auto-captions included."**
 
