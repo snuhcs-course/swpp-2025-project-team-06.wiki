@@ -2,7 +2,7 @@
 | Date | Version | Details |
 |-|-|-|
 | 2025/11/27 | v1.0 | Initial documentation |
-| 2025/11/28 | v1.2 | Add photos & Appendix |
+| 2025/11/28 | v1.1 | Add photos & Appendix |
 
 # Persona Analysis
 
