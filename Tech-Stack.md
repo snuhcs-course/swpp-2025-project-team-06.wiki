@@ -2,6 +2,7 @@
 | Date | Version | Details |
 |------|---------|---------|
 | 2025/11/30 | v1.0 | Initial documentation |
+| 2025/11/30 | v1.1 | Add experimental results |
 
 # MomenTag Tech Stack
 
@@ -368,7 +369,56 @@ Duplicate tags are removed per photo.
 
 ---
 
-## 5. Qdrant API Usage Summary
+## 5. Experiment Results
+### Experimental Setup
+The performance of the search and recommendation system was evaluated using a combined dataset:
+* **Base Dataset**: COCO test2017 (approx. 40,000 images).
+* **Personal Dataset**: 600 personal photos (6 sets of 100 images each).
+* **Tags**: Escape Room (`#escape`), Hoodie (`#hoodie`), Cooking, Jeju Trip, Screenshot, Working.
+**Methodology:**
+For each tag, 3 reference photos were randomly selected for tagging. The experiments measured how well the system retrieved the remaining personal photos from the combined dataset.
+### Experiment 1: Tagging Accuracy (Image Recommendation)
+This experiment verified whether the system could recommend the correct personal photos based on the 3 tagged reference images. Precision was measured for the top 30, 60, and 90 recommendations.
+| Tag | Top 30 | Top 60 | Top 90 | Notes |
+| :--- | :--- | :--- | :--- | :--- |
+| **Escape Room** | 30/30 (100%) | 59/60 (98%) | 79/90 (87%) | High accuracy due to distinct visual features. |
+| **Hoodie** | 30/30 (100%) | 60/60 (100%) | 80/90 (88%) | Lower precision at Top 90 due to difficulty distinguishing similar clothing without people. |
+| **Screenshot** | 30/30 (100%) | 58/60 (96%) | 69/90 (76%) | |
+| **Cooking** | 27/30 (90%) | 52/59 (88%) | 75/90 (83%) | **Noise**: The COCO dataset contains many food images, leading to false positives. |
+| **Jeju Trip** | 20/30 (66%) | 30/60 (50%) | 40/90 (44%) | **Noise**: The COCO dataset contains many ocean/scenery images. |
+**Key Finding**: Tags with visually distinct features (Escape Room, Hoodie) showed high accuracy. Categories with significant overlap in the public dataset (Cooking, Jeju) resulted in more false positives from the COCO dataset.
+### Experiment 2: Hybrid Search (Tag + NL)
+This experiment evaluated the fusion of **Tags** and **Natural Language (NL)**, specifically using the Escape Room and Hoodie datasets (which are rare in COCO).
+#### 1. Impact of NL Specificity
+We tested how the specificity of the NL query affects accuracy within the `#hoodie` tag (Target: 35 photos of people actually wearing hoodies out of 100 hoodie photos).
+* **Query A (General)**: `people with #hoodie`
+* **Query B (Specific)**: `people wearing #hoodie`
+| Scroll Depth | Query A: `with` (Target / Hoodie / Else) | Query B: `wearing` (Target / Hoodie / Else) |
+| :--- | :--- | :--- |
+| **First 15** | 4 / 4 / 7 | **11** / 3 / 1 |
+| **Next 15** | 1 / 14 / 0 | **3** / 12 / 0 |
+| **Next 15** | 0 / 11 / 4 | **4** / 9 / 2 |
+**Conclusion**: Using specific verbs like "wearing" significantly improved the retrieval of target images in the top results compared to general prepositions like "with". This confirms that providing specific context in NL enhances search accuracy.
+#### 2. Attribute Fusion
+We tested the system's ability to filter by attributes (Color and Count) when combining Tags and NL.
+**A. Color Attribute (`{color} #hoodie`)**
+* **Gray (Total 26)**: 12 found in first 15, 7 in next 15. Total 19 found within 2 scrolls.
+* **Black (Total 36)**: 14 found in first 15, 13 in next 15. Total 27 found within 2 scrolls.
+* **Many (Total 7)**: All 7 found within 114 images (8 pages).
+* **Green (Total 4)**: All 4 found within 63 images (5 pages).
+**B. Counting Attribute (`#escape with {n} people`)**
+Despite the dataset distribution (2 ppl: 32%, 3 ppl: 40%, 4 ppl: 20%, 5 ppl: 8%), the search results prioritized the specific count requested in the NL query.
+| Query (N) | First 15 (Count matched) | Next 15 (Count matched) | Next 15 (Count matched) |
+| :--- | :--- | :--- | :--- |
+| **Two** | **9** | 7 | 3 |
+| **Three** | **13** | 5 | 6 |
+| **four** | 3 | 3 | 1 |
+| **five** | 2 | 3 | 0 |
+**Conclusion**: The system successfully fuses Tag context with NL attributes, accurately filtering for specific colors and counting the number of people in the image better than the random distribution would suggest.
+
+---
+
+## 6. Qdrant API Usage Summary
 
 | Feature                 | Qdrant API                           | Purpose                                         |
 | ----------------------- | ------------------------------------ | ----------------------------------------------- |
@@ -381,11 +431,11 @@ Duplicate tags are removed per photo.
 
 ---
 
-## 6. PoC Implementation (Historical Design)
+## 7. PoC Implementation (Historical Design)
 
 The original PoC explored more experimental techniques, especially around **personalized fine-tuning** and **graph-based recommendations**. The production system later simplified and hardened these ideas.
 
-### 6.1. Image Embedding (PoC)
+### 7.1. Image Embedding (PoC)
 
 * **Model**: `openai/clip-vit-large-patch14`
 * **Vector dimension**: 768
@@ -418,7 +468,7 @@ The original PoC explored more experimental techniques, especially around **pers
 
 ---
 
-### 6.2. Text & Caption Embedding (PoC)
+### 7.2. Text & Caption Embedding (PoC)
 
 * **Text embedding**: Same fine-tuned CLIP model (per user)
 * **Captioning**: BLIP `Salesforce/blip-image-captioning-base`
@@ -437,7 +487,7 @@ Captions were primarily used as **training data** for LoRA, rather than direct s
 
 ---
 
-### 6.3. Representative Vectors (PoC)
+### 7.3. Representative Vectors (PoC)
 
 * **Storage**: Faiss `IndexFlatL2`
 * **Purpose**: Image recommendation
@@ -455,14 +505,14 @@ These representative vectors were then indexed by Faiss to support nearest-neigh
 
 ---
 
-### 6.4. Preset Tags (PoC)
+### 7.4. Preset Tags (PoC)
 
 * Not implemented.
 * Tag recommendation relied solely on user-generated tags and RepVec.
 
 ---
 
-### 6.5. Search Algorithm (PoC)
+### 7.5. Search Algorithm (PoC)
 
 1. Query is embedded with **fine-tuned CLIP** (user-specific LoRA).
 2. Cosine similarity is computed between query vector and stored image vectors using:
@@ -478,11 +528,11 @@ Characteristics:
 
 ---
 
-### 6.6. Image Recommendation (PoC)
+### 7.6. Image Recommendation (PoC)
 
 Two approaches were explored:
 
-#### 6.6.1. RepVec + Faiss
+#### 7.6.1. RepVec + Faiss
 
 1. Compute representative vectors for each tag (IsolationForest + KMeans, K=10).
 2. Build a Faiss `IndexFlatL2` over these vectors.
@@ -491,7 +541,7 @@ Two approaches were explored:
    * Compare candidate image vectors against tag representative vectors.
    * Use L2 distance or cosine similarity (with normalized vectors).
 
-#### 6.6.2. Bipartite Graph + PageRank
+#### 7.6.2. Bipartite Graph + PageRank
 
 * **Graph structure:**
 
@@ -522,7 +572,7 @@ This graph-based approach was ultimately dropped for production due to complexit
 
 ---
 
-### 6.7. Tag Recommendation (PoC)
+### 7.7. Tag Recommendation (PoC)
 
 * Representative vectors for each tag were computed using IsolationForest + KMeans (K=3).
 * A Faiss index was built over these tag-level vectors.
@@ -530,7 +580,7 @@ This graph-based approach was ultimately dropped for production due to complexit
 
 ---
 
-### 6.8. Additional Feature (PoC Only): Image De-duplication
+### 7.8. Additional Feature (PoC Only): Image De-duplication
 
 * Model: `clip-ViT-B-32` (SentenceTransformers)
 * Approach: **Window-based duplicate detection**
@@ -547,9 +597,9 @@ In production, this responsibility was shifted away from the backend and handled
 
 ---
 
-## 7. Production vs PoC – Key Differences
+## 8. Production vs PoC – Key Differences
 
-### 7.1. Embedding & Storage
+### 8.1. Embedding & Storage
 
 | Aspect             | PoC                      | Production                       |
 | ------------------ | ------------------------ | -------------------------------- |
@@ -574,7 +624,7 @@ In production, this responsibility was shifted away from the backend and handled
 
 ---
 
-### 7.2. Representative Vectors
+### 8.2. Representative Vectors
 
 | Aspect     | PoC                                | Production                                            |
 | ---------- | ---------------------------------- | ----------------------------------------------------- |
@@ -584,7 +634,7 @@ In production, this responsibility was shifted away from the backend and handled
 
 ---
 
-### 7.3. Search
+### 8.3. Search
 
 | Aspect           | PoC                    | Production                                 |
 | ---------------- | ---------------------- | ------------------------------------------ |
@@ -595,7 +645,7 @@ In production, this responsibility was shifted away from the backend and handled
 
 ---
 
-### 7.4. Recommendations
+### 8.4. Recommendations
 
 | Type                 | PoC                                      | Production                                |
 | -------------------- | ---------------------------------------- | ----------------------------------------- |
@@ -605,7 +655,7 @@ In production, this responsibility was shifted away from the backend and handled
 
 ---
 
-### 7.5. Overall Evolution
+### 8.5. Overall Evolution
 
 **Carried forward from PoC:**
 
@@ -631,7 +681,7 @@ In production, this responsibility was shifted away from the backend and handled
 
 ---
 
-## 8. Summary
+## 9. Summary
 
 The PoC phase allowed aggressive experimentation with **fine-tuning**, **graph algorithms**, and **in-memory search**. The production system then distilled these ideas into a **simpler, scalable, and maintainable architecture**:
 
