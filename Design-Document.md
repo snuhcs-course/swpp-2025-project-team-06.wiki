@@ -300,11 +300,11 @@ Since we use Jetpack Compose in our project, and composable functions are declar
 - Results
   - unit test
 
-<img width="627" height="111" alt="front_unit_test" src="https://github.com/user-attachments/assets/76322560-6398-478d-af8a-c61c3b675310" />
+<img width="auto" height="auto" alt="front_unit_test" src="https://github.com/user-attachments/assets/76322560-6398-478d-af8a-c61c3b675310" />
 
   - integration test
 
-<img width="909" height="421" alt="front_integ_test" src="https://github.com/user-attachments/assets/35d6cb8a-eeb2-4f94-a00b-ba79a4a7509f" />
+<img width="auto" height="auto" alt="front_integ_test" src="https://github.com/user-attachments/assets/35d6cb8a-eeb2-4f94-a00b-ba79a4a7509f" />
 
 ### Backend
 - Unit Test: unittest + DRF APITestCase
@@ -347,7 +347,7 @@ backend/
 
 - Results
 
-<img width="1920" height="727" alt="back_unit_test" src="https://github.com/user-attachments/assets/bb4523a3-1ca0-4413-9cc9-8b31ecf888bd" />
+<img width="auto" height="auto" alt="back_unit_test" src="https://github.com/user-attachments/assets/bb4523a3-1ca0-4413-9cc9-8b31ecf888bd" />
 
 ## Search & Recommendation Algorithms
 
