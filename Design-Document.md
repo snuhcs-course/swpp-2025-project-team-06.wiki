@@ -17,6 +17,7 @@
 | 2025/11/30 | v6.4 | Update frontend diagram |
 | 2025/11/30 | v6.5 | Update testing plan |
 | 2025/11/30 | v6.6 | Update search & recommendation algorithms |
+| 2025/11/30 | v6.7 | Update test result |
 
 # Architecture
 
@@ -297,9 +298,13 @@ For unit testing, we employ JUnit to validate core logic and synchronization bet
 Since we use Jetpack Compose in our project, and composable functions are declarative without business logic, they are not a direct subject of unit test. Instead, integration tests using JUnit and Compose UI Test are performed to ensure that user interactions trigger the expected ViewModel updates and UI state changes correctly. The Compose UI Test enables simulation of user activities such as pressing the button and navigating through pages.
 
 - Results
+  - unit test
 
-<img width="auto" height="auto" alt="front_test_result" src="https://github.com/user-attachments/assets/b8820fa8-e0eb-41ea-bb0f-75ec3c46d15d" />
+<img width="627" height="111" alt="front_unit_test" src="https://github.com/user-attachments/assets/76322560-6398-478d-af8a-c61c3b675310" />
 
+  - integration test
+
+<img width="909" height="421" alt="front_integ_test" src="https://github.com/user-attachments/assets/35d6cb8a-eeb2-4f94-a00b-ba79a4a7509f" />
 
 ### Backend
 - Unit Test: unittest + DRF APITestCase
@@ -341,7 +346,8 @@ backend/
 ```
 
 - Results
-<img width="auto" height="auto" alt="backend_test_result" src="https://github.com/user-attachments/assets/7801f21c-be54-41ba-96f1-33c6b2ed80c5" />
+
+<img width="1920" height="727" alt="back_unit_test" src="https://github.com/user-attachments/assets/bb4523a3-1ca0-4413-9cc9-8b31ecf888bd" />
 
 ## Search & Recommendation Algorithms
 
