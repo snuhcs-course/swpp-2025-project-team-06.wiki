@@ -1,3 +1,213 @@
+# 2025-11-30 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Mingi Kim
+- ✅ Yesterday: Code UI/UX Revision
+- 🔧 Today:  UAT Sheet review
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: backend testing, poster update
+- 🔧 Today: testing docs, poster update
+- ⚠️ Blockers: None
+
+## Changmin Yun
+- ✅ Yesterday: Write android unit tests
+- 🔧 Today: Write android integrate tests
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday:  write docs about technical result
+- 🔧 Today: error preventions, docs finalization
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: code review
+- 🔧 Today: code review, UAT, check docs, prepare submission
+- ⚠️ Blockers: None
+</details>
+
+# 2025-11-29 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Mingi Kim
+- ✅ Yesterday: Draft UAT User Stories, Address PR Review, and Document Interview Results
+- 🔧 Today: UI/UX Revision
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: Frontend diagram & docs update
+- 🔧 Today: backend testing, poster update
+- ⚠️ Blockers: None
+
+## Changmin Yun
+- ✅ Yesterday: Fix search result scroll error, modify photo recommendation UX
+- 🔧 Today: Write android unit tests
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: refine search & recommend algorithm
+- 🔧 Today: write docs about technical result
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: code review, add threshold on tag recommendation
+- 🔧 Today: code review
+- ⚠️ Blockers: None
+</details>
+
+# 2025-11-28 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Mingi Kim
+- ✅ Yesterday: Fix Press-and-drag issue, Add help msg, Error prevention (too long tag name)
+- 🔧 Today: UAT User Story draft
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: Frontend diagram
+- 🔧 Today: Frontend diagram & docs update
+- ⚠️ Blockers: None
+
+## Changmin Yun
+- ✅ Yesterday: Resolve async story loading error
+- 🔧 Today: Fix search result scroll error, modify photo recommendation UX
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: search algorithm & poc docs
+- 🔧 Today: refine search & recommend algorithm
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: code review, UAT, improve tag recommendation
+- 🔧 Today: code review, add threshold on tag recommendation
+- ⚠️ Blockers: None
+</details>
+
+# 2025-11-27 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Mingi Kim
+- ✅ Yesterday: Poster Key Features & UI Interfaces
+- 🔧 Today:  Fix Press-and-drag issue, Add help msg
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: Docs updates, Poster: Motivation & Competitive Landscape, System Architecture & Testing &Project Management
+- 🔧 Today: UAT & Frontend diagram
+- ⚠️ Blockers: None
+
+## Changmin Yun
+- ✅ Yesterday: Improve android app performance
+- 🔧 Today: Resolve async story loading error
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: search algorithm & poc docs
+- 🔧 Today: prepare test data & upload
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: code review, poster: Challenges and Solutions & Algorithms
+- 🔧 Today: code review, UAT, improve tag recommendation
+- ⚠️ Blockers: None
+</details>
+
+# 2025-11-26 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Mingi Kim
+- ✅ Yesterday: code long Press & Drag -> Select Image & UAT Docs
+- 🔧 Today: Poster Key Features & UI Interfaces
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: Docs updates, Backend design pattern
+- 🔧 Today: Docs updates, Poster: Motivation & Competitive Landscape, System Architecture & Testing &Project Management
+- ⚠️ Blockers: None
+
+## Changmin Yun
+- ✅ Yesterday: Upload pause/resume with notification actions, localalbumscreen pagination
+- 🔧 Today: Improve android app performance
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: UI/UX revision
+- 🔧 Today: search algorithm & poc docs
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: code review, rewirte README, poster scheduling
+- 🔧 Today: code review, poster: Challenges and Solutions & Algorithms
+- ⚠️ Blockers: None
+</details>
+
+# 2025-11-25 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Mingi Kim
+- ✅ Yesterday: code long Press & Drag -> Select Image & Design Poster Draft
+- 🔧 Today: code long Press & Drag -> Select Image & UAT Docs
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: Docs updates, Backend design pattern
+- 🔧 Today: resolve backend design pattern merge conflict, Docs updates
+- ⚠️ Blockers: None
+
+## Changmin Yun
+- ✅ Yesterday: Upload pause/resume with notification actions
+- 🔧 Today: Upload pause/resume with notification actions, localalbumscreen pagination
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: Dynamic search result
+- 🔧 Today: UI/UX revision
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday:  code review, rewirte README, poster scheduling
+- 🔧 Today: code review, poster arrangement
+- ⚠️ Blockers: None
+</details>
+
+# 2025-11-24 AM 10:00
+<details>
+<summary>클릭해서 펼치기</summary>
+
+## Mingi Kim
+- ✅ Yesterday: UAT docs & Code Review
+- 🔧 Today: UAT docs
+- ⚠️ Blockers: None
+
+## Hyukjun Kwon
+- ✅ Yesterday: Docs updates: VM, repository, Integration Test
+- 🔧 Today: Docs updates, Backend design pattern
+- ⚠️ Blockers: None
+
+## Changmin Yun
+- ✅ Yesterday: Backend processing progress tracking
+- 🔧 Today: Upload pause/resume with notification actions
+- ⚠️ Blockers: None
+
+## Soyoung Yoon
+- ✅ Yesterday: Weekly meeting
+- 🔧 Today: Dynamic search result
+- ⚠️ Blockers: None
+
+## Junseop Byun
+- ✅ Yesterday: code review, UI/UX Revision
+- 🔧 Today: code review, rewirte README, poster scheduling
+- ⚠️ Blockers: None
+</details>
+
 # 2025-11-23 AM 10:00
 <details>
 <summary>클릭해서 펼치기</summary>
