@@ -15,6 +15,7 @@
 | 2025/11/25 | v6.2 | Update ER diagram & terminology changes |
 | 2025/11/26 | v6.3 | Update UAT |
 | 2025/11/30 | v6.4 | Update frontend diagram |
+| 2025/11/30 | v6.5 | Update testing plan |
 
 # Architecture
 
@@ -295,6 +296,7 @@ For unit testing, we employ JUnit to validate core logic and synchronization bet
 Since we use Jetpack Compose in our project, and composable functions are declarative without business logic, they are not a direct subject of unit test. Instead, integration tests using JUnit and Compose UI Test are performed to ensure that user interactions trigger the expected ViewModel updates and UI state changes correctly. The Compose UI Test enables simulation of user activities such as pressing the button and navigating through pages.
 
 - Results
+
 <img width="600" height="auto" alt="front_test_result" src="https://github.com/user-attachments/assets/b8820fa8-e0eb-41ea-bb0f-75ec3c46d15d" />
 
 
@@ -305,6 +307,37 @@ Since we use Jetpack Compose in our project, and composable functions are declar
 For backend testing, we use Python’s unittest framework and Django REST Framework’s APITestCase to perform unit tests on models, serializers, and views. For integration test, we use the DRF APIClient to simulate API requests and responses. These tests simulates interactions between models, serializers, and views. 
 
 By combining these tests, we ensure data consistency between our relational database and Qdrant, and verify that both systems work properly under realistic client actions. 
+
+- Test Files Structure: There is a separate test folder in each app directory containing test files.
+```
+backend/
+├── accounts/
+│   ├── test/
+│   │   ├── __init__.py
+│   │   ├── test_models.py
+│   │   ├── test_serializers.py
+│   │   └── test_views.py
+│   └── ...
+├── gallery/
+│   ├── test/
+│   │   ├── __init__.py
+│   │   ├── test_delete_db_duplicate.py
+│   │   ├── test_gpu_tasks.py
+│   │   ├── test_models.py
+│   │   ├── test_qdrant_utils.py
+│   │   ├── test_serializers.py
+│   │   ├── test_storage_service.py
+│   │   ├── test_tasks.py
+│   │   ├── test_views.py
+│   │   └── test_vision_services.py
+│   └── ...
+└── search/
+    ├── test/
+    │   ├── __init__.py
+    │   ├── test_embedding_service.py
+    │   └── test_views.py
+    └── ...
+```
 
 - Results
 <img width="1200" height="auto" alt="backend_test_result" src="https://github.com/user-attachments/assets/7801f21c-be54-41ba-96f1-33c6b2ed80c5" />
