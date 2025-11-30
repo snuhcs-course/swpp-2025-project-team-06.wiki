@@ -369,52 +369,147 @@ Duplicate tags are removed per photo.
 
 ---
 
-## 5. Experiment Results
-### Experimental Setup
-The performance of the search and recommendation system was evaluated using a combined dataset:
-* **Base Dataset**: COCO test2017 (approx. 40,000 images).
-* **Personal Dataset**: 600 personal photos (6 sets of 100 images each).
-* **Tags**: Escape Room (`#escape`), Hoodie (`#hoodie`), Cooking, Jeju Trip, Screenshot, Working.
-**Methodology:**
-For each tag, 3 reference photos were randomly selected for tagging. The experiments measured how well the system retrieved the remaining personal photos from the combined dataset.
-### Experiment 1: Tagging Accuracy (Image Recommendation)
-This experiment verified whether the system could recommend the correct personal photos based on the 3 tagged reference images. Precision was measured for the top 30, 60, and 90 recommendations.
-| Tag | Top 30 | Top 60 | Top 90 | Notes |
-| :--- | :--- | :--- | :--- | :--- |
-| **Escape Room** | 30/30 (100%) | 59/60 (98%) | 79/90 (87%) | High accuracy due to distinct visual features. |
-| **Hoodie** | 30/30 (100%) | 60/60 (100%) | 80/90 (88%) | Lower precision at Top 90 due to difficulty distinguishing similar clothing without people. |
-| **Screenshot** | 30/30 (100%) | 58/60 (96%) | 69/90 (76%) | |
-| **Cooking** | 27/30 (90%) | 52/59 (88%) | 75/90 (83%) | **Noise**: The COCO dataset contains many food images, leading to false positives. |
-| **Jeju Trip** | 20/30 (66%) | 30/60 (50%) | 40/90 (44%) | **Noise**: The COCO dataset contains many ocean/scenery images. |
-**Key Finding**: Tags with visually distinct features (Escape Room, Hoodie) showed high accuracy. Categories with significant overlap in the public dataset (Cooking, Jeju) resulted in more false positives from the COCO dataset.
-### Experiment 2: Hybrid Search (Tag + NL)
-This experiment evaluated the fusion of **Tags** and **Natural Language (NL)**, specifically using the Escape Room and Hoodie datasets (which are rare in COCO).
-#### 1. Impact of NL Specificity
-We tested how the specificity of the NL query affects accuracy within the `#hoodie` tag (Target: 35 photos of people actually wearing hoodies out of 100 hoodie photos).
-* **Query A (General)**: `people with #hoodie`
-* **Query B (Specific)**: `people wearing #hoodie`
+# 5. Experimental Results
+
+This section summarizes the evaluation of the search and recommendation system using a combined dataset of **COCO test2017** and **600 personal photos**. The experiments measure the effectiveness of tag-based recommendation, hybrid search, and natural-language attribute fusion.
+
+---
+
+## 5.1. Experimental Setup
+
+### Dataset
+
+* **COCO test2017**: ~40,000 images
+* **Personal dataset**: 600 images (6 sets × 100 images each)
+* **Test tags**:
+
+  * Escape Room (`#escape`)
+  * Hoodie (`#hoodie`)
+  * Cooking
+  * Jeju Trip
+  * Screenshot
+  * Working
+
+### Methodology
+
+For each tag, **3 random reference images** were manually assigned the tag.
+The system was then evaluated on how accurately it retrieved the remaining personal photos from the combined dataset.
+
+Evaluation focuses on:
+
+* **Image recommendation** from tagged examples
+* **Hybrid search** (tag + natural language)
+* **Attribute fusion** (color, count, etc.) within NL queries
+
+---
+
+## 5.2. Experiment 1 — Tag-Based Image Recommendation Accuracy
+
+This experiment measures how accurately the system recommends the correct personal images based on the 3 tagged reference images, using Qdrant’s `recommend()` API.
+
+### Results
+
+| Tag             | Top 30       | Top 60       | Top 90      | Notes                                               |
+| --------------- | ------------ | ------------ | ----------- | --------------------------------------------------- |
+| **Escape Room** | 30/30 (100%) | 59/60 (98%)  | 79/90 (87%) | Strong visual distinctiveness                       |
+| **Hoodie**      | 30/30 (100%) | 60/60 (100%) | 80/90 (88%) | Clothing without people reduces precision at Top 90 |
+| **Screenshot**  | 30/30 (100%) | 58/60 (96%)  | 69/90 (76%) | —                                                   |
+| **Cooking**     | 27/30 (90%)  | 52/59 (88%)  | 75/90 (83%) | COCO contains many food images → noise              |
+| **Jeju Trip**   | 20/30 (66%)  | 30/60 (50%)  | 40/90 (44%) | COCO contains many landscape/ocean images → noise   |
+
+### Key Finding
+
+* Tags with **clear visual identity** (Escape Room, Hoodie) achieve extremely high precision.
+* Tags with **high visual overlap** with the COCO dataset (Cooking, Jeju Trip) suffer from more false positives.
+
+---
+
+## 5.3. Experiment 2 — Hybrid Search (Tag + Natural Language)
+
+Escape Room and Hoodie images are rare in COCO, making them strong candidates to test hybrid tag + NL performance.
+
+---
+
+### 5.3.1. Effect of Natural Language Specificity
+
+The **specificity of the verb** in the natural language query significantly influenced retrieval quality.
+
+Target condition:
+Among 100 hoodie-related images, **35** actually contain *people wearing hoodies*. These 35 images were treated as the “true target” subset.
+
+#### Queries Tested
+
+* **Query A (General)** — `people with #hoodie`
+* **Query B (Specific)** — `people wearing #hoodie`
+
+#### Results
+
 | Scroll Depth | Query A: `with` (Target / Hoodie / Else) | Query B: `wearing` (Target / Hoodie / Else) |
-| :--- | :--- | :--- |
-| **First 15** | 4 / 4 / 7 | **11** / 3 / 1 |
-| **Next 15** | 1 / 14 / 0 | **3** / 12 / 0 |
-| **Next 15** | 0 / 11 / 4 | **4** / 9 / 2 |
-**Conclusion**: Using specific verbs like "wearing" significantly improved the retrieval of target images in the top results compared to general prepositions like "with". This confirms that providing specific context in NL enhances search accuracy.
-#### 2. Attribute Fusion
-We tested the system's ability to filter by attributes (Color and Count) when combining Tags and NL.
-**A. Color Attribute (`{color} #hoodie`)**
-* **Gray (Total 26)**: 12 found in first 15, 7 in next 15. Total 19 found within 2 scrolls.
-* **Black (Total 36)**: 14 found in first 15, 13 in next 15. Total 27 found within 2 scrolls.
-* **Many (Total 7)**: All 7 found within 114 images (8 pages).
-* **Green (Total 4)**: All 4 found within 63 images (5 pages).
-**B. Counting Attribute (`#escape with {n} people`)**
-Despite the dataset distribution (2 ppl: 32%, 3 ppl: 40%, 4 ppl: 20%, 5 ppl: 8%), the search results prioritized the specific count requested in the NL query.
-| Query (N) | First 15 (Count matched) | Next 15 (Count matched) | Next 15 (Count matched) |
-| :--- | :--- | :--- | :--- |
-| **Two** | **9** | 7 | 3 |
-| **Three** | **13** | 5 | 6 |
-| **four** | 3 | 3 | 1 |
-| **five** | 2 | 3 | 0 |
-**Conclusion**: The system successfully fuses Tag context with NL attributes, accurately filtering for specific colors and counting the number of people in the image better than the random distribution would suggest.
+| ------------ | ---------------------------------------- | ------------------------------------------- |
+| **First 15** | 4 / 4 / 7                                | **11** / 3 / 1                              |
+| **Next 15**  | 1 / 14 / 0                               | **3** / 12 / 0                              |
+| **Next 15**  | 0 / 11 / 4                               | **4** / 9 / 2                               |
+
+#### Conclusion
+
+* Ambiguous prepositions like **“with”** weaken semantic signals.
+* Specific verbs like **“wearing”** dramatically improve retrieval of true target images.
+* Natural language precision has a **direct and substantial** impact on hybrid search quality.
+
+---
+
+### 5.3.2. Attribute Fusion: Color & Count
+
+This experiment tests how well the system reflects attribute-level natural language (color, number of people) in combination with tags.
+
+---
+
+#### A. Color Attribute (`{color} #hoodie`)
+
+| Color      | Total Photos | Found in First 15 | Found in First 30       | Notes |
+| ---------- | ------------ | ----------------- | ----------------------- | ----- |
+| Gray (26)  | —            | 12                | 19                      | —     |
+| Black (36) | —            | 14                | 27                      | —     |
+| Many (7)   | —            | —                 | All 7 within 114 images | —     |
+| Green (4)  | —            | —                 | All 4 within 63 images  | —     |
+
+---
+
+#### B. Counting Attribute (`#escape with {n} people`)
+
+True distribution in the dataset:
+
+| People Count | Ratio |
+| ------------ | ----- |
+| 2            | 32%   |
+| 3            | 40%   |
+| 4            | 20%   |
+| 5            | 8%    |
+
+However, the search results prioritized the **requested count** in the NL query more strongly than the natural dataset distribution.
+
+| Query (N) | First 15 (Matched) | Next 15 | Next 15 |
+| --------- | ------------------ | ------- | ------- |
+| **Two**   | **9**              | 7       | 3       |
+| **Three** | **13**             | 5       | 6       |
+| **Four**  | 3                  | 3       | 1       |
+| **Five**  | 2                  | 3       | 0       |
+
+#### Conclusion
+
+* The system successfully integrates **tag context + NL attributes**.
+* Attributes like **color and count** are accurately reflected even when dataset distribution suggests otherwise.
+* Attribute fusion follows an implicit priority order:
+  **NL attribute > tag context > raw visual distribution**
+
+---
+
+## 5.4. Overall Conclusions
+
+* Tag-based image recommendation already achieves **very high accuracy**, especially for visually distinct categories.
+* Hybrid search performance is strongly influenced by the **precision of natural language phrasing**.
+* The system accurately incorporates **attribute-level semantics** (color, number of people) on top of tag context.
+* Categories with high overlap with public datasets (Cooking, Jeju Trip) produce more false positives, expected to improve as personal data volume increases.
 
 ---
 
