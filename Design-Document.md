@@ -16,6 +16,7 @@
 | 2025/11/26 | v6.3 | Update UAT |
 | 2025/11/30 | v6.4 | Update frontend diagram |
 | 2025/11/30 | v6.5 | Update testing plan |
+| 2025/11/30 | v6.6 | Update search & recommendation algorithms |
 
 # Architecture
 
@@ -297,7 +298,7 @@ Since we use Jetpack Compose in our project, and composable functions are declar
 
 - Results
 
-<img width="600" height="auto" alt="front_test_result" src="https://github.com/user-attachments/assets/b8820fa8-e0eb-41ea-bb0f-75ec3c46d15d" />
+<img width="auto" height="auto" alt="front_test_result" src="https://github.com/user-attachments/assets/b8820fa8-e0eb-41ea-bb0f-75ec3c46d15d" />
 
 
 ### Backend
@@ -340,33 +341,36 @@ backend/
 ```
 
 - Results
-<img width="1200" height="auto" alt="backend_test_result" src="https://github.com/user-attachments/assets/7801f21c-be54-41ba-96f1-33c6b2ed80c5" />
+<img width="auto" height="auto" alt="backend_test_result" src="https://github.com/user-attachments/assets/7801f21c-be54-41ba-96f1-33c6b2ed80c5" />
 
 ## Search & Recommendation Algorithms
 
 ### Preprocessing
 
-<img width="497" height="421" alt="ReadyForSearch" src="https://github.com/user-attachments/assets/a2d52570-bb11-421c-b7d9-7bfb804253e8" />
+<img width="auto" height="auto" alt="1" src="https://github.com/user-attachments/assets/43175aa7-81b9-48af-827b-99441c017982" />
 
-To improve upload speed, the original photo's file size is reduced before uploading. Uploaded photos are embedded into vectors using an embedding model. After an initial, one-time scan for similar photos, any duplicate photos are removed, leaving only a single copy. Additionally, when a user adds a tag to a photo while using the app, this tag data is also stored. A caption is generated for each photo once at the time of upload, utilizing an LLM.
+To improve upload speed, the original photo's file size is reduced before uploading. The preprocessing stage prepares the data through two main paths:
+1.  **Embedding**: The image is passed through an embedding model to convert it into a vector.
+2.  **Captioning**: An LLM is utilized to generate a descriptive caption for the image.
+These vectors and captions serve as the foundational data for the search and recommendation systems.
 
 ### Search Algorithms
 
-<img width="567" height="317" alt="SearchWithTag" src="https://github.com/user-attachments/assets/89c41acc-94c3-46e3-8bc0-ec52b026b2cb" />
+<img width="auto" height="auto" alt="2" src="https://github.com/user-attachments/assets/7935733e-f3cc-4373-9758-63f6ad9a1df1" />
 
-After distinguishing between tags and natural language within the user's input sentence, the RWR (Random Walk with Restart) algorithm is utilized, leveraging the embedded vectors, captions, and tag data.
-
-Each weight is generated based on the Adamic/Adar index, reflecting factors such as the relationship with tags and vector similarity. This process is then used to conduct the photo search.
-
+The search mechanism distinguishes between **Tags** and **Natural Language (NL)** within the user's input. The final search results are presented by sorting images based on a **Total Score**, which is calculated by summing three components:
+1.  **Tag Score**: Images similar to the tags are selected via Qdrant with a similarity score (0–1). To handle multiple tags effectively, the similarities are multiplied, and a weight of **2^(n-1)** (where *n* is the number of tags) is applied. This prevents score degradation from multiplying decimals and emphasizes multi-tag matches. A minimum similarity of 0.1 is enforced to prevent zero values.
+2.  **NL Score**: The non-tag portion of the input is embedded, and similarity scores (0–1) are assigned based on vector proximity to stored images.
+3.  **Bonus**: If the caption parsed from the NL input matches the image's stored caption, a **0.1 bonus** is added to the score.
 ### Recommendation Algorithms
 
-<img width="488" height="157" alt="ImageRecommendation" src="https://github.com/user-attachments/assets/35392b1a-78a1-4120-901d-fd26c2e54964" />
+<img width="auto" height="auto" alt="3" src="https://github.com/user-attachments/assets/6940ce41-d4d7-4271-bbe6-a8722e1294e3" />
 
-Image recommendations for an image set are calculated using the RWR (Random Walk with Restart) algorithm, which leverages the embedded vectors, captions, and tag data.
+Image recommendations are calculated using Qdrant's **Images-to-Images Recommendation**. This system analyzes a set of input images and identifies semantically similar images from the vector space to provide recommendations.
 
-<img width="477" height="160" alt="TagRecommendation" src="https://github.com/user-attachments/assets/a6b9342d-d1bf-485b-af01-b2a59783f8d2" />
+<img width="auto" height="auto" alt="TagRecommendation" src="https://github.com/user-attachments/assets/a6b9342d-d1bf-485b-af01-b2a59783f8d2" />
 
-Tag recommendations for an image are calculated using representative vectors.
+Tag recommendations for an image are calculated using **representative vectors**. These representative vectors are generated by performing **k-means clustering** on the photos associated with each tag, allowing the system to suggest the most relevant tags based on visual clusters.
 
 ## Acceptance Testing
 
