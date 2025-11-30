@@ -14,6 +14,7 @@
 | 2025/11/24 | v6.1 | Add tech stack |
 | 2025/11/25 | v6.2 | Update ER diagram & terminology changes |
 | 2025/11/26 | v6.3 | Update UAT |
+| 2025/11/30 | v6.4 | Update frontend diagram |
 
 # Architecture
 
@@ -113,41 +114,117 @@ This service-oriented architecture effectively decouples API handling from ML in
 
 ### Android Class Diagram
 
-<img width="auto" height="auto" alt="android_class_diagram" src="https://github.com/user-attachments/assets/068bd49d-269a-465a-a88a-dbb61fff66c5" />
+<img width="auto" height="auto" alt="mermaid-diagram-2025-11-29-192812" src="https://github.com/user-attachments/assets/50d907c1-198a-4fde-8e8e-8eb4adf22004" />
 
 This is a class diagram of an Android application designed based on the MVVM (Model–View–ViewModel) architecture. It is structured as follows:
 
-- **View**
-  - **MainActivity**: Serves as the app’s entry point and sets up the navigation host.
-  - **Navigation** (AppNavigation): A composable that manages navigation between screens using the Navigation component and `NavHostController`.
-  - **Screens** (`HomeScreen`, `LoginScreen`, `RegisterScreen`, `AlbumScreen`, `LocalGalleryScreen`, `LocalAlbumScreen`, `ImageDetailScreen`, `SearchResultScreen`, `AddTagScreen`, `SelectImageScreen`, `StoryScreen`, `MyTagsScreen`):  
-    Composable functions that build each UI screen.  
-    Each screen observes one or more `ViewModel`s and updates its UI reactively based on the corresponding UI state.
+- **Repositories**
+API calls are organized into dedicated repositories (`RecommendRepository.kt`, `RemoteRepository.kt`, `SearchRepository.kt`, `TokenRepository.kt`) to improve maintainability, facilitate team collaboration, and enhance testability.
+All the repositories are managed by Hilt as Singletons.
 
-- **ViewModel**
-  - **AuthViewModel**: Manages authentication-related state (login, register, token refresh, logout) using `TokenRepository`.
-  - **HomeViewModel**: Manages the home screen state including home tags, grouped photos, all photos, selection mode, pagination, and tag deletion.
-  - **PhotoViewModel**: Manages photo upload logic by coordinating between `LocalRepository` and `RemoteRepository`.
-  - **AlbumViewModel**: Manages photos filtered by a specific tag (tag album view).
-  - **LocalViewModel**: Manages local device data such as original user images, albums, and photo selection inside a local album via `LocalRepository` and `ImageBrowserRepository`.
-  - **SearchViewModel**: Manages semantic search results, tag loading, search history, and photo selection for search results using `SearchRepository` and other repositories.
-  - **ImageDetailViewModel**: Manages detailed information of a single image and its browsing context (`ImageContext`) via `ImageBrowserRepository`.
-  - **AddTagViewModel**: Manages tag creation (with recommendations) and the mapping between a tag and selected photos, including validation and save state.
-  - **SelectImageViewModel**: Manages selecting photos for a tag, loading all photos, pagination, and recommended photos for a given tag.
-  - **StoryViewModel**: Manages the “story” (moment) feature, including loading stories by tag and handling user interactions such as custom tag.
-  - **MyTagsViewModel**: Manages the user’s tag list screen, including edit mode, bulk selection, sorting, tag actions (rename, delete), and associated photo selection.
+  - `ImageBrowserRepository.kt`: Manages the session for browsing image lists (e.g., search results, albums). 
+    - Stores image lists such as search result, tag album, local gallery etc. as a session.
+    - Provide context for previous/next image browsing in `ImageDetailScreen`
+    - Prevent data duplication over viewmodels and work as the single source of truth
 
-- **Model**
-  - **Repository Layer** (`RemoteRepository`, `LocalRepository`, `TokenRepository`, `SearchRepository`, `RecommendRepository`, `PhotoSelectionRepository`, `ImageBrowserRepository`):  
-    Abstracts data sources (remote API, local storage, in-memory selection) and exposes high-level operations to the ViewModels. This separates data access logic from UI logic.
-  - **Data Source / Network Layer**
+  - `LocalRepository.kt`: Manages all interactions with the device's local storage.
+    - Retrieves album and photo lists from MediaStore.
+    - Reads metadata like photo creation date and location (EXIF).
+    - Resizes and compresses images for upload efficiency.
+    - Saves and manages recent search history on the device.
+
+  - `PhotoSelectionRepository.kt`: Manages the state of user-selected photos across various screens. 
+    - Stores the state of photos selected during the "create new tag" process.
+
+  - `RecommendRepository.kt`: Manages API calls related to recommendations.
+    - Receives tag recommendations suitable for a photo.
+    - Receives photo recommendations based on specific tags or other photos.
+    - Requests and retrieves moments generation.
+
+  - `RemoteRepository.kt`: Manages API calls related to Photo and Tag management.
+    - Photo Management APIs
+    - Tag Management APIs
+    - Photo-Tag Relationship Management APIs
+
+  - `SearchRepository.kt`: Manages semantic search API calls.
+    - Performs semantic search API calls with the user's text query to find photos.
+
+  - `TokenRepository.kt`: Manages API calls for authentication (Sign In, Sign Up, Sign Out) and session management.
+    - Handles Access/Refresh tokens with SessionStore, automatically refreshing them when expired.
+    - Provides the login status (`isLoggedIn`) via StateFlow for other parts of the app to observe.
+
+
+
+- **ViewModels**
+
+  - `AddTagViewModel.kt`: Viewmodel for `AddTagScreen`.
+    - Uses `PhotoSelectionRepository` to manage the list of selected photos and the new tag's name.
+    - Delegates state management to `PhotoSelectionRepository`
+    - Communicates with `RemoteRepository` to save the new tag and link it to the selected photos.
+    - Checks for duplicate tag names against existing tags.
+
+  - `AlbumViewModel.kt`: Viewmodel for `AlbumScreen`.
+    - Fetches photos associated with a tag from `RemoteRepository`.
+    - Receives photo recommendations related to the current tag via `RecommendRepository`.
+    - Handles actions within the album such as renaming a tag, deleting a tag, adding/removing photos from a tag, and sharing photos.
+    - Uses `ImageBrowserRepository` to set up the image browsing session for photos within the album.
+
+  - `AuthViewModel.kt`: Viewmodel that manages authentication states and events.
+    - Delegates all authentication business logic (login, registration, etc.) to `TokenRepository`.
+    - Observes the login status (`isLoggedIn`) from `TokenRepository` to update the UI.
+
+  - `HomeViewModel.kt`: Viewmodel for `HomeScreen`.
+    - Fetches and displays the user's tag album list and all photos from `RemoteRepository`.
+    - Groups photos by date and implements infinite scrolling.
+    - Manages tag sorting, deletion, and multi-selection mode for photos.
+    - Triggers moment pre-generation via `RecommendRepository`.
+
+  - `ImageDetailViewModel.kt`: Viewmodel for `ImageDetailScreen`.
+    - Retrieves the current image and its browsing context from `ImageBrowserRepository`.
+    - Fetches existing tags and recommended tags for the displayed photo from `RemoteRepository` and `RecommendRepository`.
+    - Handles actions like adding new tags or removing existing tags from the photo.
+
+  - `LocalViewModel.kt`: Viewmodel for `LocalGalleryScreen` and `LocalAlbumScreen`. 
+    - Uses `LocalRepository` to retrieve local albums and photos within them.
+    - Manages the selection of local albums or individual photos for upload.
+
+  - `MyTagsViewModel.kt`: Viewmodel for `MyTagsScreen`.
+    - Fetches all tags and their respective photo counts from RemoteRepository.
+    - Handles UI logic for sorting the tag list, editing mode for bulk tag deletion, and renaming/deleting individual tags.
+
+  - `PhotoViewModel.kt`: A specialized ViewModel responsible for managing background photo uploads.
+    - Uses `WorkManager` to schedule `AlbumUploadWorker` (for album uploads) or `SelectedPhotoUploadWorker` (for selected photo uploads). This ensures uploads continue even if the app is in the background.
+    - Provides status messages about the upload process (e.g., "Background upload started.").
+
+  - `SearchViewModel.kt`: Viewmodel for `SearchScreen`.
+    - Manages the state of the search bar that can contain both text and tag "chips".
+    - Performs semantic searches by calling `SearchRepository`.
+    - Retrieves and manages user search history from `LocalRepository`.
+    - Provides tag autocomplete suggestions when the user types '#'.
+
+  - `SelectImageViewModel.kt`: Viewmodel for `SelectImageScreen`.
+    - Primarily interacts with `PhotoSelectionRepository` to manage the list of selected photos.
+    - Displays all of the user's remote photos (fetched from `RemoteRepository`) in a grid for selection.
+    - Can recommend similar photos based on the current selection by calling `RecommendRepository`.
+
+  - `StoryViewModel.kt`: Viewmodel for `StoryScreen`.
+    - Fetches moments from backend using `RecommendRepository`.
+    - Converts PhotoResponse to StoryModel with metadata
+    - Polls the backend until moments are ready.
+    - Manages user interaction with stories, such as selecting tags to add to a photo.
+    - Handles the submission of selected tags to the backend.
+    - Implements infinite scrolling by pre-fetching the next batch of stories.
+
+- **Data Source / Network Layer**
     - **ApiService**: Retrofit interface that defines HTTP endpoints such as fetching tags, photos by tag, semantic search, uploading photos, authentication, recommendations, and stories.
-    - **RetrofitInstance**: Provides a configured `ApiService` instance, wiring in `AuthInterceptor` and `TokenAuthenticator`.
-    - **AuthInterceptor** & **TokenAuthenticator**: Handle attaching access tokens to requests and refreshing tokens when needed using `SessionStore`.
-  - **Session / Persistence**
-    - **SessionStore** (interface) & **SessionManager** (implementation): Manage access and refresh tokens using `DataStore`, providing a reactive token store for the rest of the app.
-  - **Data Classes** (`Tag`, `Photo`, `Album`, `PhotoMeta`, `ImageContext`, `StoryModel`, etc.):  
-    Represent the core domain and network data models used throughout the View and ViewModel layers.
+    - **RetrofitInstance**: Provides a configured ApiService instance, wiring in AuthInterceptor and TokenAuthenticator.
+    - **AuthInterceptor** & **TokenAuthenticator**: Handle attaching access tokens to requests and refreshing tokens when needed using SessionStore.
+
+- **Session / Persistence**
+    - **SessionStore** (interface) & **SessionManager** (implementation) & **SessionExpirationManager**: Manage access and refresh tokens using DataStore, providing a reactive token store for the rest of the app.
+
+- **Data Classes** (`Tag`, `Photo`, `Album`, `PhotoMeta`, `ImageContext`, `StoryModel`, etc.):
+Represent the core domain and network data models used throughout the View and ViewModel layers.
 
 ### Backend Class Diagram
 
