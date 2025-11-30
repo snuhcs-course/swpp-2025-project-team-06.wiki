@@ -1,3 +1,8 @@
+# Document Revision History
+| Date | Version | Details |
+|------|---------|---------|
+| 2025/11/30 | v1.0 | Initial documentation |
+
 # MomenTag Tech Stack
 
 This page documents the AI/ML and search stack used in **MomenTag**, and explains how the current production implementation evolved from the original PoC design. 
