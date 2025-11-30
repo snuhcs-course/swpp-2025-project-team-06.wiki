@@ -355,7 +355,7 @@ The frontend can present these as a mix of **generic** and **user-specific** tag
 
 * A mapping from `photo_id` to a list of suggested tags:
 
-  ```json
+  ```
   {
     "<photo_id>": [
       { "tag": "...", "tag_id": "", "is_preset": true },
@@ -380,7 +380,7 @@ This section summarizes the evaluation of the search and recommendation system u
 ### Dataset
 
 * **COCO test2017**: ~40,000 images
-* **Personal dataset**: 600 images (6 sets × 100 images each)
+* **Personal dataset**: 500 images (5 sets × 100 images each)
 * **Test tags**:
 
   * Escape Room (`#escape`)
@@ -388,7 +388,6 @@ This section summarizes the evaluation of the search and recommendation system u
   * Cooking
   * Jeju Trip
   * Screenshot
-  * Working
 
 ### Methodology
 
@@ -450,6 +449,8 @@ Among 100 hoodie-related images, **35** actually contain *people wearing hoodies
 | **Next 15**  | 1 / 14 / 0                               | **3** / 12 / 0                              |
 | **Next 15**  | 0 / 11 / 4                               | **4** / 9 / 2                               |
 
+(Target : People wearing hoodie / Hoodie : Hoodie without people / Else : No hoodie)
+
 #### Conclusion
 
 * Ambiguous prepositions like **“with”** weaken semantic signals.
@@ -468,10 +469,10 @@ This experiment tests how well the system reflects attribute-level natural langu
 
 | Color      | Total Photos | Found in First 15 | Found in First 30       | Notes |
 | ---------- | ------------ | ----------------- | ----------------------- | ----- |
-| Gray (26)  | —            | 12                | 19                      | —     |
-| Black (36) | —            | 14                | 27                      | —     |
-| Many (7)   | —            | —                 | All 7 within 114 images | —     |
-| Green (4)  | —            | —                 | All 4 within 63 images  | —     |
+| Gray       | 26           | 12                | 19                      | —     |
+| Black      | 36           | 14                | 27                      | —     |
+| Many       | 7            | —                 |  | All 7 within 114 images     |
+| Green      | 4            | —                 |  |  All 4 within 63 images     |
 
 ---
 
