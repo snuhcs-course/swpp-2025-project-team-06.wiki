@@ -47,7 +47,7 @@ In general, the target customer of MomenTag includes people who take a lot of ph
 - User acceptance criteria
 
   **Given** MomenTag's sign up screen,<br>
-  **when** the user touches "sign up" with valid username, email and password,<br>
+  **when** the user touches "sign up" with valid username and password,<br>
   **then** new account is registered and the user is signed in with the account.<br>
 
 ### Image upload
