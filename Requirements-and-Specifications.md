@@ -7,6 +7,7 @@
 | 2025/11/16 | v3.0 | Update UI requirements (UI revision & new features) |
 | 2025/11/26 | v4.0 | Update non-functional requirements |
 | 2025/11/26 | v4.1 | Update competitive landscape |
+| 2025/12/07 | v4.2 | Apply minor changes(story -> moment) |
 
 
 # Project Abstract
@@ -15,17 +16,17 @@ We live in an era where recent developments of smartphones make capturing countl
 
 # Customer
 
-In general, the target customer of MomenTag includes people who take a lot of photos and want an easier way to organize them or find specific moments. More specifically, we target frequent camera users who wants to organize their photos in a more personalized way and search more efficiently.
+In general, the target customer of MomenTag includes people who take a lot of photos and want an easier way to organize them easliy or find specific moments quickly. More specifically, we target frequent camera users who wants to organize their photos in a more personalized way and search more efficiently.
 
 # Competitive Landscape
 
 | Criteria | Google Photo | Samsung Gallery | PicFind | Ours(MomenTag) |
 |-|-|-|-|-|
-| Photo Tagging | ⚠️ | ✅ | ❌ | ✅ |
+| Photo Tagging | ❌ | ✅ | ❌ | ✅ |
 | NL Search | ⚠️ | ✅ | ✅ | ✅ |
 | NL-Tag Mixed Search | ❌ | ❌ | ❌ | ✅ |
-| Tag Recommendation | ❌ | ⚠️ | ❌ | ✅ |
-| Few-shot Personalization | ❌ | ❌ | ❌ | ✅ |
+| Tag Recommendation | ❌ | ❌ | ❌ | ✅ |
+| Image Recommendation | ❌ | ❌ | ❌ | ✅ |
 
 - Google photo provides basic metadata filtering, photo tagging via short description, and natural language search on images. However, its date filter only work on explicit form (e.g., Sep-2024), and its search terms tend to be too broad.
 - Samsung gallery supports numerous features, including natural language search and automatic tag recommendations. However, it suggests the most recently used tags rather than the most contextually appropriate ones, meaning it falls short on few-shot personalization.
@@ -116,10 +117,10 @@ In general, the target customer of MomenTag includes people who take a lot of ph
 - User acceptance criteria
 
   **Given** a screen of adding new tag,<br>
-  **when** I touch one of the recommended images,<br>
+  **when** I touch one of the recommended images in suggestion panel,<br>
   **then** I can add such image to selection.
 
-### Story feature
+### Moment feature
 
 - User story
 
@@ -129,9 +130,9 @@ In general, the target customer of MomenTag includes people who take a lot of ph
 
 - User acceptance criteria
 
-  **Given** a recommended photo and two tags,<br>
-  **when** the user swipe the photo to either left or right,<br>
-  **then** the tag on such side is added to the photo.
+  **Given** A recommended photo and four tags,<br>
+  **when** the user taps the tags to add to the photo.,<br>
+  **then** the tags are added to the photo and see the next recommended photo.
 
 # Non-functional Requirements
 
@@ -139,7 +140,7 @@ In general, the target customer of MomenTag includes people who take a lot of ph
 |-------------------|--------------------|--------------------------------------------------------------------------------------|
 | Response Latency  | Search & Tagging   | Natural language search queries and tag recommendations should complete in **a few seconds**; under normal conditions, results should start showing within **≤ 3 seconds**. Specifically, P50 (median response time): 1.0-1.5 seconds, P95 (95th percentile): ≤ 3 seconds. |
 | Scalability       | Photos per User    | MomenTag must handle at least **50K photos per user** without breaking search or tag recommendation features. |
-| Reliability       | Core Features      | Core flows (sign in, image upload, search, tag/Story feature) should work **reliably during demos and evaluations**, with graceful error messages instead of crashes on failure. |
+| Reliability       | Core Features      | Core flows (sign in, image upload, search, tag/Moment feature) should work **reliably during demos and evaluations**, with graceful error messages instead of crashes on failure. |
 | Security & Privacy| User Data Access   | Each user can only access their own photos, tags, and search results; **no cross-user data leakage** must be possible through API or UI. |
 
 # User Interface Requirements
@@ -182,7 +183,7 @@ Users can view an existing tag album ('JJang9'), activating 'AI recommend' to ge
 
 When creating a new tag, users can select photos to add new tag. MomenTag also recommends images similar with selected photos.
 
-## Story feature
+## Moment feature
 <img width="600" height="auto" alt="image" src="https://github.com/user-attachments/assets/23d5bd41-5747-420d-a79c-455a6c12b6f5" />  
 
-MomenTag's Story feature lets you easily organize your forgotten memories. You can scroll down to conveniently select recommended tags, or create and add your own custom tags by tapping the '+' button. This feature helps you find and manage your old photos effortlessly
+MomenTag's Moment feature lets you easily organize your forgotten memories. You can scroll down to conveniently select recommended tags, or create and add your own custom tags by tapping the '+' button. This feature helps you find and manage your old photos effortlessly
