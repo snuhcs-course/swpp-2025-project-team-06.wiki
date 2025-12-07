@@ -16,7 +16,7 @@ We live in an era where recent developments of smartphones make capturing countl
 
 # Customer
 
-In general, the target customer of MomenTag includes people who take a lot of photos and want an easier way to organize them easliy or find specific moments quickly. More specifically, we target frequent camera users who wants to organize their photos in a more personalized way and search more efficiently.
+In general, the target customer of MomenTag includes people who take a lot of photos and want an easier way to organize them easliy or find specific moments quickly. More specifically, we target frequent camera users who wants to organize their photos in a more personalized way and search more efficiently. ([persona](https://github.com/snuhcs-course/swpp-2025-project-team-06/wiki/Persona-For-User-Story))
 
 # Competitive Landscape
 
